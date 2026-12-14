@@ -36,7 +36,7 @@ const HomeLeadMagnetDraft = () => {
             </div>
             <label className="flex items-start gap-2 text-sm text-primary">
               <input type="checkbox" name="marketing-consent" defaultChecked={false} className="mt-1" />
-              <span>I agree to receive marketing emails from Aliya Financial. I can unsubscribe at any time.</span>
+              <span>I agree to receive marketing emails from Aliya Financial LLC, including newsletters and information about our services. I can unsubscribe at any time.</span>
             </label>
             <p className="text-xs text-muted-foreground">
               [Placeholder: privacy notice text to be supplied and approved by Compliance.]

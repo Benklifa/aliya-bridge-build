@@ -154,14 +154,15 @@ const Navigation = () => {
 
               <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
                 {/* Quiet text link, not a button */}
-                <Link
-                  to="/contact"
+                {/* Opens an email to Michael */}
+                <a
+                  href="mailto:Michael@AliyaFinancial.com"
                   onClick={handleNavClick}
                   style={{ minHeight: "auto", minWidth: "auto" }}
                   className="text-xs sm:text-sm text-white/70 hover:text-gold-500 underline-offset-4 hover:underline transition-colors whitespace-nowrap"
                 >
                   Talk to us
-                </Link>
+                </a>
 
                 {/* Hamburger Menu Button - Mobile Only */}
                 <button

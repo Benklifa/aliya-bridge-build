@@ -9,11 +9,24 @@ const steps = [
   },
   {
     title: "Written recommendations",
-    text: "You receive written recommendations based on that review.",
+    text: "You receive written recommendations based on your situation and goals.",
   },
   {
     title: "Ongoing portfolio management",
-    text: "Our advisory fee is 1% a year on the full value of the holdings we manage.",
+    text: (
+      <>
+        Our advisory fee is 1% a year of the value of the assets we manage, as described in our{" "}
+        <a
+          href="https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1050541"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-gold-700"
+        >
+          Form ADV Part 2A
+        </a>
+        .
+      </>
+    ),
   },
 ];
 

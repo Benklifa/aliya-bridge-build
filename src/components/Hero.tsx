@@ -51,7 +51,7 @@ const Hero = () => {
               className="inline-flex items-center gap-3 bg-gold-500 text-primary px-8 py-3.5 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-gold-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition-all duration-200 font-serif font-bold text-lg"
             >
               <Users size={22} />
-              Meet Michael and Lisa
+              Meet our team
             </a>
           </div>
 
