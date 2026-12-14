@@ -13,7 +13,7 @@ const steps = [
   },
   {
     title: "Ongoing portfolio management",
-    text: "Our advisory fee is up to 1% a year on the full value of the holdings we manage.",
+    text: "Our advisory fee is 1% a year on the full value of the holdings we manage.",
   },
 ];
 
