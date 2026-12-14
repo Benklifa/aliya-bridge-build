@@ -2,7 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import { Mail, MapPin, Menu, X, Phone } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import AliyaBuddy from "./AliyaBuddy";
-import MarketTicker from "./MarketTicker";
 
 const Navigation = () => {
   const location = useLocation();
@@ -153,14 +152,26 @@ const Navigation = () => {
                 </Link>
               </div>
 
-              {/* Hamburger Menu Button - Mobile Only */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden text-white p-2"
-                aria-label="Toggle menu"
-              >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
+              <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+                {/* Quiet text link, not a button */}
+                <Link
+                  to="/contact"
+                  onClick={handleNavClick}
+                  style={{ minHeight: "auto", minWidth: "auto" }}
+                  className="text-xs sm:text-sm text-white/70 hover:text-gold-500 underline-offset-4 hover:underline transition-colors whitespace-nowrap"
+                >
+                  Talk to us
+                </Link>
+
+                {/* Hamburger Menu Button - Mobile Only */}
+                <button
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="md:hidden text-white p-2"
+                  aria-label="Toggle menu"
+                >
+                  {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                </button>
+              </div>
             </div>
 
             {/* Mobile Dropdown Menu */}
@@ -185,10 +196,6 @@ const Navigation = () => {
           </div>
         </div>
       </header>
-
-      {/* Scrolling market/exchange-rate tape — sits between the dark title
-          banner and the nav band */}
-      <MarketTicker />
 
       {/* Desktop Navigation — its own band under the dark banner, centered
           on the same axis as the title and page body rather than pinned

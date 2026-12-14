@@ -12,10 +12,14 @@ const MobileCtaBar = ({
   targetId,
   heroCtaId,
   label = "Request a free consultation",
+  showAfterScrollRatio,
 }: {
   targetId: string;
-  heroCtaId: string;
+  heroCtaId?: string;
   label?: string;
+  /** If set, the bar appears only once the visitor has scrolled past this
+   * fraction of the viewport height (e.g. 0.6), instead of keying off a hero button. */
+  showAfterScrollRatio?: number;
 }) => {
   const [show, setShow] = useState(false);
 
@@ -23,10 +27,15 @@ const MobileCtaBar = ({
     let frame = 0;
     const update = () => {
       frame = 0;
-      const hero = document.getElementById(heroCtaId);
+      const hero = heroCtaId ? document.getElementById(heroCtaId) : null;
       const form = document.getElementById(targetId);
       if (!form) return setShow(false);
-      const heroGone = hero ? hero.getBoundingClientRect().bottom < 0 : true;
+      const heroGone =
+        showAfterScrollRatio !== undefined
+          ? window.scrollY > window.innerHeight * showAfterScrollRatio
+          : hero
+            ? hero.getBoundingClientRect().bottom < 0
+            : true;
       const formBelow = form.getBoundingClientRect().top > window.innerHeight;
       setShow(heroGone && formBelow);
     };
@@ -41,7 +50,7 @@ const MobileCtaBar = ({
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [heroCtaId, targetId]);
+  }, [heroCtaId, targetId, showAfterScrollRatio]);
 
   const onClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (scrollToId(targetId)) {

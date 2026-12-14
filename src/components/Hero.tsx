@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { Calendar } from "lucide-react";
+import { Users } from "lucide-react";
+import { scrollToId } from "@/lib/scrollToAnchor";
 import LifeEventLinks from "./LifeEventLinks";
 
 const Hero = () => {
@@ -36,22 +36,23 @@ const Hero = () => {
           <hr className="hairline-gold" />
 
           <p className="fs-body-lg font-serif-italic text-white fade-in max-w-3xl mx-auto drop-shadow-lg mt-6">
-            From retirement and portfolio strategy to cross-border planning and Aliya: we help you make confident financial decisions at every stage of life
+            Aliya Financial is an investment adviser serving U.S. clients, including Americans preparing to make Aliya.
           </p>
 
           <div className="mt-8 fade-in">
-            <Link
-              to="/contact"
-              className="inline-flex flex-col items-center gap-1 bg-gold-500 text-primary px-9 py-4 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-gold-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition-all duration-200"
+            <a
+              href="#team"
+              onClick={(e) => {
+                if (scrollToId("team")) {
+                  e.preventDefault();
+                  window.history.replaceState(window.history.state, "", "#team");
+                }
+              }}
+              className="inline-flex items-center gap-3 bg-gold-500 text-primary px-8 py-3.5 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-gold-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition-all duration-200 font-serif font-bold text-lg"
             >
-              <span className="inline-flex items-center gap-3 font-serif font-bold text-lg">
-                <Calendar size={22} />
-                Request a free consultation
-              </span>
-              <span className="text-sm font-medium">
-                No products. No pressure. Ask us anything.
-              </span>
-            </Link>
+              <Users size={22} />
+              Meet Michael and Lisa
+            </a>
           </div>
 
           <div className="mt-10">
