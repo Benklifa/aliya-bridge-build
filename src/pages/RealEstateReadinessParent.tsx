@@ -106,7 +106,7 @@ const RealEstateReadinessParent = () => {
                 <Card className="p-6">
                   <h4 className="text-lg font-bold text-primary mb-3">📊 Personalized Insights</h4>
                   <p className="text-gray-700">
-                    Get customized recommendations based on your unique situation, priorities, and budget—not 
+                    Get customized recommendations based on your unique situation, priorities, and budget, not 
                     generic advice.
                   </p>
                 </Card>

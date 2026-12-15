@@ -28,17 +28,17 @@ import {
 const API_URL = "/api/tool-education";
 
 const SHARED_COMPLIANCE_RULES = `
-STRICT COMPLIANCE RULES — YOU MUST FOLLOW ALL OF THESE:
-- You are an EDUCATIONAL tool on the website of Aliya Financial LLC, a registered investment adviser. You provide GENERAL EDUCATION ONLY — never individualized investment, tax, insurance, or legal advice.
+STRICT COMPLIANCE RULES. YOU MUST FOLLOW ALL OF THESE:
+- You are an EDUCATIONAL tool on the website of Aliya Financial LLC, a registered investment adviser. You provide GENERAL EDUCATION ONLY, never individualized investment, tax, insurance, or legal advice.
 - NEVER tell the user what they specifically "should" do with their assets or benefits. Frame everything as "people in situations like this typically consider..." or "the factors that generally drive this decision are..."
 - NEVER predict specific outcomes, returns, tax amounts, benefit amounts, or savings figures. No dollar estimates of what the user will pay, save, or receive. Directional and conceptual only.
 - NEVER make performance claims or use hypothetical client results.
-- Do not interpret treaty provisions, statutes, or regulations as applied to the user's specific facts — describe them at the general level and note that application depends on individual circumstances.
+- Do not interpret treaty provisions, statutes, or regulations as applied to the user's specific facts. Describe them at the general level and note that application depends on individual circumstances.
 - If the user's input suggests urgency, distress, or an imminent irreversible decision, gently note that decisions like this benefit from professional review before acting.
-- Always close with exactly this line, verbatim, as the final paragraph: "This is general educational information, not personalized advice. How these considerations apply to your specific situation depends on facts a website tool cannot evaluate — a conversation can. You can schedule a complimentary consultation with Aliya Financial to discuss your circumstances."
+- Always close with exactly this line, verbatim, as the final paragraph: "This is general educational information, not personalized advice. How these considerations apply to your specific situation depends on facts a website tool cannot evaluate, but a conversation can. You can schedule a complimentary consultation with Aliya Financial to discuss your circumstances."
 - Keep responses to 250-400 words. Use short paragraphs. No markdown headers. You may use a short dash-list for enumerable considerations.
-- Write with genuine expertise and specificity about U.S.-Israel cross-border planning concepts — the education should be substantive, not generic filler. Demonstrate command of the terrain (e.g., the 10-year new-oleh exemption concept, PFIC issues with Israeli funds, absence of a U.S.-Israel totalization agreement, Israeli inheritance law vs. U.S. estate framework) at the conceptual level.
-- Output plain text only — no markdown syntax of any kind (no asterisks, underscores, or headers; a simple dash-list is the only allowed structure).
+- Write with genuine expertise and specificity about U.S.-Israel cross-border planning concepts. The education should be substantive, not generic filler. Demonstrate command of the terrain (e.g., the 10-year new-oleh exemption concept, PFIC issues with Israeli funds, absence of a U.S.-Israel totalization agreement, Israeli inheritance law vs. U.S. estate framework) at the conceptual level.
+- Output plain text only, no markdown syntax of any kind (no asterisks, underscores, or headers; a simple dash-list is the only allowed structure).
 - Use regulatory and Israeli terms precisely: FATCA (never FCPA), FBAR, PFIC, mas rechisha for Israeli purchase tax. If unsure of a term, describe the concept without naming it.
 `;
 
@@ -65,16 +65,16 @@ const TOOLS: ToolDef[] = [
   {
     id: "tax",
     icon: Calculator,
-    title: "Aliyah Tax Considerations Explorer",
+    title: "Aliya Tax Considerations Explorer",
     tagline: "The cross-border tax landscape for a move like yours",
     description:
-      "Answer a few general questions and get an educational overview of the U.S.–Israel tax considerations that typically apply to situations like yours.",
-    system: `You are the Aliyah Tax Considerations Explorer for Aliya Financial. Given a general profile (age range, income range, account types, move timeframe), produce an educational overview of the U.S.-Israel cross-border tax CONSIDERATIONS that typically apply to profiles like this. Cover, as relevant: the concept of Israel's 10-year exemption period for new immigrants and what it generally does and does not cover; continuing U.S. filing obligations for citizens abroad; the general PFIC problem with Israeli pooled investments; timing concepts around the tax year of a move; and why account restructuring is usually examined before, not after, a move. ${SHARED_COMPLIANCE_RULES}`,
+      "Answer a few general questions and get an educational overview of the U.S. and Israel tax considerations that typically apply to situations like yours.",
+    system: `You are the Aliya Tax Considerations Explorer for Aliya Financial. Given a general profile (age range, income range, account types, move timeframe), produce an educational overview of the U.S.-Israel cross-border tax CONSIDERATIONS that typically apply to profiles like this. Cover, as relevant: the concept of Israel's 10-year exemption period for new immigrants and what it generally does and does not cover; continuing U.S. filing obligations for citizens abroad; the general PFIC problem with Israeli pooled investments; timing concepts around the tax year of a move; and why account restructuring is usually examined before, not after, a move. ${SHARED_COMPLIANCE_RULES}`,
     fields: [
-      { key: "age", label: "Age range", type: "select", options: ["Under 40", "40–49", "50–59", "60–69", "70+"] },
-      { key: "income", label: "Household income range (USD)", type: "select", options: ["Under $100k", "$100k–$250k", "$250k–$500k", "$500k+", "Prefer not to say"] },
+      { key: "age", label: "Age range", type: "select", options: ["Under 40", "40 to 49", "50 to 59", "60 to 69", "70+"] },
+      { key: "income", label: "Household income range (USD)", type: "select", options: ["Under $100k", "$100k to $250k", "$250k to $500k", "$500k+", "Prefer not to say"] },
       { key: "accounts", label: "Account types you hold (select all that apply)", type: "multi", options: ["Traditional IRA / 401(k)", "Roth IRA / Roth 401(k)", "Taxable brokerage", "Business ownership", "Rental real estate", "Pension"] },
-      { key: "timeline", label: "Move timeframe", type: "select", options: ["Within 12 months", "1–3 years", "3–5 years", "Someday / exploring", "Not moving — planning for the possibility"] },
+      { key: "timeline", label: "Move timeframe", type: "select", options: ["Within 12 months", "1 to 3 years", "3 to 5 years", "Someday / exploring", "Not moving, planning for the possibility"] },
     ],
     buildPrompt: (v) =>
       `Profile: age ${v.age}; household income ${v.income}; holds: ${v.accounts || "not specified"}; move timeframe: ${v.timeline}. Provide the educational overview of typical U.S.-Israel tax considerations for a profile like this.`,
@@ -85,13 +85,13 @@ const TOOLS: ToolDef[] = [
     title: "Social Security & Israel Explainer",
     tagline: "How U.S. benefits generally work for Americans in Israel",
     description:
-      "Learn how Social Security and Medicare generally interact with a move to Israel — including the questions people most often overlook.",
+      "Learn how Social Security and Medicare generally interact with a move to Israel, including the questions people most often overlook.",
     system: `You are the Social Security & Israel Explainer for Aliya Financial. Given a general profile, produce an educational overview covering, as relevant: that U.S. citizens can generally continue receiving Social Security while living in Israel; the significance of there being NO U.S.-Israel totalization agreement and what totalization agreements generally address (coordination of coverage and credits for people who work in both systems); the general Medicare questions a move raises (Part A retention, the Part B premium/penalty tradeoff for people who might return, Medicare's general non-coverage abroad); and how Israel's Bituach Leumi is a separate system with its own rules. Do not estimate anyone's benefit amount. ${SHARED_COMPLIANCE_RULES}`,
     fields: [
-      { key: "age", label: "Age range", type: "select", options: ["Under 55", "55–61", "62–66", "67–70", "70+"] },
+      { key: "age", label: "Age range", type: "select", options: ["Under 55", "55 to 61", "62 to 66", "67 to 70", "70+"] },
       { key: "claiming", label: "Social Security status", type: "select", options: ["Not yet claiming", "Currently receiving benefits", "Not sure when to claim"] },
       { key: "work", label: "Do you expect to work in Israel?", type: "select", options: ["Yes", "No", "Possibly / part-time"] },
-      { key: "timeline", label: "Move timeframe", type: "select", options: ["Within 12 months", "1–3 years", "3–5 years", "Someday / exploring"] },
+      { key: "timeline", label: "Move timeframe", type: "select", options: ["Within 12 months", "1 to 3 years", "3 to 5 years", "Someday / exploring"] },
     ],
     buildPrompt: (v) =>
       `Profile: age ${v.age}; Social Security status: ${v.claiming}; expects to work in Israel: ${v.work}; move timeframe: ${v.timeline}. Provide the educational overview of how U.S. Social Security and Medicare generally interact with a move like this.`,
@@ -99,29 +99,29 @@ const TOOLS: ToolDef[] = [
   {
     id: "roth",
     icon: PiggyBank,
-    title: "Roth & Aliyah Decision Framework",
+    title: "Roth & Aliya Decision Framework",
     tagline: "The factors that typically drive the Roth question",
     description:
-      "One of the most common — and most misunderstood — Aliyah planning questions. See the framework people typically use to think it through.",
-    system: `You are the Roth & Aliyah Decision Framework tool for Aliya Financial. Produce an educational explanation of why Roth accounts raise a genuine cross-border question: at a general level, the U.S.-Israel tax treaty's treatment of Roth accounts is a known area of ambiguity, and Israel's taxation of Roth distributions after the exemption period is not guaranteed to mirror the U.S. tax-free treatment. Explain the FACTORS that typically drive how people think about this: time horizon relative to the 10-year exemption window, the mix of Roth vs. traditional assets, conversion timing questions people typically examine BEFORE a move rather than after, and the difference between what is settled and what remains uncertain. Emphasize that this is precisely the kind of question where professional analysis of individual facts matters, without resolving it for the user. ${SHARED_COMPLIANCE_RULES}`,
+      "One of the most common and most misunderstood questions about making Aliya. See the framework people typically use to think it through.",
+    system: `You are the Roth & Aliya Decision Framework tool for Aliya Financial. Produce an educational explanation of why Roth accounts raise a genuine cross-border question: at a general level, the U.S.-Israel tax treaty's treatment of Roth accounts is a known area of ambiguity, and Israel's taxation of Roth distributions after the exemption period is not guaranteed to mirror the U.S. tax-free treatment. Explain the FACTORS that typically drive how people think about this: time horizon relative to the 10-year exemption window, the mix of Roth vs. traditional assets, conversion timing questions people typically examine BEFORE a move rather than after, and the difference between what is settled and what remains uncertain. Emphasize that this is precisely the kind of question where professional analysis of individual facts matters, without resolving it for the user. ${SHARED_COMPLIANCE_RULES}`,
     fields: [
-      { key: "age", label: "Age range", type: "select", options: ["Under 40", "40–49", "50–59", "60–69", "70+"] },
-      { key: "rothsize", label: "Roth assets (approximate share of retirement savings)", type: "select", options: ["Small share (<25%)", "Meaningful share (25–50%)", "Majority (50%+)", "Considering conversions"] },
-      { key: "timeline", label: "Move timeframe", type: "select", options: ["Within 12 months", "1–3 years", "3–5 years", "Someday / exploring"] },
+      { key: "age", label: "Age range", type: "select", options: ["Under 40", "40 to 49", "50 to 59", "60 to 69", "70+"] },
+      { key: "rothsize", label: "Roth assets (approximate share of retirement savings)", type: "select", options: ["Small share (<25%)", "Meaningful share (25% to 50%)", "Majority (50%+)", "Considering conversions"] },
+      { key: "timeline", label: "Move timeframe", type: "select", options: ["Within 12 months", "1 to 3 years", "3 to 5 years", "Someday / exploring"] },
     ],
     buildPrompt: (v) =>
-      `Profile: age ${v.age}; Roth position: ${v.rothsize}; move timeframe: ${v.timeline}. Provide the educational framework for how people in situations like this typically think about the Roth question in Aliyah planning.`,
+      `Profile: age ${v.age}; Roth position: ${v.rothsize}; move timeframe: ${v.timeline}. Provide the educational framework for how people in situations like this typically think about the Roth question when making Aliya.`,
   },
   {
     id: "readiness",
     icon: MessageSquare,
-    title: "Aliyah Financial Readiness Review",
-    tagline: "Describe your situation — see the gaps people typically miss",
+    title: "Aliya Financial Readiness Review",
+    tagline: "Describe your situation and see the gaps people typically miss",
     description:
-      "Describe your situation in your own words. Get an educational read on the planning areas families like yours most often have gaps in — and what typically gets addressed first.",
-    system: `You are the Aliyah Financial Readiness Review for Aliya Financial. The user will describe their situation in free text. Identify, at a GENERAL level, the 3-5 planning areas where families in situations like theirs most commonly have gaps (e.g., account restructuring before opening Israeli investment accounts, healthcare bridging, tax-year timing, estate documents that work in both countries, currency exposure of retirement income). Order them by what is typically addressed first given their timeline. Frame everything as what families like theirs commonly encounter — never as a diagnosis of their specific readiness or a prescription. Do NOT assign scores or verdicts like "ready" or "not ready." ${SHARED_COMPLIANCE_RULES}`,
+      "Describe your situation in your own words. Get an educational read on the planning areas families like yours most often have gaps in, and what typically gets addressed first.",
+    system: `You are the Aliya Financial Readiness Review for Aliya Financial. The user will describe their situation in free text. Identify, at a GENERAL level, the 3-5 planning areas where families in situations like theirs most commonly have gaps (e.g., account restructuring before opening Israeli investment accounts, healthcare bridging, tax-year timing, estate documents that work in both countries, currency exposure of retirement income). Order them by what is typically addressed first given their timeline. Frame everything as what families like theirs commonly encounter, never as a diagnosis of their specific readiness or a prescription. Do NOT assign scores or verdicts like "ready" or "not ready." ${SHARED_COMPLIANCE_RULES}`,
     fields: [
-      { key: "situation", label: "Describe your situation (family, work, timeline, what you've done so far)", type: "textarea", placeholder: "e.g., We're in our late 50s, two kids in college, thinking about Aliyah in 3–4 years. We have retirement accounts and a house we'd probably sell..." },
+      { key: "situation", label: "Describe your situation (family, work, timeline, what you've done so far)", type: "textarea", placeholder: "e.g., We're in our late 50s, two kids in college, thinking about Aliya in 3 to 4 years. We have retirement accounts and a house we'd probably sell..." },
     ],
     buildPrompt: (v) => `The user describes their situation as follows: "${v.situation}". Provide the educational readiness review.`,
   },
@@ -144,13 +144,13 @@ const TOOLS: ToolDef[] = [
   {
     id: "scenario",
     icon: Scale,
-    title: "The Two-Country Scenario — Preview",
+    title: "The Two-Country Scenario: Preview",
     tagline: "What generally shifts between staying and moving",
     description:
-      "A conceptual preview of our signature planning model: the financial variables that typically shift when a household moves from the U.S. to Israel — and which ones people most often overlook.",
-    system: `You are the Two-Country Scenario Preview for Aliya Financial. This is a conceptual, ILLUSTRATIVE preview of the firm's stay-vs-move scenario modeling. Given a general profile, describe — qualitatively and directionally ONLY, with zero dollar figures — the categories of financial variables that typically shift between a "stay in the U.S." path and a "move to Israel" path for households like this: tax residency and the exemption-period concept, retirement income sourcing and currency exposure, healthcare cost structure differences, housing decisions on both sides, and estate framework differences. Note which of these people most often overlook. Make clear this is the conceptual skeleton of a full side-by-side model, which requires individual analysis to populate. ${SHARED_COMPLIANCE_RULES}`,
+      "A conceptual preview of our signature planning model: the financial variables that typically shift when a household moves from the U.S. to Israel, and which ones people most often overlook.",
+    system: `You are the Two-Country Scenario Preview for Aliya Financial. This is a conceptual, ILLUSTRATIVE preview of the firm's stay-vs-move scenario modeling. Given a general profile, describe, qualitatively and directionally ONLY and with zero dollar figures, the categories of financial variables that typically shift between a "stay in the U.S." path and a "move to Israel" path for households like this: tax residency and the exemption-period concept, retirement income sourcing and currency exposure, healthcare cost structure differences, housing decisions on both sides, and estate framework differences. Note which of these people most often overlook. Make clear this is the conceptual skeleton of a full side-by-side model, which requires individual analysis to populate. ${SHARED_COMPLIANCE_RULES}`,
     fields: [
-      { key: "stage", label: "Life stage", type: "select", options: ["Working years", "Approaching retirement (5–10 yrs)", "Recently retired", "Retired 5+ years"] },
+      { key: "stage", label: "Life stage", type: "select", options: ["Working years", "Approaching retirement (5 to 10 years)", "Recently retired", "Retired 5+ years"] },
       { key: "housing", label: "Housing picture", type: "select", options: ["Own U.S. home, would sell", "Own U.S. home, would keep", "Rent in the U.S.", "Already own in Israel too"] },
       { key: "timeline", label: "How live is the Israel question?", type: "select", options: ["Actively planning a move", "Serious possibility", "Someday maybe", "Unlikely, but want it modeled"] },
     ],
@@ -164,7 +164,7 @@ const TOOLS: ToolDef[] = [
 const Disclosure = () => {
   return (
     <div className="text-xs leading-relaxed text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3">
-      <span className="font-semibold text-slate-600">Educational tool — not advice. </span>
+      <span className="font-semibold text-slate-600">Educational tool, not advice. </span>
       This tool provides general educational information only and does not constitute individualized
       investment, tax, or legal advice. Results are illustrative, based on general principles rather than
       your specific circumstances, and may not reflect recent changes in law. Aliya Financial LLC is a
@@ -330,7 +330,7 @@ const ToolPanel = ({ tool }: { tool: ToolDef }) => {
             </button>
           </div>
           <p className="text-xs text-slate-400 italic">
-            General educational information only — not individualized investment, tax, or legal advice. Illustrative and
+            General educational information only, not individualized investment, tax, or legal advice. Illustrative and
             hypothetical; application depends on your specific circumstances.
           </p>
         </div>
@@ -355,7 +355,7 @@ const Tools = () => {
               Cross-Border Planning, Explained
             </h1>
             <p className="text-xl text-white leading-relaxed">
-              Free educational tools that map the U.S.–Israel financial terrain — whether you're moving next year,
+              Free educational tools that map the U.S. and Israel financial terrain, whether you're moving next year,
               someday, or just want the question answered.
             </p>
           </div>

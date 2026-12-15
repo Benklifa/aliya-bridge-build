@@ -21,12 +21,12 @@ const ServicesPreview = () => {
     {
       icon: Calendar,
       title: "Retirement Income Strategies",
-      description: "Personalized retirement income strategies designed to provide lasting financial security — including Social Security optimization, IRA distributions, and pension planning.",
+      description: "Personalized retirement income strategies designed to provide lasting financial security, including Social Security optimization, IRA distributions, and pension planning.",
     },
     {
       icon: FileText,
-      title: "Complete Aliyah Planning",
-      description: "Specialized planning for individuals and families relocating to Israel — covering dual-country tax implications, asset transfer, currency, and benefits coordination.",
+      title: "Planning for Aliya",
+      description: "Specialized planning for individuals and families relocating to Israel, covering dual-country tax implications, asset transfer, currency, and benefits coordination.",
     }
   ];
 

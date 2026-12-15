@@ -29,7 +29,7 @@ const SCENARIO_DIMENSIONS: ScenarioDimension[] = [
   {
     icon: HeartPulse,
     label: "Healthcare structure",
-    line: "How coverage and cost structures generally differ — and the Medicare decisions a move raises.",
+    line: "How coverage and cost structures generally differ, and the Medicare decisions a move raises.",
   },
   {
     icon: Home,
@@ -56,7 +56,7 @@ const TwoCountryScenario = () => {
         <p className="text-slate-200 leading-snug max-w-2xl mb-6">
           Making Aliya introduces structural changes to tax planning, income,
           budget, real estate, estate planning and more. Make decisions that
-          are informed and quantified, not hypothetical — whether you act on
+          are informed and quantified, not hypothetical, whether you act on
           it now, in a year, in ten years or never.
         </p>
 
@@ -86,7 +86,7 @@ const TwoCountryScenario = () => {
 
         <p className="text-xs text-slate-400 leading-snug max-w-2xl">
           Scenario models are illustrative planning frameworks based on the
-          information provided and stated assumptions — not projections or
+          information provided and stated assumptions, not projections or
           guarantees of any outcome, tax result, or benefit amount. Aliya
           Financial LLC is a registered investment adviser.
         </p>

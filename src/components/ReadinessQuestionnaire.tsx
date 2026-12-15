@@ -56,7 +56,7 @@ const ReadinessQuestionnaire = () => {
     { id: 20, category: "Y'rusha", text: "My life insurance coverage will still meet my needs after Aliya.", value: 5 },
     { id: 21, category: "Y'rusha", text: "My beneficiary designations are reviewed and valid across borders.", value: 5 },
     
-    // 🅰️ Adapt (Liquidity & Flexibility — Pre-Move Readiness) - 5 questions
+    // 🅰️ Adapt (Liquidity & Flexibility, Pre-Move Readiness) - 5 questions
     { id: 22, category: "Adapt", text: "I have cash reserves for my move and first 6 months in Israel.", value: 5 },
     { id: 23, category: "Adapt", text: "I have budgeted for one-time setup costs (flights, deposits, shipping, appliances).", value: 5 },
     { id: 24, category: "Adapt", text: "I have backup funding sources for unexpected expenses.", value: 5 },
@@ -115,7 +115,7 @@ const ReadinessQuestionnaire = () => {
     
     let overallStatus = "";
     if (overall >= 70) {
-      overallStatus = "🟢 Ready for Aliyah";
+      overallStatus = "🟢 Ready for Aliya";
     } else if (overall >= 50) {
       overallStatus = "🟡 Partially Ready";
     } else {
@@ -166,7 +166,7 @@ const ReadinessQuestionnaire = () => {
         steps: [
           "Book an initial consultation to create a personalized readiness roadmap",
           "Address critical gaps immediately in your lowest scoring areas",
-          "Consider your Aliyah timeline to ensure core areas are strengthened"
+          "Consider your Aliya timeline to ensure core areas are strengthened"
         ]
       };
     }
@@ -298,7 +298,7 @@ const ReadinessQuestionnaire = () => {
     "🅻 Live (Longevity & Lifetime Income)": responses.filter(q => q.category === "Live"),
     "🅸 Invest (Income, Inflation & Currency)": responses.filter(q => q.category === "Invest"),
     "🆈 Y'rusha (Protection & Estate Questions)": responses.filter(q => q.category === "Y'rusha"),
-    "🅰️ Adapt (Liquidity & Flexibility — Pre-Move Readiness)": responses.filter(q => q.category === "Adapt"),
+    "🅰️ Adapt (Liquidity & Flexibility, Pre-Move Readiness)": responses.filter(q => q.category === "Adapt"),
   };
 
   return (

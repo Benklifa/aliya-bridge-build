@@ -68,7 +68,7 @@ const LifeEvent = () => {
                 A financial plan built for one country doesn't automatically work
                 in two. Tax residency rules, retirement account treatment,
                 currency exposure, and estate law all shift once Israel enters
-                the picture — and the U.S. and Israeli systems don't always agree
+                the picture, and the U.S. and Israeli systems don't always agree
                 with each other. Planning across both means coordinating
                 decisions that, made in isolation, can quietly work against you.
               </p>

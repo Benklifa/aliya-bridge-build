@@ -26,7 +26,7 @@ const Contact = () => {
     "Investment Management", 
     "Alternative Investments",
     "Retirement Income Strategies",
-    "Complete Aliyah Planning",
+    "Planning for Aliya",
     "General Inquiry",
     "Other"
   ];
@@ -148,7 +148,7 @@ const Contact = () => {
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              Request an educational information session to learn about cross-border financial planning considerations.
+              Request an educational information session to learn about cross-border investment considerations.
             </p>
             <p className="text-sm text-white/70 italic mt-4">
               Information provided will be used only to respond to your inquiry. Submission does not establish an advisory relationship.
@@ -280,7 +280,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleInputChange}
                     className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                    placeholder="Tell us about your Aliyah timeline, current financial situation, and specific questions..."
+                    placeholder="Tell us about your Aliya timeline, current financial situation, and specific questions..."
                   />
                 </div>
                 

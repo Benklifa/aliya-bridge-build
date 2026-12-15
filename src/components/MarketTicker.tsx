@@ -20,7 +20,7 @@ const PLACEHOLDER: TickerItem[] = [
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
 const formatPrice = (item: TickerItem) => {
-  if (!item.ok || item.price == null) return "—";
+  if (!item.ok || item.price == null) return "n/a";
   return item.price.toLocaleString(undefined, {
     minimumFractionDigits: item.decimals ?? 2,
     maximumFractionDigits: item.decimals ?? 2,

@@ -30,12 +30,12 @@ export const lifeEvents: LifeEvent[] = [
     label: "Retirement",
     icon: PiggyBank,
     hoverBlurb:
-      "Retirement resets your income, tax bracket, and healthcare picture all at once — and if Israel is part of the plan, the timing of that reset matters even more.",
+      "Retirement resets your income, tax bracket, and healthcare picture all at once, and if Israel is part of the plan, the timing of that reset matters even more.",
     pageTitle: "Retirement Income Questions",
     metaDescription:
       "Questions about retirement income, account withdrawals, and Social Security, including how a move to Israel can affect them. General information from a cross-border investment adviser.",
     pageIntro:
-      "Retirement is one of the biggest financial pivots you'll make — income shifts from a paycheck to a mix of Social Security, pensions, and withdrawals, and every one of those pieces is taxed differently depending on where you live.",
+      "Retirement is one of the biggest financial pivots you'll make: income shifts from a paycheck to a mix of Social Security, pensions, and withdrawals, and every one of those pieces is taxed differently depending on where you live.",
     whyItMatters: [
       "The order you draw from taxable, tax-deferred, and Roth accounts can materially change your lifetime tax bill.",
       "Social Security claiming age, pension elections, and required minimum distributions are largely irreversible once made.",
@@ -44,7 +44,7 @@ export const lifeEvents: LifeEvent[] = [
     howWeHelp: [
       "Build a retirement income sequence designed for tax efficiency across U.S. and, if relevant, Israeli rules.",
       "Model Social Security and pension claiming strategies against your actual retirement date and lifestyle needs.",
-      "Coordinate required minimum distributions, Roth conversions, and healthcare costs into one plan — not a patchwork of decisions.",
+      "Coordinate required minimum distributions, Roth conversions, and healthcare costs into one plan, not a patchwork of decisions.",
     ],
   },
   {
@@ -57,11 +57,11 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about receiving or helping settle an inheritance, including U.S. and Israeli reporting and tax timing. General information from a cross-border investment adviser.",
     pageIntro:
-      "Whether you're receiving an inheritance or helping settle one, the financial and reporting questions that follow rarely have obvious answers — especially once a second country and currency are involved.",
+      "Whether you're receiving an inheritance or helping settle one, the financial and reporting questions that follow rarely have obvious answers, especially once a second country and currency are involved.",
     whyItMatters: [
       "Inherited accounts (IRAs, brokerage accounts, property) each carry different tax treatment and distribution rules.",
       "Cross-border inheritances can trigger U.S. reporting requirements (like FBAR or Form 3520) that are easy to miss.",
-      "Timing of a sale or transfer — especially real estate or foreign assets — can significantly change the tax outcome.",
+      "Timing of a sale or transfer, especially real estate or foreign assets, can significantly change the tax outcome.",
     ],
     howWeHelp: [
       "Walk through what you've inherited and what it means for your tax filings, both U.S. and cross-border.",
@@ -79,16 +79,16 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about combining accounts, benefits, and goals when you marry, including when one or both spouses may move to Israel. General information from a cross-border investment adviser.",
     pageIntro:
-      "Marriage merges more than two lives — it merges two financial histories, two sets of goals, and often two different sets of accounts, benefits, and tax considerations.",
+      "Marriage merges more than two lives. It merges two financial histories, two sets of goals, and often two different sets of accounts, benefits, and tax considerations.",
     whyItMatters: [
       "Filing status changes affect tax brackets, deductions, and retirement account contribution limits.",
       "Beneficiary designations, wills, and insurance coverage typically need to be updated after a marriage.",
-      "If one spouse is considering Aliyah and the other isn't yet ready, that gap needs an explicit financial plan of its own.",
+      "If one spouse is considering Aliya and the other isn't yet ready, that gap needs careful attention of its own.",
     ],
     howWeHelp: [
       "Build a combined financial picture that respects both partners' goals and timelines.",
       "Update beneficiary designations, insurance, and account titling to reflect your new household.",
-      "Model shared scenarios — including an Aliyah timeline that may not be identical for both spouses.",
+      "Model shared scenarios, including an Aliya timeline that may not be identical for both spouses.",
     ],
   },
   {
@@ -101,7 +101,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about dividing accounts and setting up a new household budget in a divorce, including cross-border assets. General information from a cross-border investment adviser.",
     pageIntro:
-      "Divorce requires untangling shared accounts, shared tax history, and shared plans — a process that gets more complex, not less, when cross-border assets or an Aliyah plan are involved.",
+      "Divorce requires untangling shared accounts, shared tax history, and shared plans. That process gets more complex, not less, when cross-border assets or an Aliya timeline are involved.",
     whyItMatters: [
       "Splitting retirement accounts, real estate, and investment accounts each carries its own tax and timing considerations.",
       "Filing status, dependents, and support arrangements change your tax picture going forward.",
@@ -109,7 +109,7 @@ export const lifeEvents: LifeEvent[] = [
     ],
     howWeHelp: [
       "Help you understand the financial implications of different settlement structures before they're final.",
-      "Rebuild a standalone financial plan for your new household — income, savings, and goals included.",
+      "Build a fresh picture of your new household's finances, including income, savings, and goals.",
       "Update beneficiaries and insurance, and we can coordinate with your estate attorneys on estate documents, so your plan matches your new reality.",
     ],
   },
@@ -118,21 +118,21 @@ export const lifeEvents: LifeEvent[] = [
     label: "Empty Nest",
     icon: Home,
     hoverBlurb:
-      "When the kids move out, your home, your budget, and your timeline all deserve a second look — especially if Aliyah moves from 'someday' to 'now.'",
+      "When the kids move out, your home, your budget, and your timeline all deserve a second look, especially if Aliya moves from 'someday' to 'now.'",
     pageTitle: "Money Questions for Empty Nesters",
     metaDescription:
       "Questions about cash flow, savings, and housing once children leave home, including an Aliya timeline. General information from a cross-border investment adviser.",
     pageIntro:
-      "Once the kids are out on their own, the financial plan built around raising them usually needs one too — freed-up cash flow, a house that may no longer fit, and a timeline that's suddenly a lot more open.",
+      "Once the kids are out on their own, the financial plan built around raising them usually needs one too: freed-up cash flow, a house that may no longer fit, and a timeline that's suddenly a lot more open.",
     whyItMatters: [
-      "Money once earmarked for tuition, activities, and dependents can be redirected — toward retirement, savings, or an Aliyah timeline.",
+      "Money once earmarked for tuition, activities, and dependents can be redirected toward retirement, savings, or an Aliya timeline.",
       "A larger home may no longer make financial or practical sense; downsizing (or relocating) changes your tax and cash-flow picture.",
-      "This is often the first real window to seriously evaluate an Aliyah plan without day-to-day parenting logistics in the way.",
+      "This is often the first real window to seriously think through Aliya without day-to-day parenting logistics in the way.",
     ],
     howWeHelp: [
-      "Redirect freed-up cash flow toward retirement savings, debt payoff, or an Aliyah fund — deliberately, not by default.",
+      "Redirect freed-up cash flow toward retirement savings, debt payoff, or an Aliya fund, deliberately, not by default.",
       "Model the financial impact of downsizing, relocating, or selling a home you no longer need.",
-      "If Aliyah is now on the table, walk through the Readiness Score and A.L.I.Y.A. Framework to see what the timeline could look like.",
+      "If Aliya is now on the table, let's look together at what your timeline could look like.",
     ],
   },
   {
@@ -142,16 +142,16 @@ export const lifeEvents: LifeEvent[] = [
     pixelName: "Estate Planning",
     icon: FileText,
     hoverBlurb:
-      "U.S. and Israeli inheritance law don't automatically agree with each other — estate planning across both takes deliberate coordination.",
+      "U.S. and Israeli inheritance law don't automatically agree with each other, so estate planning across both takes deliberate coordination.",
     pageTitle: "Estate Questions Before Aliya",
     metaDescription:
       "Questions to raise with U.S. and Israeli estate attorneys before a move to Israel, such as wills and beneficiary forms. Aliya Financial does not draft wills or give legal advice.",
     pageIntro:
       "A will and a beneficiary form that work perfectly in the U.S. don't automatically carry the same effect in Israel. Cross-border estate planning means making sure your wishes hold up in both places.",
     whyItMatters: [
-      "U.S. and Israeli inheritance law can conflict — without coordination, a plan valid in one country may not hold in the other.",
+      "U.S. and Israeli inheritance law can conflict. Without coordination, a plan valid in one country may not hold in the other.",
       "Beneficiary designations on retirement and brokerage accounts generally override what's written in a will.",
-      "Currency, property, and account location all affect how — and how quickly — assets can pass to heirs.",
+      "Currency, property, and account location all affect how, and how quickly, assets can pass to heirs.",
     ],
     howWeHelp: [
       "Review your beneficiary designations and account titling against your actual estate wishes.",
@@ -164,21 +164,21 @@ export const lifeEvents: LifeEvent[] = [
     label: "Aliya",
     icon: Plane,
     hoverBlurb:
-      "Making Aliyah touches your taxes, your accounts, your real estate, and your retirement timeline all at once — this is the transition we specialize in.",
+      "Making Aliya touches your taxes, your accounts, your real estate, and your retirement timeline all at once. This is the transition we specialize in.",
     pageTitle: "Money Questions Before Aliya",
     metaDescription:
       "U.S. money questions to consider before a move to Israel, such as retirement accounts, taxes, currency, and real estate. General information from a cross-border investment adviser.",
     pageIntro:
-      "Making Aliyah is the transition we built this firm around. It touches nearly every part of your financial life — taxes, retirement accounts, real estate, and how your savings in dollars will fund spending in shekels.",
+      "Making Aliya is the transition we built this firm around. It touches nearly every part of your financial life: taxes, retirement accounts, real estate, and how your savings in dollars will fund spending in shekels.",
     whyItMatters: [
       "The 10-year Israeli tax exemption window creates a real, time-limited planning opportunity for new olim.",
       "IRA, Roth, and pension withdrawals are taxed differently once you're an Israeli tax resident.",
       "Deciding whether to sell, hold, rent, or buy real estate on either side of the move has lasting tax and cash-flow effects.",
     ],
     howWeHelp: [
-      "Model your Aliyah timeline against IRA, Roth, and pension withdrawal strategy to maximize tax efficiency.",
-      "Build a real estate strategy — sell, hold, rent, or buy — that fits your specific situation.",
-      "Take our Readiness Score or explore the full A.L.I.Y.A. Framework to see the complete planning approach.",
+      "Look at your Aliya timeline alongside your IRA, Roth, and pension withdrawal strategy and its tax effects.",
+      "Build a real estate strategy to sell, hold, rent, or buy that fits your specific situation.",
+      "Ask us how your timeline could look, and we'll walk through it with you.",
     ],
   },
 ];

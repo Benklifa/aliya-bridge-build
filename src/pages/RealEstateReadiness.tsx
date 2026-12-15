@@ -224,7 +224,7 @@ const RealEstateReadiness = () => {
       "Budget & Financing": "Work with a financial advisor to clarify your budget, explore mortgage pre-approval options, and develop a currency conversion strategy. Research Olim benefits and tax implications.",
       "Lifestyle & Community": "Visit Israel to tour neighborhoods, connect with local Anglo communities, and research schools and services. Consider renting first to explore different areas before purchasing.",
       "Timeline & Logistics": "Connect with experienced real estate agents who work with Olim, consult with an Israeli real estate attorney, and create a detailed timeline with milestones for your purchase.",
-      "Market Knowledge": "Research current market trends, attend Aliyah fairs with real estate sessions, and subscribe to Israeli real estate platforms. Consider working with a buyer's agent who specializes in helping Olim.",
+      "Market Knowledge": "Research current market trends, attend Aliya fairs with real estate sessions, and subscribe to Israeli real estate platforms. Consider working with a buyer's agent who specializes in helping Olim.",
     };
     return recommendations[categoryName] || "";
   };
@@ -518,8 +518,8 @@ const RealEstateReadiness = () => {
           <h3 className="text-2xl font-serif font-bold text-primary mb-4">🤝 Professional Resources</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-blue-50 p-4 rounded-lg">
-              <h4 className="font-bold text-black mb-2">🏦 Financial Planning</h4>
-              <p className="text-sm text-gray-700 mb-3">Work with advisors who specialize in Aliyah financial planning to optimize your budget and financing strategy.</p>
+              <h4 className="font-bold text-black mb-2">🏦 Investment Advice</h4>
+              <p className="text-sm text-gray-700 mb-3">Work with advisers who specialize in Aliya and cross-border investing to review your budget and financing strategy.</p>
               <Button className="bg-primary text-white hover:bg-navy-700 w-full">Schedule Consultation</Button>
             </div>
             <div className="bg-green-50 p-4 rounded-lg">
@@ -585,7 +585,7 @@ const RealEstateReadiness = () => {
             ) : weightedScore >= 50 ? (
               <>
                 <p className="text-gray-700">✓ Focus on strengthening your priority areas identified above</p>
-                <p className="text-gray-700">✓ Schedule a comprehensive planning session with our advisors</p>
+                <p className="text-gray-700">✓ Schedule a comprehensive planning session with our advisers</p>
                 <p className="text-gray-700">✓ Visit Israel to explore your top-matched communities</p>
                 <p className="text-gray-700">✓ Create a 6-month action plan to improve readiness in key categories</p>
               </>

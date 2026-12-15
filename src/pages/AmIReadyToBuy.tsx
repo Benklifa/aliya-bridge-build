@@ -110,7 +110,7 @@ const AmIReadyToBuy = () => {
         weight: 0.15,
         maxScore: 30,
         questions: responses.filter(q => q.category === "Property Readiness"),
-        summary: "You prefer ready-to-move-in properties — focus on resale listings with strong structural inspections.",
+        summary: "You prefer ready-to-move-in properties: focus on resale listings with strong structural inspections.",
         nextStep: "Schedule property tours and arrange for professional building inspections."
       },
       "Logistics & Lifecycle": {
@@ -201,7 +201,7 @@ const AmIReadyToBuy = () => {
                 Am I Ready to Buy a House?
               </h1>
               <p className="text-xl text-white leading-relaxed">
-                This personalized report evaluates your readiness to purchase a home in Israel — financially, practically, and emotionally — and highlights next steps to help you move confidently toward your goal.
+                This personalized report evaluates your readiness to purchase a home in Israel, financially, practically, and emotionally, and highlights next steps to help you move confidently toward your goal.
               </p>
               <div className="mt-6">
                 <button
@@ -274,7 +274,7 @@ const AmIReadyToBuy = () => {
                     <tbody>
                       <tr className="border-b border-gray-100">
                         <td className="py-3 px-2 font-medium">Interest Rate Risk</td>
-                        <td className="py-3 px-2 text-gray-700">Variable rates can raise payments 10–20%</td>
+                        <td className="py-3 px-2 text-gray-700">Variable rates can raise payments 10% to 20%</td>
                         <td className="py-3 px-2 text-gray-700">Lock rates or stress test at +1.5%</td>
                       </tr>
                       <tr className="border-b border-gray-100">
@@ -285,7 +285,7 @@ const AmIReadyToBuy = () => {
                       <tr className="border-b border-gray-100">
                         <td className="py-3 px-2 font-medium">Liquidity Shortfall</td>
                         <td className="py-3 px-2 text-gray-700">Moving costs, taxes, furnishings strain savings</td>
-                        <td className="py-3 px-2 text-gray-700">Keep 6–12 months of housing costs liquid post-close</td>
+                        <td className="py-3 px-2 text-gray-700">Keep 6 to 12 months of housing costs liquid post-close</td>
                       </tr>
                       <tr className="border-b border-gray-100">
                         <td className="py-3 px-2 font-medium">Builder/Delivery Risk</td>
@@ -321,33 +321,33 @@ const AmIReadyToBuy = () => {
                       <tbody>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Mortgage (4-room)</td>
-                          <td className="py-3 px-2">₪8,000–₪10,000</td>
+                          <td className="py-3 px-2">₪8,000 to ₪10,000</td>
                           <td className="py-3 px-2 text-gray-700">Based on 3.5% rate, 70% LTV</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Arnona</td>
-                          <td className="py-3 px-2">₪400–₪600</td>
+                          <td className="py-3 px-2">₪400 to ₪600</td>
                           <td className="py-3 px-2 text-gray-700">Depends on city, size, zoning</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Va'ad Bayit</td>
-                          <td className="py-3 px-2">₪200–₪400</td>
+                          <td className="py-3 px-2">₪200 to ₪400</td>
                           <td className="py-3 px-2 text-gray-700">Moderate buildings with elevator</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Utilities</td>
-                          <td className="py-3 px-2">₪600–₪800</td>
+                          <td className="py-3 px-2">₪600 to ₪800</td>
                           <td className="py-3 px-2 text-gray-700">Water, electricity, internet</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Transport</td>
-                          <td className="py-3 px-2">₪800–₪1,200</td>
+                          <td className="py-3 px-2">₪800 to ₪1,200</td>
                           <td className="py-3 px-2 text-gray-700">One vehicle or regional commute</td>
                         </tr>
                         <tr className="border-b-2 border-gray-300 bg-gray-50">
                           <td className="py-3 px-2 font-bold">Total</td>
-                          <td className="py-3 px-2 font-bold">₪10,000–₪13,000</td>
-                          <td className="py-3 px-2 text-gray-700">≈ 30–35% of income typical</td>
+                          <td className="py-3 px-2 font-bold">₪10,000 to ₪13,000</td>
+                          <td className="py-3 px-2 text-gray-700">≈ 30% to 35% of income typical</td>
                         </tr>
                       </tbody>
                     </table>
@@ -369,32 +369,32 @@ const AmIReadyToBuy = () => {
                       <tbody>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Purchase Tax</td>
-                          <td className="py-3 px-2">0%–8%</td>
+                          <td className="py-3 px-2">0% to 8%</td>
                           <td className="py-3 px-2 text-gray-700">Oleh exemptions possible</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Legal Fees</td>
-                          <td className="py-3 px-2">1%–1.5% + VAT</td>
+                          <td className="py-3 px-2">1% to 1.5% + VAT</td>
                           <td className="py-3 px-2 text-gray-700">Of purchase price; varies by complexity</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Broker Fee</td>
-                          <td className="py-3 px-2">1%–2%</td>
+                          <td className="py-3 px-2">1% to 2%</td>
                           <td className="py-3 px-2 text-gray-700">Buyer + seller split varies</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Notary & Registration</td>
-                          <td className="py-3 px-2">₪2,000–₪5,000</td>
+                          <td className="py-3 px-2">₪2,000 to ₪5,000</td>
                           <td className="py-3 px-2 text-gray-700">Based on asset type</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Furnishings & Appliances</td>
-                          <td className="py-3 px-2">₪20,000–₪50,000</td>
+                          <td className="py-3 px-2">₪20,000 to ₪50,000</td>
                           <td className="py-3 px-2 text-gray-700">Depends on condition</td>
                         </tr>
                         <tr className="border-b border-gray-100">
                           <td className="py-3 px-2 font-medium">Movers / Setup</td>
-                          <td className="py-3 px-2">₪5,000–₪10,000</td>
+                          <td className="py-3 px-2">₪5,000 to ₪10,000</td>
                           <td className="py-3 px-2 text-gray-700">Within Israel</td>
                         </tr>
                       </tbody>
@@ -441,14 +441,14 @@ const AmIReadyToBuy = () => {
                       </tr>
                       <tr className="border-b-2 border-gray-300 bg-gray-50">
                         <td className="py-3 px-2 font-bold">5-Year Result</td>
-                        <td className="text-center py-3 px-2 font-bold">—</td>
+                        <td className="text-center py-3 px-2 font-bold">n/a</td>
                         <td className="text-center py-3 px-2 font-bold">6% higher cost but ownership equity</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
                 <p className="text-gray-700 mt-6 p-4 bg-blue-50 rounded-lg">
-                  <strong>Interpretation:</strong> Your five-year projection shows homeownership becomes financially advantageous after approximately 6–7 years, assuming stable rates and 3% annual appreciation.
+                  <strong>Interpretation:</strong> Your five-year projection shows homeownership becomes financially advantageous after approximately 6 to 7 years, assuming stable rates and 3% annual appreciation.
                 </p>
               </Card>
 
@@ -465,15 +465,15 @@ const AmIReadyToBuy = () => {
                     </thead>
                     <tbody>
                       <tr className="border-b border-gray-100">
-                        <td className="py-3 px-2 font-medium whitespace-nowrap">0–30 Days (Plan)</td>
+                        <td className="py-3 px-2 font-medium whitespace-nowrap">0 to 30 Days (Plan)</td>
                         <td className="py-3 px-2 text-gray-700">Define target budget and 3 cities; review FX strategy; consult mortgage advisor</td>
                       </tr>
                       <tr className="border-b border-gray-100">
-                        <td className="py-3 px-2 font-medium whitespace-nowrap">30–60 Days (Prepare)</td>
+                        <td className="py-3 px-2 font-medium whitespace-nowrap">30 to 60 Days (Prepare)</td>
                         <td className="py-3 px-2 text-gray-700">Gather documentation, request pre-approval, identify agent, short-list properties</td>
                       </tr>
                       <tr className="border-b border-gray-100">
-                        <td className="py-3 px-2 font-medium whitespace-nowrap">60–120 Days (Act)</td>
+                        <td className="py-3 px-2 font-medium whitespace-nowrap">60 to 120 Days (Act)</td>
                         <td className="py-3 px-2 text-gray-700">Conduct viewings, compare lenders, finalize legal review, secure financing, and offer</td>
                       </tr>
                     </tbody>

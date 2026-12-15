@@ -146,8 +146,8 @@ const WhereShouldILive = () => {
         schoolsFactor: 9, // Good DL schools
         affordabilityFactor: 8, // Under budget
         commuteFactor: -5, // Longer commute to TA
-        rentRange: "₪9.8K–₪11.2K",
-        buyRange: "₪2.3M–₪2.9M",
+        rentRange: "₪9.8K to ₪11.2K",
+        buyRange: "₪2.3M to ₪2.9M",
         whyMatches: "Strong Anglo family fabric, DL schools, 3BR options under budget.",
         tradeOffs: "Longer commute to Tel Aviv; older buildings in RBS-A.",
         unlock: "Budget +₪1.5K → Modi'in becomes affordable.",
@@ -166,8 +166,8 @@ const WhereShouldILive = () => {
         schoolsFactor: 5, // Balanced religious options
         affordabilityFactor: 15, // Great value
         commuteFactor: 7, // Rail to Tel Aviv
-        rentRange: "₪8.0K–₪9.5K",
-        buyRange: "₪2.1M–₪2.7M",
+        rentRange: "₪8.0K to ₪9.5K",
+        buyRange: "₪2.1M to ₪2.7M",
         whyMatches: "Great value, rail to Tel Aviv, balanced religious options.",
         tradeOffs: "Smaller Anglo base, longer Jerusalem commute.",
         unlock: "Anglo importance 9→7: Becomes top choice.",
@@ -186,8 +186,8 @@ const WhereShouldILive = () => {
         schoolsFactor: 9, // Excellent schools
         affordabilityFactor: -10, // Price pressure
         commuteFactor: 8, // Access to both cities
-        rentRange: "₪11.2K–₪12.8K",
-        buyRange: "₪3.0M–₪3.6M",
+        rentRange: "₪11.2K to ₪12.8K",
+        buyRange: "₪3.0M to ₪3.6M",
         whyMatches: "Modern infrastructure, schools, access to both cities.",
         tradeOffs: "Price pressure (near budget limit).",
         unlock: "Budget +₪2K → Comfortable fit.",
@@ -206,8 +206,8 @@ const WhereShouldILive = () => {
         schoolsFactor: 6, // Decent schools
         affordabilityFactor: 10, // Affordable
         commuteFactor: -6, // Farther from Jerusalem
-        rentRange: "₪8.5K–₪10.0K",
-        buyRange: "₪2.2M–₪2.8M",
+        rentRange: "₪8.5K to ₪10.0K",
+        buyRange: "₪2.2M to ₪2.8M",
         whyMatches: "Coastal living, growing Anglo community, affordable.",
         tradeOffs: "Limited to Tel Aviv commute; fewer DL school options.",
         unlock: "Commute cap +15 min: Strong contender.",
@@ -226,8 +226,8 @@ const WhereShouldILive = () => {
         schoolsFactor: 7, // Good schools
         affordabilityFactor: 6, // Moderate
         commuteFactor: -8, // Far from center
-        rentRange: "₪9.0K–₪10.5K",
-        buyRange: "₪2.4M–₪3.0M",
+        rentRange: "₪9.0K to ₪10.5K",
+        buyRange: "₪2.4M to ₪3.0M",
         whyMatches: "Beautiful views, quality of life, diverse community.",
         tradeOffs: "Far from Jerusalem/TA; smaller Anglo community.",
         unlock: "Location flexibility: Unique lifestyle choice.",
@@ -349,7 +349,7 @@ const WhereShouldILive = () => {
                 Where Should I Live in Israel?
               </h1>
               <p className="text-xl text-white leading-relaxed">
-                Based on your answers, this report identifies communities that best fit your lifestyle, budget, and priorities — and explains why each location may or may not be right for you.
+                Based on your answers, this report identifies communities that best fit your lifestyle, budget, and priorities, and explains why each location may or may not be right for you.
               </p>
               <div className="mt-6">
                 <button
@@ -531,7 +531,7 @@ const WhereShouldILive = () => {
                   </table>
                 </div>
                 <p className="text-sm text-gray-600 mt-4">
-                  🟢 ≤ 30% | 🟡 31–40% | 🔴 &gt; 40%
+                  🟢 ≤ 30% | 🟡 31% to 40% | 🔴 &gt; 40%
                 </p>
               </Card>
 
@@ -621,16 +621,16 @@ const WhereShouldILive = () => {
                     </thead>
                     <tbody>
                       <tr className="border-b border-gray-100">
-                        <td className="py-3 px-2 font-medium whitespace-nowrap">0–30 Days</td>
+                        <td className="py-3 px-2 font-medium whitespace-nowrap">0 to 30 Days</td>
                         <td className="py-3 px-2 text-gray-700">Shortlist 2 communities and create rental search alerts on Yad2/Madlan.</td>
                       </tr>
                       <tr className="border-b border-gray-100">
-                        <td className="py-3 px-2 font-medium whitespace-nowrap">30–60 Days</td>
+                        <td className="py-3 px-2 font-medium whitespace-nowrap">30 to 60 Days</td>
                         <td className="py-3 px-2 text-gray-700">Contact 2 agents + mortgage broker for budget validation and property tours.</td>
                       </tr>
                       <tr className="border-b border-gray-100">
-                        <td className="py-3 px-2 font-medium whitespace-nowrap">60–90 Days</td>
-                        <td className="py-3 px-2 text-gray-700">Visit top areas; budget ₪25–45K startup for rental move (deposits, appliances, setup).</td>
+                        <td className="py-3 px-2 font-medium whitespace-nowrap">60 to 90 Days</td>
+                        <td className="py-3 px-2 text-gray-700">Visit top areas; budget ₪25K to ₪45K startup for rental move (deposits, appliances, setup).</td>
                       </tr>
                     </tbody>
                   </table>

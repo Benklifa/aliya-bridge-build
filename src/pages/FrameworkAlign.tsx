@@ -20,7 +20,7 @@ const FrameworkAlign = () => {
                 <span className="text-4xl font-bold text-foreground">Align</span>
               </div>
               <p className="text-xl text-white">
-                Align your financial reality with your Aliyah vision through comprehensive budgeting and lifestyle planning.
+                Align your financial reality with your Aliya vision through comprehensive budgeting and lifestyle planning.
               </p>
             </div>
 

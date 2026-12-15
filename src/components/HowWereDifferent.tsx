@@ -11,13 +11,13 @@ const HowWereDifferent = () => {
     {
       icon: Target,
       title: "Defined Success",
-      description: "Your lifestyle—now and later—drives the plan and the metrics we use to measure progress.",
+      description: "Your lifestyle, now and later, drives the plan and the metrics we use to measure progress.",
       color: "text-green-600"
     },
     {
       icon: Globe,
       title: "Cross-Border Mastery",
-      description: "U.S.–Israel taxes, regulations, and logistics integrated seamlessly into your comprehensive plan.",
+      description: "U.S. and Israel taxes, regulations, and logistics integrated seamlessly into your comprehensive plan.",
       color: "text-purple-600"
     },
     {

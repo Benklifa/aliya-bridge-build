@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
     {
-      question: "How does currency hedging work for Aliyah planning?",
+      question: "How does currency hedging work when you make Aliya?",
       answer: "Currency hedging involves using financial instruments to protect against adverse exchange rate movements between USD and ILS. We implement strategies like forward contracts, currency-hedged investments, and maintaining assets in both currencies to reduce exposure to volatility."
     },
     {
@@ -68,7 +68,7 @@ const FAQ = () => {
                 Frequently Asked Questions
               </h1>
               <p className="text-xl text-white leading-relaxed">
-                Common questions about cross-border financial planning and Aliyah preparation
+                Common questions about cross-border investing and Aliya preparation
               </p>
             </div>
           </div>

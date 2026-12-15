@@ -6,7 +6,7 @@ const AliyaFrameworkSummary = () => {
     {
       letter: "A",
       title: "Align",
-      description: "Budgeting, housing, healthcare, transportation, and currency/inflation realities aligned with your Aliyah vision.",
+      description: "Budgeting, housing, healthcare, transportation, and currency/inflation realities aligned with your Aliya vision.",
       puzzlePiece: "/lovable-uploads/ae86307b-b07d-4f24-b1a1-d3edd4b05bbb.png"
     },
     {
@@ -30,7 +30,7 @@ const AliyaFrameworkSummary = () => {
     {
       letter: "A",
       title: "Adapt",
-      description: "Liquidity and flexibility—cash reserves, access to USD/ILS, and practical solutions like HELOC, asset-based lending, and policy loans.",
+      description: "Liquidity and flexibility: cash reserves, access to USD/ILS, and practical solutions like HELOC, asset-based lending, and policy loans.",
       puzzlePiece: "/lovable-uploads/d9cfcc3e-4886-420b-8669-e72474f17be9.png"
     }
   ];
@@ -44,8 +44,8 @@ const AliyaFrameworkSummary = () => {
               The A.L.I.Y.A. Framework
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Our comprehensive approach to cross-border financial planning, 
-              designed specifically for successful Aliyah transitions.
+              Our approach to cross-border investment advice,
+              designed for families moving to Israel.
             </p>
           </div>
 
@@ -104,7 +104,7 @@ const AliyaFrameworkSummary = () => {
                           </>
                         ) : index === 4 ? (
                           <>
-                            Liquidity and flexibility—<br/>
+                            Liquidity and flexibility:<br/>
                             cash reserves, access to<br/>
                             USD/ILS, and practical<br/>
                             solutions like HELOC, asset-based<br/>

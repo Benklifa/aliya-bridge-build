@@ -8,7 +8,7 @@ const Framework = () => {
       id: "a",
       letter: "A",
       title: "Align",
-      tagline: "Align your financial reality with your Aliyah vision through comprehensive budgeting and lifestyle planning.",
+      tagline: "Align your financial reality with your Aliya vision through comprehensive budgeting and lifestyle planning.",
       color: "border-blue-500"
     },
     {
@@ -51,9 +51,9 @@ const Framework = () => {
               The A.L.I.Y.A. Framework Explained
             </h1>
             <p className="text-xl text-white leading-relaxed">
-              Our comprehensive methodology for cross-border financial planning, 
-              designed specifically to help evaluate whether your Aliyah transition supports 
-              your desired lifestyle—both now and in retirement.
+              Our approach to cross-border investment advice,
+              designed to help you see whether your Aliya move supports
+              the life you want, both now and in retirement.
             </p>
           </div>
         </div>

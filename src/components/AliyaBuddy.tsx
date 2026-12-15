@@ -7,7 +7,7 @@ const AliyaBuddy = () => {
   const [messages, setMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([
     {
       role: "assistant",
-      content: "Hi! I'm Aliya Buddy, your guide to making Aliyah. How can I help you today?"
+      content: "Hi! I'm Aliya Buddy, your guide to making Aliya. How can I help you today?"
     }
   ]);
   const [inputMessage, setInputMessage] = useState("");
@@ -127,7 +127,7 @@ const AliyaBuddy = () => {
               />
               <div>
                 <h3 className="font-semibold">Aliya Buddy</h3>
-                <p className="text-xs text-white/80">Your Aliyah Guide</p>
+                <p className="text-xs text-white/80">Your Aliya Guide</p>
               </div>
             </div>
             <button
@@ -191,7 +191,7 @@ const AliyaBuddy = () => {
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Ask me about Aliyah..."
+                placeholder="Ask me about Aliya..."
                 disabled={isLoading}
                 className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent disabled:bg-gray-100 disabled:cursor-not-allowed text-sm"
               />

@@ -10,7 +10,7 @@ const News = () => {
               In the News
             </h1>
             <p className="text-xl text-white leading-relaxed mb-4">
-              Featured articles about Aliya Financial and cross-border financial planning education.
+              Featured articles about Aliya Financial and cross-border investment education.
             </p>
             <div className="bg-white/10 border border-white/30 rounded-lg p-4 mt-4 max-w-3xl mx-auto">
               <p className="text-sm text-white/90">
@@ -37,7 +37,7 @@ const News = () => {
             <div className="flex justify-center">
               <img 
                 src="/Article4.jpg" 
-                alt="Aliya Financial article featuring the A.L.I.Y.A. Framework and key takeaways for cross-border financial planning"
+                alt="Aliya Financial article featuring the A.L.I.Y.A. Framework and key takeaways for cross-border investing"
                 className="w-full h-auto rounded-lg shadow-lg"
               />
             </div>
