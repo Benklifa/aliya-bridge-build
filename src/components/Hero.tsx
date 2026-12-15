@@ -3,6 +3,10 @@ import { scrollToId } from "@/lib/scrollToAnchor";
 import Placeholder from "./Placeholder";
 import LifeEventLinks from "./LifeEventLinks";
 
+// Swap the hero headline here (two lines; the second line is shown in gold). Michael has not picked a final one.
+const HERO_LINE_1 = "Investment Advice for Life's";
+const HERO_LINE_2 = "Biggest Transitions";
+
 const Hero = () => {
   return (
     <section className="relative flex items-start justify-center overflow-hidden">
@@ -29,9 +33,9 @@ const Hero = () => {
             className="font-serif font-bold text-white mb-2 fade-in drop-shadow-lg"
             style={{ fontSize: "clamp(1.6rem, 0.95rem + 3vw, 3.2rem)" }}
           >
-            Investment Advice for Life's
+            {HERO_LINE_1}
             <br />
-            <span className="text-gold-500">Biggest Transitions</span>
+            <span className="text-gold-500">{HERO_LINE_2}</span>
           </h1>
 
           <hr className="hairline-gold" />

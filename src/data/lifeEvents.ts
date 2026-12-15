@@ -22,12 +22,19 @@ export interface LifeEvent {
   pageIntro: string;
   whyItMatters: string[];
   howWeHelp: string[];
+  /** One-line, catchy blurb for the homepage "life moments" card. */
+  cardBlurb: string;
+  /** Optional page overrides (used by the Aliya page). */
+  headline?: string;
+  soundFamiliar?: string[];
+  smallPrint?: string;
 }
 
 export const lifeEvents: LifeEvent[] = [
   {
     slug: "retirement",
     label: "Retirement",
+    cardBlurb: "Years of saving, ready to become a paycheck.",
     icon: PiggyBank,
     hoverBlurb:
       "Retirement resets your income, tax bracket, and healthcare picture all at once, and if Israel is part of the plan, the timing of that reset matters even more.",
@@ -50,6 +57,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "inheritance",
     label: "Inheritance",
+    cardBlurb: "Someone left you something. Let's make good choices with it.",
     icon: Scroll,
     hoverBlurb:
       "Receiving or settling an inheritance brings tax, timing, and cross-border reporting questions that are easy to get wrong and expensive to unwind.",
@@ -72,6 +80,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "marriage",
     label: "Marriage",
+    cardBlurb: "Two lives, two sets of accounts, one fresh start.",
     icon: Heart,
     hoverBlurb:
       "Combining finances with a spouse means combining tax situations, goals, and sometimes two different countries' worth of accounts.",
@@ -94,6 +103,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "divorce",
     label: "Divorce",
+    cardBlurb: "A new chapter deserves a clear picture of your money.",
     icon: HeartCrack,
     hoverBlurb:
       "Dividing a household's finances means dividing accounts, taxes, and sometimes assets held in two different currencies.",
@@ -116,6 +126,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "empty-nest",
     label: "Empty Nest",
+    cardBlurb: "The house is quiet. The possibilities aren't.",
     icon: Home,
     hoverBlurb:
       "When the kids move out, your home, your budget, and your timeline all deserve a second look, especially if Aliya moves from 'someday' to 'now.'",
@@ -138,6 +149,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "estate-planning",
     label: "Estate Questions",
+    cardBlurb: "Make sure what you leave behind lands where you meant it to.",
     // Meta Pixel content_name kept as the original label so reporting stays continuous.
     pixelName: "Estate Planning",
     icon: FileText,
@@ -162,6 +174,14 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "aliya",
     label: "Aliya",
+    cardBlurb: "Packing for Aliya? Let's pack your portfolio too.",
+    headline: "We've stood where you're standing.",
+    soundFamiliar: [
+      "You're wondering what happens to your IRA and brokerage accounts once you land.",
+      "Your savings are in dollars, and soon your groceries will be in shekels.",
+      "You want the money sorted out before the movers show up.",
+    ],
+    smallPrint: "Aliya Financial is based in the United States and is not licensed in Israel.",
     icon: Plane,
     hoverBlurb:
       "Making Aliya touches your taxes, your accounts, your real estate, and your retirement timeline all at once. This is the transition we specialize in.",
@@ -169,16 +189,18 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "U.S. money questions to consider before a move to Israel, such as retirement accounts, taxes, currency, and real estate. General information from a cross-border investment adviser.",
     pageIntro:
-      "Making Aliya is the transition we built this firm around. It touches nearly every part of your financial life: taxes, retirement accounts, real estate, and how your savings in dollars will fund spending in shekels.",
+      "Michael and Lisa made Aliya themselves. We know the excitement, the boxes, and the 2 a.m. 'wait, what about our money?' moments.",
     whyItMatters: [
       "The 10-year Israeli tax exemption window creates a real, time-limited planning opportunity for new olim.",
       "IRA, Roth, and pension withdrawals are taxed differently once you're an Israeli tax resident.",
       "Deciding whether to sell, hold, rent, or buy real estate on either side of the move has lasting tax and cash-flow effects.",
     ],
     howWeHelp: [
-      "Look at your Aliya timeline alongside your IRA, Roth, and pension withdrawal strategy and its tax effects.",
-      "Build a real estate strategy to sell, hold, rent, or buy that fits your specific situation.",
-      "Ask us how your timeline could look, and we'll walk through it with you.",
+      "Investment advice for your U.S. accounts, before and after the move.",
+      "Retirement-income modeling in dollars and shekels.",
+      "A clear look at the currency exposure in your portfolio.",
+      "Coordination with your tax and estate professionals.",
+      "A real estate strategy to sell, hold, rent, or buy that fits your specific situation.",
     ],
   },
 ];

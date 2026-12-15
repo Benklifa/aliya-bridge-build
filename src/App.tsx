@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useState, type ReactNode } from "react";
 import Index from "./pages/Index";
 import Framework from "./pages/Framework";
@@ -31,8 +31,7 @@ import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 import MetaPixelTracker from "./components/MetaPixelTracker";
 import RouteMeta from "./components/RouteMeta";
-import WhoWeServePage from "./pages/WhoWeServePage";
-import AudiencePage from "./pages/AudiencePage";
+import Hedging from "./pages/Hedging";
 import PaletteSwitcher from "./components/PaletteSwitcher";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -78,8 +77,13 @@ const App = ({ Router = DefaultRouter }: { Router?: RouterShell }) => {
           <Route path="/aliya-plan" element={<AliyaPlan />} />
           <Route path="/borrow-against-portfolio" element={<BorrowAgainstPortfolio />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="/who-we-serve" element={<WhoWeServePage />} />
-          <Route path="/who-we-serve/:slug" element={<AudiencePage />} />
+          <Route path="/hedging" element={<Hedging />} />
+          {/* Old preview URLs, redirected so nothing dead remains */}
+          <Route path="/who-we-serve" element={<Navigate to="/#life-moments" replace />} />
+          <Route path="/who-we-serve/making-aliya" element={<Navigate to="/life-events/aliya" replace />} />
+          <Route path="/who-we-serve/retirement" element={<Navigate to="/life-events/retirement" replace />} />
+          <Route path="/who-we-serve/life-changes" element={<Navigate to="/#life-moments" replace />} />
+          <Route path="/who-we-serve/hedging-strategies" element={<Navigate to="/hedging" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>

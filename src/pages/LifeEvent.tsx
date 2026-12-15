@@ -23,7 +23,7 @@ const LifeEvent = () => {
               <Icon size={28} className="text-gold-500" />
             </div>
             <h1 className="fs-h1 font-serif font-bold text-white mb-2">
-              {event.pageTitle}
+              {event.headline ?? event.pageTitle}
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-4">
@@ -35,6 +35,16 @@ const LifeEvent = () => {
 
       <div className="py-10 bg-white">
         <div className="container mx-auto px-4">
+          {event.soundFamiliar && (
+            <div className="max-w-4xl mx-auto mb-10">
+              <h2 className="font-serif text-2xl font-bold text-primary mb-4">Sound familiar?</h2>
+              <ul className="space-y-3">
+                {event.soundFamiliar.map((s) => (
+                  <li key={s} className="text-primary leading-snug border-l-4 border-gold-500 pl-3">{s}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
               <h2 className="font-serif text-2xl font-bold text-primary mb-4">
@@ -62,17 +72,25 @@ const LifeEvent = () => {
           {event.slug === "aliya" && (
             <div className="max-w-3xl mx-auto text-center mt-10 pt-10 border-t border-border">
               <h3 className="font-serif text-xl font-bold text-primary mb-3">
-                Why Cross-Border Planning Is Different
+                Two countries, one portfolio.
               </h3>
               <p className="fs-body text-muted-foreground leading-normal">
-                A financial plan built for one country doesn't automatically work
+                A portfolio built for one country doesn't automatically work
                 in two. Tax residency rules, retirement account treatment,
                 currency exposure, and estate law all shift once Israel enters
                 the picture, and the U.S. and Israeli systems don't always agree
-                with each other. Planning across both means coordinating
+                with each other. Working across both means coordinating
                 decisions that, made in isolation, can quietly work against you.
               </p>
+              <p className="mt-4">
+                <Link to="/aliya-plan" className="text-gold-700 hover:text-primary underline font-semibold">
+                  Preparing for Aliya: questions to think about
+                </Link>
+              </p>
             </div>
+          )}
+          {event.smallPrint && (
+            <p className="max-w-4xl mx-auto text-xs text-muted-foreground mt-8">{event.smallPrint}</p>
           )}
         </div>
       </div>

@@ -69,7 +69,6 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "Who We Serve", path: "/who-we-serve" },
     // { name: "A.L.I.Y.A Framework", path: "/framework" },
     // { name: "Readiness Score", path: "/readiness" },
     // { name: "Learning Tools", path: "/tools" },
