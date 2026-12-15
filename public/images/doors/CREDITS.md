@@ -1,11 +1,10 @@
 # Door images: source and license
 
-The doors on the homepage are rendered from a real photographic walnut veneer texture (CC0, public domain dedication),
-composited into a six-panel door with casing, threshold and brass handle.
+The doors on the homepage use an original generated photorealistic image of a walnut six-panel door in a frame,
+with a brass lever handle, on a dark navy background. It is owned by the site (Aliya Financial).
 
-- Texture: "Walnut veneer diff 16k (PNG).png", Wikimedia Commons
-  - File page: https://commons.wikimedia.org/wiki/File:Walnut_veneer_diff_16k_(PNG).png
-  - License: CC0 1.0 Universal (public domain dedication), no attribution required
-  - Authors listed on Commons: ambientCG contributors (Rico Cilliers, Charlotte Baglioni, Dimitrios Savva and others)
-- Generated files: door-back.webp (casing, threshold, shadowed doorway), door-slab.webp (six-panel walnut slab with brass lever handle)
-- Generator script kept outside the repo: /workspace/aliya-wood/make_door.py
+- Source: original generated image supplied by the site owner (Dec 15, 2026). Not a third-party stock photo.
+- License: owned by the site; no third-party license applies.
+- Processing: cropped tightly to the door and frame, outer edges feathered to blend into the navy section,
+  exported as WebP.
+- Files: door-back.webp (frame plus shadowed doorway), door-slab.webp (the door slab with handle, which swings on its hinge).

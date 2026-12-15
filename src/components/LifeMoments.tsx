@@ -39,10 +39,10 @@ const LifeMoments = () => {
                 >
                   <span className="sr-only">{e.label}</span>
                   <div className="door-scene" aria-hidden="true">
-                    <img className="door-back" src="/images/doors/door-back.webp" alt="" width={176} height={282} loading="lazy" decoding="async" />
+                    <img className="door-back" src="/images/doors/door-back.webp" alt="" width={150} height={303} loading="lazy" decoding="async" />
                     <div className="door-light" />
                     <div className="door-panel">
-                      <img className="door-slab" src="/images/doors/door-slab.webp" alt="" width={158} height={266} loading="lazy" decoding="async" />
+                      <img className="door-slab" src="/images/doors/door-slab.webp" alt="" width={119} height={284} loading="lazy" decoding="async" />
                       <span className="door-nameplate font-serif">{e.label}</span>
                     </div>
                   </div>
