@@ -22,7 +22,7 @@ const LifeMoments = () => {
         </h2>
         <hr className="hairline-gold doors-rule mb-4 md:mb-5" />
 
-        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-4 sm:gap-x-6 list-none p-0 m-0">
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-4 sm:gap-x-6 lg:gap-x-3 list-none p-0 m-0">
           {lifeEvents.map((e) => {
             return (
               <li key={e.slug} className="door-item">
