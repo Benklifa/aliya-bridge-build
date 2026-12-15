@@ -1,5 +1,6 @@
 import { Users } from "lucide-react";
 import { scrollToId } from "@/lib/scrollToAnchor";
+import Placeholder from "./Placeholder";
 import LifeEventLinks from "./LifeEventLinks";
 
 const Hero = () => {
@@ -36,7 +37,7 @@ const Hero = () => {
           <hr className="hairline-gold" />
 
           <p className="fs-body-lg font-serif-italic text-white fade-in max-w-3xl mx-auto drop-shadow-lg mt-6">
-            Aliya Financial is an investment adviser serving U.S. clients, including Americans preparing to make Aliya.
+            Planning for retirement, Aliya, or both? Aliya Financial is an investment adviser serving U.S. clients, including Americans preparing to make Aliya.
           </p>
 
           <div className="mt-8 fade-in">
@@ -58,6 +59,10 @@ const Hero = () => {
           <div className="mt-10">
             <LifeEventLinks />
           </div>
+
+          <Placeholder className="mt-8 max-w-xl mx-auto">
+            replacement background photo without the JERUSALEM road sign
+          </Placeholder>
         </div>
       </div>
     </section>

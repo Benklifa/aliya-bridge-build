@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Placeholder from "./Placeholder";
 
 /**
  * DRAFT preview only. This form never submits anywhere: no network calls,
@@ -25,6 +26,9 @@ const HomeLeadMagnetDraft = () => {
           <h2 id="lead-magnet-heading" className="font-serif text-2xl font-bold text-primary mb-2">
             Free PDF: What happens to your US brokerage and IRA when you move to Israel
           </h2>
+          <Placeholder className="mt-3">
+            the PDF itself and its final title. Your Dec 15 notes suggest a "Can I afford to make Aliya?" guide as an alternative to the title above.
+          </Placeholder>
           <form onSubmit={onSubmit} noValidate className="space-y-3 mt-4">
             <div>
               <label htmlFor="lm-name" className="block text-sm font-semibold text-primary mb-1">Name</label>
@@ -38,9 +42,7 @@ const HomeLeadMagnetDraft = () => {
               <input type="checkbox" name="marketing-consent" defaultChecked={false} className="mt-1" />
               <span>I agree to receive marketing emails from Aliya Financial LLC, including newsletters and information about our services. I can unsubscribe at any time.</span>
             </label>
-            <p className="text-xs text-muted-foreground">
-              [Placeholder: privacy notice text to be supplied and approved by Compliance.]
-            </p>
+            <Placeholder>privacy notice text to be supplied and approved by Compliance</Placeholder>
             <button type="submit" className="btn-gold rounded-md px-5 py-2.5 font-semibold">
               Send me the free PDF
             </button>
@@ -53,6 +55,9 @@ const HomeLeadMagnetDraft = () => {
           <p className="text-sm text-muted-foreground mt-4">
             Next step, if you like: book a free consultation.
           </p>
+          <Placeholder className="mt-3">
+            the welcome email series that people receive after they download the PDF (number of emails, subjects and text)
+          </Placeholder>
         </div>
       </div>
     </section>

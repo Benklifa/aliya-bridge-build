@@ -1,5 +1,6 @@
 import Layout from "../components/Layout";
 import { Mail } from "lucide-react";
+import WhyUs from "../components/WhyUs";
 
 const About = () => {
   const teamMembers = [
@@ -7,7 +8,7 @@ const About = () => {
       name: "Michael Hanania Benklifa",
       title: "Managing Member & Chief Compliance Officer",
       credentials: "Series 65 | Licensed Life Insurance Producer | Dual MBA",
-      bio: "Michael Hanania Benklifa is the Managing Member and Chief Compliance Officer of Aliya Financial LLC, and has 30 years of experience in the financial industry. He is a Series 65–licensed Investment Adviser Representative and a Licensed Life Insurance Producer. Michael has also earned his FINRA Series 7 and 63, along with dual MBAs from Texas A&M University and École Supérieure de Commerce in France. He holds a B.A. in Philosophy and is fluent in English, Hebrew, and French.\n\nHis practice focuses on cross-border financial planning, including multi-currency portfolio management, tax-aware investment strategies, and options-based growth and income strategies.",
+      bio: "Michael Hanania Benklifa is the Managing Member and Chief Compliance Officer of Aliya Financial LLC, and has 30 years of experience in the financial industry. He is a Series 65 licensed Investment Adviser Representative and a Licensed Life Insurance Producer. Michael has also earned his FINRA Series 7 and 63, along with dual MBAs from Texas A&M University and École Supérieure de Commerce in France. He holds a B.A. in Philosophy, is fluent in English and French, and is conversant in Hebrew.\n\nHis practice focuses on cross-border investment advice, including multi-currency portfolio management, tax-aware investment strategies, and options-based growth and income strategies.",
       bookLinks: [
         { title: "Think Like an Option Trader", url: "https://www.amazon.com/Think-Like-Option-Trader-Options/dp/0133065308" },
         { title: "Profiting with Iron Condor Options", url: "https://www.amazon.com/Profiting-Iron-Condor-Options-Strategies/dp/0134394607" },
@@ -17,27 +18,13 @@ const About = () => {
     },
     {
       name: "Lisa Geller",
-      title: "Principal, Operations",
+      title: "Co-owner, Operations and Administration",
       credentials: "CISM | MBA (NYU Stern) | 25+ Years Banking Experience",
       bio: "Lisa Geller has over 25 years of experience in banking, finance, program management, and risk governance. She holds Certified Information Security Manager (CISM) and Open FAIR (Risk Analysis) certifications, a dual MBA in Finance and Technology from the NYU Stern School of Business, and a BA in Communications from SUNY Albany.\n\nHer work centers on client logistics, budgeting, financing and real estate solutions, and internal operations.",
       email: "Lisa@AliyaFinancial.com",
     }
   ];
 
-  const whyReasons = [
-    {
-      title: "Licensed Expertise",
-      description: "Registered Investment Adviser in the State of New Jersey, with proper licensing and credentials in U.S. financial markets"
-    },
-    {
-      title: "Cross-Border Focus",
-      description: "Knowledge of dual-country financial regulations and comprehensive planning needs"
-    },
-    {
-      title: "Client-Centered Approach",
-      description: "Dedicated to guiding families through the financial aspects of U.S.–Israel transitions"
-    }
-  ];
 
   return (
     <Layout>
@@ -49,8 +36,8 @@ const About = () => {
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              We provide comprehensive cross-border financial planning services and advisory solutions,
-              combining professional expertise with deep understanding of U.S.–Israel financial transitions.
+              We provide cross-border investment advice, combining professional experience with an
+              understanding of financial transitions between the U.S. and Israel.
             </p>
           </div>
         </div>
@@ -116,27 +103,9 @@ const About = () => {
             ))}
           </div>
 
-          {/* Why Aliya Financial */}
-          <div className="max-w-4xl mx-auto">
-            <h2 className="font-serif fs-h2 font-bold text-white text-center mb-12">
-              Why Aliya Financial
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {whyReasons.map((reason, index) => (
-                <div key={index} className="cta-panel shadow-lg p-6 text-center">
-                  <h3 className="font-semibold text-xl text-primary mb-3">
-                    {reason.title}
-                  </h3>
-                  <p className="text-primary/70 leading-snug">
-                    {reason.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
         </div>
       </div>
+      <WhyUs tone="dark" />
     </Layout>
   );
 };

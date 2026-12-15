@@ -13,7 +13,7 @@ const facts = [
   },
   {
     icon: Calendar,
-    text: "Each 12-month delay in enrolling in Medicare Part B may add ~10% to premiums—for life.",
+    text: "Each 12-month delay in enrolling in Medicare Part B may add ~10% to premiums for life.",
   },
   {
     icon: DollarSign,

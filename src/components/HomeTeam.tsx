@@ -1,3 +1,5 @@
+import Placeholder from "./Placeholder";
+
 const members = [
   {
     name: "Michael Hanania Benklifa",
@@ -6,7 +8,7 @@ const members = [
     photo: "/images/team/michael.jpg",
     alt: "Michael Hanania Benklifa",
     bio: [
-      "Michael Hanania Benklifa is the Managing Member and Chief Compliance Officer of Aliya Financial LLC, and has 30 years of experience in the financial industry. He is a Series 65 licensed Investment Adviser Representative and a Licensed Life Insurance Producer. Michael has also earned his FINRA Series 7 and 63, along with dual MBAs from Texas A&M University and École Supérieure de Commerce in France. He holds a B.A. in Philosophy.",
+      "Michael Hanania Benklifa is the Managing Member and Chief Compliance Officer of Aliya Financial LLC, and has 30 years of experience in the financial industry. He is a Series 65 licensed Investment Adviser Representative and a Licensed Life Insurance Producer. Michael has also earned his FINRA Series 7 and 63, along with dual MBAs from Texas A&M University and École Supérieure de Commerce in France. He holds a B.A. in Philosophy, is fluent in English and French, and is conversant in Hebrew.",
     ],
   },
   {
@@ -33,6 +35,9 @@ const HomeTeam = () => (
         <p className="text-center text-white font-serif-italic fs-body-lg mt-4 mb-8">
           A family-owned firm. Michael Benklifa provides all investment advice.
         </p>
+        <Placeholder className="max-w-3xl mx-auto mb-6">
+          confirm these two headshots for the live site, or supply final professional photos
+        </Placeholder>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {members.map((m) => (
             <div key={m.name} className="cta-panel shadow-lg p-6">
