@@ -14,13 +14,13 @@ const DOORS_CLOSING = "Life rarely opens just one at a time. Let's walk through 
 const LifeMoments = () => {
   const navigate = useNavigate();
   return (
-  <section id="life-moments" className="bg-primary pt-4 md:pt-6 pb-8 md:pb-10 scroll-mt-32" aria-labelledby="life-moments-heading">
+  <section id="life-moments" className="bg-primary pt-1 md:pt-2 pb-8 md:pb-10 scroll-mt-32" aria-labelledby="life-moments-heading">
     <div className="container mx-auto px-4">
       <div className="max-w-6xl mx-auto">
-        <h2 id="life-moments-heading" className="font-serif fs-h2 font-bold text-white text-center mb-2">
+        <h2 id="life-moments-heading" className="font-serif doors-heading font-bold text-white text-center mb-1">
           {DOORS_HEADING}
         </h2>
-        <hr className="hairline-gold mb-5 md:mb-6" />
+        <hr className="hairline-gold doors-rule mb-4 md:mb-5" />
 
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-4 sm:gap-x-6 list-none p-0 m-0">
           {lifeEvents.map((e) => {
@@ -39,18 +39,12 @@ const LifeMoments = () => {
                 >
                   <span className="sr-only">{e.label}</span>
                   <div className="door-scene" aria-hidden="true">
-                    <div className="door-frame">
-                      <div className="door-light" />
-                      <div className="door-panel">
-                        <span className="door-nameplate font-serif">{e.label}</span>
-                        <span className="door-mold door-mold-top" />
-                        <span className="door-mold door-mold-mid" />
-                        <span className="door-mold door-mold-bottom" />
-                        <span className="door-handle" />
-                        <span className="door-keyhole" />
-                      </div>
+                    <img className="door-back" src="/images/doors/door-back.webp" alt="" width={176} height={282} loading="lazy" decoding="async" />
+                    <div className="door-light" />
+                    <div className="door-panel">
+                      <img className="door-slab" src="/images/doors/door-slab.webp" alt="" width={158} height={266} loading="lazy" decoding="async" />
+                      <span className="door-nameplate font-serif">{e.label}</span>
                     </div>
-                    <div className="door-threshold" />
                   </div>
                 </Link>
               </li>

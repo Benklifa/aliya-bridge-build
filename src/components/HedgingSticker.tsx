@@ -15,7 +15,7 @@ const HedgingSticker = () => {
         <span className="hedging-sticker-body">It's been a rough couple of months. Were you hedged? Our clients were. Prayer is not an investment strategy.</span>
         <span className="hedging-sticker-cta">Click to learn more</span>
       </Link>
-      <p className="text-[11px] text-white/70 mt-3">Hedging involves costs and risks and does not prevent losses.</p>
+      <p className="text-[11px] text-white/70 mt-3">Hedging involves costs and risks and does not prevent&nbsp;losses.</p>
     </div>
   );
 };
