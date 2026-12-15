@@ -7,7 +7,6 @@ import { lifeEvents } from "@/data/lifeEvents";
  * door swings open a little to show warm light behind it. Aliya is one door among many.
  */
 // Swap the doors section wording here. Wording approved by Michael (Dec 15, 2026).
-const DOORS_LEAD_IN = "Life is full of surprises.";
 const DOORS_HEADING = "When one door closes, another opens";
 const DOORS_CLOSING = "Life rarely opens just one at a time. Let's walk through them together.";
 
@@ -15,7 +14,6 @@ const LifeMoments = () => (
   <section id="life-moments" className="bg-primary py-12 md:py-16 scroll-mt-32" aria-labelledby="life-moments-heading">
     <div className="container mx-auto px-4">
       <div className="max-w-6xl mx-auto">
-        <p className="fs-body-lg font-serif-italic text-gold-500 text-center mb-1">{DOORS_LEAD_IN}</p>
         <h2 id="life-moments-heading" className="font-serif fs-h2 font-bold text-white text-center mb-2">
           {DOORS_HEADING}
         </h2>
