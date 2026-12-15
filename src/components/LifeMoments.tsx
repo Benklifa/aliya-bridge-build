@@ -6,21 +6,20 @@ import { lifeEvents } from "@/data/lifeEvents";
  * variables so every palette works). Each door is a real link. On hover or keyboard focus the
  * door swings open a little to show warm light behind it. Aliya is one door among many.
  */
-// Swap the doors section heading and intro here. Michael is choosing a new heading.
-const DOORS_HEADING = "One door closes, another opens. Let's walk through together.";
-const DOORS_INTRO = "Life rarely opens just one. Explore as many as fit you.";
+// Swap the doors section wording here. Wording approved by Michael (Dec 15, 2026).
+const DOORS_LEAD_IN = "Life is full of surprises.";
+const DOORS_HEADING = "When one door closes, another opens";
+const DOORS_CLOSING = "Life rarely opens just one at a time. Let's walk through them together.";
 
 const LifeMoments = () => (
   <section id="life-moments" className="bg-primary py-12 md:py-16 scroll-mt-32" aria-labelledby="life-moments-heading">
     <div className="container mx-auto px-4">
       <div className="max-w-6xl mx-auto">
+        <p className="fs-body-lg font-serif-italic text-gold-500 text-center mb-1">{DOORS_LEAD_IN}</p>
         <h2 id="life-moments-heading" className="font-serif fs-h2 font-bold text-white text-center mb-2">
           {DOORS_HEADING}
         </h2>
-        <hr className="hairline-gold" />
-        <p className="fs-body-lg font-serif-italic text-white text-center max-w-2xl mx-auto mt-4 mb-10">
-          {DOORS_INTRO}
-        </p>
+        <hr className="hairline-gold mb-10" />
 
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-8 sm:gap-x-6 list-none p-0 m-0">
           {lifeEvents.map((e) => {
@@ -53,6 +52,10 @@ const LifeMoments = () => (
             );
           })}
         </ul>
+
+        <p className="fs-body-lg font-serif-italic text-gold-500 text-center max-w-2xl mx-auto mt-12">
+          {DOORS_CLOSING}
+        </p>
       </div>
     </div>
   </section>
