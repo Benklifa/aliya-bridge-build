@@ -6,16 +6,20 @@ import { lifeEvents } from "@/data/lifeEvents";
  * variables so every palette works). Each door is a real link. On hover or keyboard focus the
  * door swings open a little to show warm light behind it. Aliya is one door among many.
  */
+// Swap the doors section heading and intro here. Michael is choosing a new heading.
+const DOORS_HEADING = "Which door are you walking through?";
+const DOORS_INTRO = "Every big moment opens a new door. Pick yours, and let's walk through it together.";
+
 const LifeMoments = () => (
   <section id="life-moments" className="bg-primary py-12 md:py-16 scroll-mt-32" aria-labelledby="life-moments-heading">
     <div className="container mx-auto px-4">
       <div className="max-w-6xl mx-auto">
         <h2 id="life-moments-heading" className="font-serif fs-h2 font-bold text-white text-center mb-2">
-          Which door are you walking through?
+          {DOORS_HEADING}
         </h2>
         <hr className="hairline-gold" />
         <p className="fs-body-lg font-serif-italic text-white text-center max-w-2xl mx-auto mt-4 mb-10">
-          Every big moment opens a new door. Pick yours, and let's walk through it together.
+          {DOORS_INTRO}
         </p>
 
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-8 sm:gap-x-6 list-none p-0 m-0">

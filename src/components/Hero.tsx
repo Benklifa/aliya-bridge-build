@@ -1,7 +1,6 @@
 import { Users } from "lucide-react";
 import { scrollToId } from "@/lib/scrollToAnchor";
 import Placeholder from "./Placeholder";
-import LifeEventLinks from "./LifeEventLinks";
 
 // Swap the hero headline here (two lines; the second line is shown in gold). Michael has not picked a final one.
 const HERO_LINE_1 = "Investment Advice for Life's";
@@ -58,10 +57,6 @@ const Hero = () => {
               <Users size={22} />
               Meet our team
             </a>
-          </div>
-
-          <div className="mt-10">
-            <LifeEventLinks />
           </div>
 
           <Placeholder className="mt-8 max-w-xl mx-auto">
