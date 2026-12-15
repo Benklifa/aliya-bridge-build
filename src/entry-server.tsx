@@ -3,6 +3,7 @@ import { StaticRouter } from "react-router-dom/server";
 import type { ReactNode } from "react";
 import App from "./App";
 import { lifeEvents } from "./data/lifeEvents";
+import { audiences } from "./data/audiences";
 export { routeMeta } from "./lib/routeMeta";
 
 export const routes: string[] = [
@@ -11,6 +12,8 @@ export const routes: string[] = [
   "/readiness", "/where-should-i-live", "/am-i-ready-to-buy", "/tools", "/glossary",
   "/disclosures", "/privacy", "/borrow-against-portfolio", "/aliya-plan",
   ...lifeEvents.map((e) => `/life-events/${e.slug}`),
+  "/who-we-serve",
+  ...audiences.map((a) => `/who-we-serve/${a.slug}`),
 ];
 
 // Routes prerendered with <meta name="robots" content="noindex">.

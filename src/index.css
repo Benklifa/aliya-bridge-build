@@ -16,6 +16,15 @@
     --soft-white: 210 17% 98%;          /* #F8F9FA - Background */
     --cream: 42 48% 86%;                /* #EDE3CC - Warm cream/tan background */
     --teal-highlight: 188 44% 39%;      /* #3A8D92 - Teal highlights (legacy, not used by current brand) */
+    /* Brand shades as variables (same values as before) so the preview palette switcher can override them */
+    --navy-50: 218 42% 95%;
+    --navy-100: 218 42% 90%;
+    --navy-600: 218 42% 14%;
+    --navy-900: 218 42% 9%;
+    --gold-50: 41 54% 95%;
+    --gold-100: 41 54% 90%;
+    --gold-600: 41 54% 46%;
+    --gold-700: 41 64% 29%;
     
     /* Semantic color system */
     --background: var(--navy-primary);
@@ -63,6 +72,55 @@
     --sidebar-border: 220 13% 91%;
 
     --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Preview only (b: Navy and sand). Never ship. */
+  html.palette-navy-sand {
+    --navy-primary: 215 51% 25%;
+    --navy-light: 215 51% 39%;
+    --navy-50: 215 51% 95%;
+    --navy-100: 215 51% 90%;
+    --navy-600: 215 51% 21%;
+    --navy-900: 215 51% 16%;
+    --gold-accent: 41 54% 54%;
+    --gold-light: 41 54% 66%;
+    --gold-50: 41 54% 95%;
+    --gold-100: 41 54% 90%;
+    --gold-600: 41 54% 46%;
+    --gold-700: 41 64% 30%;
+    --cream: 40 44% 84%;
+  }
+  /* Preview only (c: Ink and olive). Never ship. */
+  html.palette-ink-olive {
+    --navy-primary: 210 4% 18%;
+    --navy-light: 210 4% 32%;
+    --navy-50: 210 4% 95%;
+    --navy-100: 210 4% 90%;
+    --navy-600: 210 4% 14%;
+    --navy-900: 210 4% 9%;
+    --gold-accent: 75 36% 35%;
+    --gold-light: 75 36% 47%;
+    --gold-50: 75 36% 95%;
+    --gold-100: 75 36% 90%;
+    --gold-600: 75 36% 27%;
+    --gold-700: 75 46% 15%;
+    --cream: 40 45% 94%;
+  }
+  /* Preview only (d: Sea and stone). Never ship. */
+  html.palette-sea-stone {
+    --navy-primary: 187 61% 30%;
+    --navy-light: 187 61% 44%;
+    --navy-50: 187 61% 95%;
+    --navy-100: 187 61% 90%;
+    --navy-600: 187 61% 26%;
+    --navy-900: 187 61% 21%;
+    --gold-accent: 17 56% 51%;
+    --gold-light: 17 56% 63%;
+    --gold-50: 17 56% 95%;
+    --gold-100: 17 56% 90%;
+    --gold-600: 17 56% 43%;
+    --gold-700: 17 66% 30%;
+    --cream: 37 27% 94%;
   }
 
   .dark {

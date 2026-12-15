@@ -1,8 +1,7 @@
 import Layout from "@/components/Layout";
 import Hero from "@/components/Hero";
-import HomeWhoWeHelp from "@/components/HomeWhoWeHelp";
+import WhoWeServe from "@/components/WhoWeServe";
 import HomeTeam from "@/components/HomeTeam";
-import WhyUs from "@/components/WhyUs";
 import DidYouKnowTicker from "@/components/DidYouKnowTicker";
 import HomeServices from "@/components/HomeServices";
 import HomeHowItWorks from "@/components/HomeHowItWorks";
@@ -14,9 +13,8 @@ const Index = () => {
   return (
     <Layout>
       <Hero />
-      <HomeWhoWeHelp />
+      <WhoWeServe />
       <HomeTeam />
-      <WhyUs />
       <DidYouKnowTicker />
       <HomeServices />
       <HomeHowItWorks />

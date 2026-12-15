@@ -50,20 +50,20 @@ export default {
         // Aliya Financial brand colors
         navy: {
           DEFAULT: "hsl(var(--navy-primary))",
-          50: "hsl(218 42% 95%)",
-          100: "hsl(218 42% 90%)",
+          50: "hsl(var(--navy-50))",
+          100: "hsl(var(--navy-100))",
           500: "hsl(var(--navy-primary))",
-          600: "hsl(218 42% 14%)",
-          900: "hsl(218 42% 9%)",
+          600: "hsl(var(--navy-600))",
+          900: "hsl(var(--navy-900))",
         },
         gold: {
           DEFAULT: "hsl(var(--gold-accent))",
-          50: "hsl(41 54% 95%)",
-          100: "hsl(41 54% 90%)",
+          50: "hsl(var(--gold-50))",
+          100: "hsl(var(--gold-100))",
           500: "hsl(var(--gold-accent))",
-          600: "hsl(41 54% 46%)",
+          600: "hsl(var(--gold-600))",
           // Darker gold for text and links on white or cream (WCAG AA, 4.8:1 or better).
-          700: "hsl(41 64% 29%)",
+          700: "hsl(var(--gold-700))",
         },
         teal: {
           DEFAULT: "hsl(var(--teal-highlight))",

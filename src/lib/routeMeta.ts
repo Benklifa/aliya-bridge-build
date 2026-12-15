@@ -5,6 +5,7 @@
 // Copy rules: "Aliya" (no h), "adviser" (never "planner"), no em or en dashes,
 // no performance, rate, testimonial, or superlative claims.
 import { lifeEvents } from "@/data/lifeEvents";
+import { audiences } from "@/data/audiences";
 
 export interface RouteMetaEntry {
   title: string;
@@ -108,6 +109,17 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
     title: t("Preparing for Aliya"),
     description: "U.S. money questions to consider before a move to Israel. General information, not a recommendation.",
   },
+  "/who-we-serve": {
+    title: t("Who We Serve"),
+    description:
+      "Who Aliya Financial serves: Americans getting ready to make Aliya, people approaching retirement, families facing a life change, and investors interested in hedging strategies.",
+  },
+  ...Object.fromEntries(
+    audiences.map((a) => [
+      `/who-we-serve/${a.slug}`,
+      { title: t(a.pageTitle), description: a.metaDescription },
+    ]),
+  ),
   ...Object.fromEntries(
     lifeEvents.map((e) => [
       `/life-events/${e.slug}`,

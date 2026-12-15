@@ -31,6 +31,9 @@ import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 import MetaPixelTracker from "./components/MetaPixelTracker";
 import RouteMeta from "./components/RouteMeta";
+import WhoWeServePage from "./pages/WhoWeServePage";
+import AudiencePage from "./pages/AudiencePage";
+import PaletteSwitcher from "./components/PaletteSwitcher";
 import { Analytics } from "@vercel/analytics/react";
 
 // Routes are wrapped by a router passed in: BrowserRouter on the client,
@@ -49,6 +52,7 @@ const App = ({ Router = DefaultRouter }: { Router?: RouterShell }) => {
         <ScrollToTop />
         <MetaPixelTracker />
         <RouteMeta />
+        <PaletteSwitcher />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/framework" element={<Framework />} />
@@ -74,6 +78,8 @@ const App = ({ Router = DefaultRouter }: { Router?: RouterShell }) => {
           <Route path="/aliya-plan" element={<AliyaPlan />} />
           <Route path="/borrow-against-portfolio" element={<BorrowAgainstPortfolio />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/who-we-serve" element={<WhoWeServePage />} />
+          <Route path="/who-we-serve/:slug" element={<AudiencePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>

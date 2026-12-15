@@ -1,6 +1,5 @@
 import Layout from "../components/Layout";
 import { Mail } from "lucide-react";
-import WhyUs from "../components/WhyUs";
 
 const About = () => {
   const teamMembers = [
@@ -36,8 +35,8 @@ const About = () => {
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              We provide cross-border investment advice, combining professional experience with an
-              understanding of financial transitions between the U.S. and Israel.
+              We're Michael and Lisa, a husband and wife team. We made Aliya ourselves, and now we help
+              families get their investments ready for the same journey. Michael provides all investment advice.
             </p>
           </div>
         </div>
@@ -105,7 +104,6 @@ const About = () => {
 
         </div>
       </div>
-      <WhyUs tone="dark" />
     </Layout>
   );
 };

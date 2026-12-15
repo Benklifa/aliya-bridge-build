@@ -33,7 +33,7 @@ const HomeTeam = () => (
         </h2>
         <hr className="hairline-gold" />
         <p className="text-center text-white font-serif-italic fs-body-lg mt-4 mb-8">
-          A family-owned firm. Michael Benklifa provides all investment advice.
+          A husband and wife team. Michael Benklifa provides all investment advice.
         </p>
         <Placeholder className="max-w-3xl mx-auto mb-6">
           confirm these two headshots for the live site, or supply final professional photos
