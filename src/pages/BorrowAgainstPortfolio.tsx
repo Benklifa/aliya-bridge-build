@@ -190,7 +190,7 @@ const BorrowAgainstPortfolio = () => {
       </div>
 
       {/* 2. How it works */}
-      <div className="py-10 bg-white">
+      <div className="py-10 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-serif text-2xl font-bold text-primary text-center mb-6">How It Works</h2>
@@ -232,7 +232,7 @@ const BorrowAgainstPortfolio = () => {
       </div>
 
       {/* 4. Lender, conflict, and tax statements */}
-      <div className="py-10 bg-white">
+      <div className="py-10 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
@@ -258,7 +258,7 @@ const BorrowAgainstPortfolio = () => {
       </div>
 
       {/* 5. Risks (calm navy panel, kept in main body before the form) */}
-      <div id="risks" className="py-10 bg-white scroll-mt-24">
+      <div id="risks" className="py-10 bg-[hsl(37.5_26.7%_94.1%)] scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto bg-primary border border-gold-500/50 rounded-lg p-6 md:p-8">
             <h2 className="font-serif text-2xl font-bold text-white mb-3 flex items-center gap-2">
@@ -286,7 +286,7 @@ const BorrowAgainstPortfolio = () => {
           <div className="max-w-lg mx-auto cta-panel shadow-lg p-8">
             {isSubmitted ? (
               <div className="text-center">
-                <CheckCircle size={48} className="text-gold-500 mx-auto mb-4" />
+                <CheckCircle size={48} className="text-teal mx-auto mb-4" />
                 <h2 className="font-serif text-2xl font-bold text-primary mb-2">Thank You</h2>
                 <p className="text-primary/80">
                   Your request has been received. We will be in touch to schedule your consultation.
@@ -342,7 +342,7 @@ const BorrowAgainstPortfolio = () => {
       </div>
 
       {/* 7. Page footer statement */}
-      <div className="py-6 bg-white">
+      <div className="py-6 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <p className="max-w-4xl mx-auto text-center text-sm text-muted-foreground">
             Educational only, not individual tax, legal, or investment advice. Aliya Financial, LLC is an investment adviser registered in New Jersey; registration does not imply a certain level of skill or training. Insurance is offered separately through a licensed agent and pays commissions. Aliya Financial is based in the United States and is not licensed in Israel.

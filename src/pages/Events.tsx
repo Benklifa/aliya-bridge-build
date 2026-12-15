@@ -84,7 +84,7 @@ const Events = () => {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-white py-8 sm:py-16">
+      <div className="min-h-screen bg-[hsl(37.5_26.7%_94.1%)] py-8 sm:py-16">
         <div className="container mx-auto px-4">
           <div className="mb-8 sm:mb-16">
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4">
@@ -97,7 +97,7 @@ const Events = () => {
 
           <div className="max-w-3xl mx-auto space-y-6 sm:space-y-8">
             {events.length === 0 && (
-              <div className="bg-white rounded-lg shadow-md p-6 text-center">
+              <div className="bg-[hsl(37.5_26.7%_94.1%)] rounded-lg shadow-md p-6 text-center">
                 <p className="text-base sm:text-lg text-black mb-4">
                   There are no upcoming events right now. Please check back later.
                 </p>
@@ -110,7 +110,7 @@ const Events = () => {
               return (
                 <div
                   key={event.id}
-                  className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow p-4 sm:p-6"
+                  className="bg-[hsl(37.5_26.7%_94.1%)] rounded-lg shadow-md hover:shadow-xl transition-shadow p-4 sm:p-6"
                 >
                   <h3 className="text-xl sm:text-2xl font-serif font-bold text-primary mb-3 sm:mb-4">
                     {event.title}
@@ -153,7 +153,7 @@ const Events = () => {
       {/* Registration Modal */}
       {selectedEvent && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-hidden">
+          <div className="bg-[hsl(37.5_26.7%_94.1%)] rounded-lg max-w-3xl w-full max-h-[90vh] overflow-hidden">
             <div className="p-4 sm:p-6">
               <div className="flex justify-between items-start mb-4 sm:mb-6">
                 <h2 className="text-xl sm:text-2xl font-serif font-bold text-primary">

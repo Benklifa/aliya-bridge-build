@@ -14,6 +14,7 @@ const About = () => {
       ],
       riskNote: "Note: Certain investment strategies, including derivatives and alternatives, involve significant risk and may not be suitable for all investors.",
       email: "Michael@AliyaFinancial.com",
+      photo: "/images/team/michael.jpg",
     },
     {
       name: "Lisa Geller",
@@ -21,6 +22,7 @@ const About = () => {
       credentials: "CISM | MBA (NYU Stern) | 25+ Years Banking Experience",
       bio: "Lisa Geller has over 25 years of experience in banking, finance, program management, and risk governance. She holds Certified Information Security Manager (CISM) and Open FAIR (Risk Analysis) certifications, a dual MBA in Finance and Technology from the NYU Stern School of Business, and a BA in Communications from SUNY Albany.\n\nHer work centers on client logistics, budgeting, financing and real estate solutions, and internal operations.",
       email: "Lisa@AliyaFinancial.com",
+      photo: "/images/team/lisa.jpg",
     }
   ];
 
@@ -63,15 +65,28 @@ const About = () => {
           <div className="max-w-4xl mx-auto space-y-10 mb-16">
             {teamMembers.map((member, index) => (
               <div key={index} className="cta-panel shadow-lg p-8 md:p-10">
+                <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-7 mb-4">
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    width={400}
+                    height={480}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-32 h-[9.6rem] sm:w-40 sm:h-48 rounded-md object-cover flex-shrink-0 mx-auto sm:mx-0"
+                  />
+                  <div>
                 <h2 className="font-serif fs-h2 font-bold text-primary mb-1">
                   {member.name}
                 </h2>
                 <h3 className="fs-body-lg font-serif-italic text-gold-600 mb-2">
                   {member.title}
                 </h3>
-                <p className="text-primary/70 mb-4 fs-body">
+                <p className="text-primary/70 fs-body">
                   {member.credentials}
                 </p>
+                  </div>
+                </div>
 
                 <div className="prose prose-lg max-w-none mb-4">
                   {member.bio.split('\n\n').map((paragraph, i) => (

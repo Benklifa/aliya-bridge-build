@@ -2,7 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import { Mail, MapPin, Menu, X, Phone } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import AliyaBuddy from "./AliyaBuddy";
-import MarketTicker from "./MarketTicker";
 
 const Navigation = () => {
   const location = useLocation();
@@ -185,10 +184,6 @@ const Navigation = () => {
           </div>
         </div>
       </header>
-
-      {/* Scrolling market/exchange-rate tape — sits between the dark title
-          banner and the nav band */}
-      <MarketTicker />
 
       {/* Desktop Navigation — its own band under the dark banner, centered
           on the same axis as the title and page body rather than pinned

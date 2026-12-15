@@ -24,7 +24,7 @@ const services = [
 ];
 
 const HomeServices = () => (
-  <section className="py-10 bg-white" aria-labelledby="home-services-heading">
+  <section className="py-10 bg-[hsl(37.5_26.7%_94.1%)]" aria-labelledby="home-services-heading">
     <div className="container mx-auto px-4">
       <div className="max-w-5xl mx-auto">
         <h2 id="home-services-heading" className="font-serif text-2xl font-bold text-primary text-center mb-2">

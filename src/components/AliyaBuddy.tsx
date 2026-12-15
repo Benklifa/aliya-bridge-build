@@ -83,7 +83,7 @@ const AliyaBuddy = () => {
             href={linkMatch[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 hover:text-blue-800 underline font-medium"
+            className="text-primary hover:text-teal underline font-medium"
           >
             {linkMatch[1]}
           </a>
@@ -99,7 +99,7 @@ const AliyaBuddy = () => {
       {!isOpen && (
         <button
           aria-label="Open Aliya Buddy chat assistant" onClick={() => setIsOpen(true)}
-          className="aliya-buddy-button fixed left-6 top-1/2 z-50 bg-white hover:bg-gray-50 rounded-full shadow-2xl transition-all hover:scale-105 border-4 border-primary hover:animate-bounce"
+          className="aliya-buddy-button fixed left-6 top-1/2 z-50 bg-[hsl(37.5_26.7%_94.1%)] hover:bg-gray-50 rounded-full shadow-2xl transition-all hover:scale-105 border-4 border-primary hover:animate-bounce"
           aria-label="Open Aliya Buddy Chat"
           style={{ 
             width: '120px', 
@@ -116,14 +116,14 @@ const AliyaBuddy = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 w-[90vw] sm:w-96 h-[600px] max-h-[80vh] bg-white rounded-lg shadow-2xl flex flex-col border border-gray-200">
+        <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 w-[90vw] sm:w-96 h-[600px] max-h-[80vh] bg-[hsl(37.5_26.7%_94.1%)] rounded-lg shadow-2xl flex flex-col border border-gray-200">
           {/* Header */}
           <div className="bg-primary text-white p-4 rounded-t-lg flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <img 
                 src="/aliya-buddy-icon.png" 
                 alt="Aliya Buddy" 
-                className="w-10 h-10 rounded-full bg-white p-1"
+                className="w-10 h-10 rounded-full bg-[hsl(37.5_26.7%_94.1%)] p-1"
               />
               <div>
                 <h3 className="font-semibold">Aliya Buddy</h3>
@@ -153,7 +153,7 @@ const AliyaBuddy = () => {
                   className={`max-w-[80%] rounded-lg p-3 ${
                     message.role === "user"
                       ? "bg-primary text-white"
-                      : "bg-white border border-gray-200"
+                      : "bg-[hsl(37.5_26.7%_94.1%)] border border-gray-200"
                   }`}
                 >
                   <p className={`text-sm whitespace-pre-wrap ${
@@ -170,7 +170,7 @@ const AliyaBuddy = () => {
             
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-white text-black border border-gray-200 rounded-lg p-3">
+                <div className="bg-[hsl(37.5_26.7%_94.1%)] text-black border border-gray-200 rounded-lg p-3">
                   <div className="flex space-x-2">
                     <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
                     <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
@@ -184,7 +184,7 @@ const AliyaBuddy = () => {
           </div>
 
           {/* Input Area */}
-          <div className="p-4 border-t border-gray-200 bg-white rounded-b-lg">
+          <div className="p-4 border-t border-gray-200 bg-[hsl(37.5_26.7%_94.1%)] rounded-b-lg">
             <div className="flex space-x-2">
               <input
                 type="text"
@@ -193,7 +193,7 @@ const AliyaBuddy = () => {
                 onKeyPress={handleKeyPress}
                 placeholder="Ask me about Aliyah..."
                 disabled={isLoading}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent disabled:bg-gray-100 disabled:cursor-not-allowed text-sm"
+                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent disabled:bg-[hsl(37.5_26.7%_94.1%)] disabled:cursor-not-allowed text-sm"
               />
               <button
                 onClick={sendMessage}

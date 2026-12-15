@@ -12,7 +12,7 @@ const FrameworkYrusha = () => {
             <div className="text-center mb-12">
               <div className="flex justify-center mb-6">
                 <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center">
-                  <Users size={32} className="text-purple-600" />
+                  <Users size={32} className="text-teal" />
                 </div>
               </div>
               <div className="mb-4">

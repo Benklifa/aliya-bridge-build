@@ -51,7 +51,7 @@ const Privacy = () => {
         </div>
       </div>
 
-      <div className="py-12 bg-white">
+      <div className="py-12 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="border-l-4 border-gold-500 bg-card/50 p-6 mb-10 rounded-r-lg">

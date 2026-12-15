@@ -12,7 +12,7 @@ const FrameworkLive = () => {
             <div className="text-center mb-12">
               <div className="flex justify-center mb-6">
                 <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center">
-                  <Heart size={32} className="text-red-600" />
+                  <Heart size={32} className="text-primary" />
                 </div>
               </div>
               <div className="mb-4">

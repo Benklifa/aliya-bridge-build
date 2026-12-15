@@ -377,8 +377,8 @@ const WhereShouldILive = () => {
                       key={idx}
                       className={`px-3 py-1 rounded-full text-sm font-medium ${
                         p.type === 'hard' ? 'bg-red-100 text-red-800' :
-                        p.type === 'high' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-blue-100 text-blue-800'
+                        p.type === 'high' ? 'bg-[hsl(40_43.9%_83.9%)] text-primary' :
+                        'bg-[hsl(40_43.9%_83.9%)] text-primary'
                       }`}
                     >
                       {p.text.substring(0, 40)}... ({p.value}/10)
@@ -418,19 +418,19 @@ const WhereShouldILive = () => {
                     <tbody>
                       <tr>
                         <td className="border-2 border-gray-300 p-3 bg-gray-50 font-semibold">High Affordability</td>
-                        <td className="border-2 border-gray-300 p-4 bg-green-50">
-                          <div className="font-bold text-green-800 mb-2">🟢 Prime Fit</div>
+                        <td className="border-2 border-gray-300 p-4 bg-[hsl(40_43.9%_83.9%)]">
+                          <div className="font-bold text-primary mb-2">🟢 Prime Fit</div>
                           <div className="text-sm text-gray-700">Affordable + aligned (e.g., Beit Shemesh)</div>
                         </td>
-                        <td className="border-2 border-gray-300 p-4 bg-yellow-50">
-                          <div className="font-bold text-yellow-800 mb-2">🟡 Value</div>
+                        <td className="border-2 border-gray-300 p-4 bg-[hsl(40_43.9%_83.9%)]">
+                          <div className="font-bold text-primary mb-2">🟡 Value</div>
                           <div className="text-sm text-gray-700">Budget-friendly but less Anglo (e.g., Rehovot)</div>
                         </td>
                       </tr>
                       <tr>
                         <td className="border-2 border-gray-300 p-3 bg-gray-50 font-semibold">Lower Affordability</td>
-                        <td className="border-2 border-gray-300 p-4 bg-yellow-50">
-                          <div className="font-bold text-yellow-800 mb-2">🟡 Stretch</div>
+                        <td className="border-2 border-gray-300 p-4 bg-[hsl(40_43.9%_83.9%)]">
+                          <div className="font-bold text-primary mb-2">🟡 Stretch</div>
                           <div className="text-sm text-gray-700">Ideal lifestyle, price pressure (e.g., Modi'in)</div>
                         </td>
                         <td className="border-2 border-gray-300 p-4 bg-red-50">
@@ -465,7 +465,7 @@ const WhereShouldILive = () => {
                         <p>
                           <strong>Attribution:</strong>{" "}
                           {comm.attribution.map((attr, i) => (
-                            <span key={i} className={attr.points > 0 ? "text-green-700" : "text-red-700"}>
+                            <span key={i} className={attr.points > 0 ? "text-primary" : "text-red-700"}>
                               {attr.factor} ({attr.points > 0 ? '+' : ''}{attr.points}){i < comm.attribution.length - 1 ? ', ' : ''}
                             </span>
                           ))}
@@ -584,7 +584,7 @@ const WhereShouldILive = () => {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-gray-700 mt-4 p-4 bg-blue-50 rounded-lg">
+                <p className="text-gray-700 mt-4 p-4 bg-[hsl(40_43.9%_83.9%)] rounded-lg">
                   <strong>Interpretation:</strong> Your budget comfortably supports Beit Shemesh and Rehovot; Modi'in stretches your target by ₪1.5K.
                 </p>
               </Card>
@@ -756,7 +756,7 @@ const WhereShouldILive = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <Card className="p-6 sm:p-8">
-              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 mb-8">
+              <div className="bg-[hsl(40_43.9%_83.9%)] border-2 border-[hsl(40_43.9%_70%)] rounded-lg p-6 mb-8">
                 <p className="text-lg font-bold text-gray-900 leading-relaxed">
                   Rate each statement from 0 (Strongly Disagree) to 10 (Strongly Agree). Your responses will generate a personalized community matching report.
                 </p>
@@ -770,7 +770,7 @@ const WhereShouldILive = () => {
                     </h3>
                     <div className="space-y-4">
                       {questions.map((question) => (
-                        <div key={question.id} className="bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+                        <div key={question.id} className="bg-[hsl(37.5_26.7%_94.1%)] p-4 rounded-lg border border-gray-200 hover:border-teal transition-colors">
                           <label className="text-base font-semibold text-gray-900 mb-3 block">
                             {question.id}. {question.text}
                           </label>

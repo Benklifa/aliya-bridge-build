@@ -32,7 +32,7 @@ const RealEstateReadinessParent = () => {
               
               {/* CTA 1: Where Should I Live? */}
               <Card 
-                className="p-8 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-teal border-2 border-gray-200 bg-white"
+                className="p-8 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-teal border-2 border-gray-200 bg-[hsl(37.5_26.7%_94.1%)]"
                 onClick={() => navigate('/where-should-i-live')}
               >
                 <div className="text-center space-y-4">
@@ -56,7 +56,7 @@ const RealEstateReadinessParent = () => {
 
               {/* CTA 2: Am I Ready to Buy? */}
               <Card 
-                className="p-8 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-teal border-2 border-gray-200 bg-white"
+                className="p-8 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-teal border-2 border-gray-200 bg-[hsl(37.5_26.7%_94.1%)]"
                 onClick={() => navigate('/am-i-ready-to-buy')}
               >
                 <div className="text-center space-y-4">
@@ -82,7 +82,7 @@ const RealEstateReadinessParent = () => {
 
             {/* Additional Info Section */}
             <div className="mt-12 text-center">
-              <Card className="p-6 bg-blue-50 border-blue-200">
+              <Card className="p-6 bg-[hsl(40_43.9%_83.9%)] border-[hsl(40_43.9%_70%)]">
                 <p className="text-gray-800 leading-relaxed">
                   <strong>Not sure which path to take?</strong> Start with "Where Should I Live?" to explore communities, 
                   then move to "Am I Ready to Buy?" to assess your financial readiness for property purchase.

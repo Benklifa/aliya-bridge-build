@@ -9,13 +9,13 @@
 @layer base {
   :root {
     /* Aliya Financial Brand Colors */
-    --navy-primary: 218 42% 18%;        /* #1B2942 - Dark Navy (print ad) */
+    --navy-primary: 214.7 50.8% 24.7%;   /* #1F3A5F - Navy */
     --navy-light: 218 32% 32%;          /* Lighter navy for cards */
-    --gold-accent: 41 54% 54%;          /* #C9A24B - Gold accents (print ad) */
-    --gold-light: 41 44% 66%;           /* Lighter gold */
-    --soft-white: 210 17% 98%;          /* #F8F9FA - Background */
-    --cream: 42 48% 86%;                /* #EDE3CC - Warm cream/tan background */
-    --teal-highlight: 188 44% 39%;      /* #3A8D92 - Teal highlights (legacy, not used by current brand) */
+    --gold-accent: 40 43.9% 83.9%;       /* #E8DCC4 - Sand (replaces the old gold accent) */
+    --gold-light: 40 43.9% 90%;          /* Lighter sand */
+    --soft-white: 37.5 26.7% 94.1%;      /* #F4F1EC - Stone */
+    --cream: 40 43.9% 83.9%;             /* #E8DCC4 - Sand */
+    --teal-highlight: 187.2 60.5% 29.8%; /* #1E6F7A - Teal */
     
     /* Semantic color system */
     --background: var(--navy-primary);
@@ -158,7 +158,7 @@
   .fs-body-lg { font-size: var(--fs-body-lg); }
   .fs-body { font-size: var(--fs-body); }
 
-  /* Fine gold hairline rule under major headlines */
+  /* Fine sand hairline rule under major headlines */
   .hairline-gold {
     width: 4rem;
     height: 1px;
@@ -167,14 +167,14 @@
     border: none;
   }
 
-  /* Boxed cream CTA panel */
+  /* Boxed sand CTA panel */
   .cta-panel {
     background: hsl(var(--cream));
     color: hsl(var(--navy-primary));
     border-radius: 0.5rem;
   }
 
-  /* Small gold diamond bullet markers */
+  /* Small sand diamond bullet markers */
   .diamond-bullets {
     list-style: none;
     padding-left: 0;
@@ -243,19 +243,6 @@
     to { opacity: 1; transform: translateX(0); }
   }
 
-  /* Scrolling market-data tape — two copies of the content sit side by
-     side and the track scrolls exactly one copy's width for a seamless loop. */
-  .market-ticker-track {
-    width: max-content;
-    animation: marketTickerScroll 45s linear infinite;
-  }
-  .market-ticker-track:hover {
-    animation-play-state: paused;
-  }
-  @keyframes marketTickerScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
 
   /* Puzzle card utilities */
   .puzzle-card {
@@ -304,4 +291,39 @@
     transform: translateX(-50%);
     background: hsl(var(--background));
   }
+}
+
+/* Navy/teal palette (Dec 16 back-to-basics preview).
+   Navy #1F3A5F for header, hero and footer with white text; teal #1E6F7A for filled
+   accents such as buttons, with white text; stone #F4F1EC page backgrounds; sand #E8DCC4
+   for panels and bands. Legacy "gold" utility class names are kept but recolored. */
+.btn-gold,
+.bg-gold-500 {
+  background-color: hsl(var(--teal-highlight));
+  color: #fff;
+}
+.btn-gold:hover,
+.bg-gold-500:hover,
+.hover\:bg-gold-500:hover,
+.hover\:bg-gold-600:hover {
+  background-color: hsl(187.2 60.5% 24%);
+}
+.group:hover .group-hover\:bg-gold-500 {
+  background-color: hsl(var(--teal-highlight));
+}
+.group:hover .group-hover\:text-primary {
+}
+footer,
+footer.bg-navy-50 {
+  background-color: hsl(var(--navy-primary));
+  border-color: hsl(214.7 40% 38%);
+}
+footer, footer *, footer .text-primary, footer .text-muted-foreground,
+footer h1, footer h2, footer h3, footer h4,
+footer a, footer p, footer span, footer strong, footer div, footer svg {
+  color: #fff;
+}
+footer .border-border,
+footer .border-t {
+  border-color: rgba(255, 255, 255, 0.25);
 }

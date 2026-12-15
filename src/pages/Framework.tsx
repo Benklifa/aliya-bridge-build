@@ -9,35 +9,35 @@ const Framework = () => {
       letter: "A",
       title: "Align",
       tagline: "Align your financial reality with your Aliyah vision through comprehensive budgeting and lifestyle planning.",
-      color: "border-blue-500"
+      color: "border-teal"
     },
     {
       id: "l",
       letter: "L", 
       title: "Live",
       tagline: "Plan for longevity and rising late-life costs; integrate annuities and long-term care strategies.",
-      color: "border-green-500"
+      color: "border-teal"
     },
     {
       id: "i",
       letter: "I",
       title: "Invest",
       tagline: "Build reliable income streams while managing the 10-year tax window and balancing growth with protection.",
-      color: "border-purple-500"
+      color: "border-teal"
     },
     {
       id: "y",
       letter: "Y",
       title: "Y'rusha (Legacy)",
       tagline: "Cross-border estate questions: beneficiary reviews and coordination with your estate attorneys.",
-      color: "border-orange-500"
+      color: "border-teal"
     },
     {
       id: "adapt",
       letter: "A",
       title: "Adapt", 
       tagline: "Maintain liquidity and flexibility with cash reserves, currency access, and practical lending solutions.",
-      color: "border-red-500"
+      color: "border-primary"
     }
   ];
 
@@ -82,7 +82,7 @@ const Framework = () => {
                   className="group"
                   onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
                 >
-                  <div className={`bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-6 md:p-8 border-l-4 ${element.color} h-full flex flex-col justify-between`}>
+                  <div className={`bg-[hsl(37.5_26.7%_94.1%)] rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-6 md:p-8 border-l-4 ${element.color} h-full flex flex-col justify-between`}>
                     <h3 className="text-2xl md:text-3xl font-bold text-primary mb-4 flex items-center">
                       <span className="text-accent mr-2">{element.letter}.</span>
                       {element.title}

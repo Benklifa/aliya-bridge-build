@@ -447,7 +447,7 @@ const AmIReadyToBuy = () => {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-gray-700 mt-6 p-4 bg-blue-50 rounded-lg">
+                <p className="text-gray-700 mt-6 p-4 bg-[hsl(40_43.9%_83.9%)] rounded-lg">
                   <strong>Interpretation:</strong> Your five-year projection shows homeownership becomes financially advantageous after approximately 6–7 years, assuming stable rates and 3% annual appreciation.
                 </p>
               </Card>
@@ -648,7 +648,7 @@ const AmIReadyToBuy = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <Card className="p-6 sm:p-8">
-              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 mb-8">
+              <div className="bg-[hsl(40_43.9%_83.9%)] border-2 border-[hsl(40_43.9%_70%)] rounded-lg p-6 mb-8">
                 <p className="text-lg font-bold text-gray-900 leading-relaxed">
                   Rate each statement from 0 (Strongly Disagree) to 10 (Strongly Agree). Your responses will generate a personalized readiness report.
                 </p>
@@ -662,7 +662,7 @@ const AmIReadyToBuy = () => {
                     </h3>
                     <div className="space-y-4">
                       {questions.map((question) => (
-                        <div key={question.id} className="bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+                        <div key={question.id} className="bg-[hsl(37.5_26.7%_94.1%)] p-4 rounded-lg border border-gray-200 hover:border-teal transition-colors">
                           <label className="text-base font-semibold text-gray-900 mb-3 block">
                             {question.id}. {question.text}
                           </label>

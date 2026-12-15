@@ -1,5 +1,5 @@
 // Scroll to an on-page anchor, leaving room for the sticky site header
-// (logo bar + market ticker), whose height varies by screen size.
+// (logo bar + nav band), whose height varies by screen size.
 export const stickyHeaderOffset = (): number => {
   const sticky = document.querySelector<HTMLElement>("div.sticky.top-0");
   return (sticky?.getBoundingClientRect().height ?? 0) + 8;

@@ -50,20 +50,20 @@ export default {
         // Aliya Financial brand colors
         navy: {
           DEFAULT: "hsl(var(--navy-primary))",
-          50: "hsl(218 42% 95%)",
-          100: "hsl(218 42% 90%)",
+          50: "hsl(37.5 26.7% 94.1%)",
+          100: "hsl(40 43.9% 83.9%)",
           500: "hsl(var(--navy-primary))",
-          600: "hsl(218 42% 14%)",
-          900: "hsl(218 42% 9%)",
+          600: "hsl(214.7 50.8% 20%)",
+          900: "hsl(214.7 50.8% 24.7%)",
         },
+        // Legacy "gold" utility names, now mapped to the navy/teal palette (sand and teal).
         gold: {
           DEFAULT: "hsl(var(--gold-accent))",
-          50: "hsl(41 54% 95%)",
-          100: "hsl(41 54% 90%)",
+          50: "hsl(37.5 26.7% 94.1%)",
+          100: "hsl(40 43.9% 92%)",
           500: "hsl(var(--gold-accent))",
-          600: "hsl(41 54% 46%)",
-          // Darker gold for text and links on white or cream (WCAG AA, 4.8:1 or better).
-          700: "hsl(41 64% 29%)",
+          600: "hsl(var(--teal-highlight))",
+          700: "hsl(var(--teal-highlight))",
         },
         teal: {
           DEFAULT: "hsl(var(--teal-highlight))",

@@ -33,7 +33,7 @@ const LifeEvent = () => {
         </div>
       </div>
 
-      <div className="py-10 bg-white">
+      <div className="py-10 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
@@ -90,7 +90,7 @@ const LifeEvent = () => {
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md font-semibold text-gold-600 hover:text-gold-500 transition-colors"
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md font-semibold text-gold-600 hover:text-primary transition-colors"
               >
                 <Calendar size={18} />
                 <span>Request a free consultation</span>

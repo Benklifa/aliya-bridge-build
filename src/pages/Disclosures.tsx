@@ -18,7 +18,7 @@ const Disclosures: React.FC = () => {
         </div>
       </div>
 
-      <div className="py-12 bg-white">
+      <div className="py-12 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Registration Status */}

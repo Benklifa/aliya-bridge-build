@@ -12,7 +12,7 @@ const FrameworkAlign = () => {
             <div className="text-center mb-12">
               <div className="flex justify-center mb-6">
                 <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center">
-                  <Target size={32} className="text-blue-600" />
+                  <Target size={32} className="text-primary" />
                 </div>
               </div>
               <div className="mb-4">

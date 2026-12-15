@@ -200,7 +200,7 @@ const ReadinessQuestionnaire = () => {
             <div className="text-2xl mb-6">{overallStatus}</div>
             <Button 
               onClick={() => window.print()}
-              className="bg-white text-primary hover:bg-gray-100 px-6 py-3"
+              className="bg-[hsl(37.5_26.7%_94.1%)] text-primary hover:bg-[hsl(37.5_26.7%_94.1%)] px-6 py-3"
             >
               📄 Download PDF Report
             </Button>
@@ -253,7 +253,7 @@ const ReadinessQuestionnaire = () => {
           <ul className="space-y-2">
             {nextSteps.steps.map((step, idx) => (
               <li key={idx} className="flex items-start text-black">
-                <span className="text-gold-500 mr-2">•</span>
+                <span className="text-teal mr-2">•</span>
                 <span>{step}</span>
               </li>
             ))}
@@ -304,7 +304,7 @@ const ReadinessQuestionnaire = () => {
   return (
     <div className="max-w-4xl mx-auto">
       <Card className="p-6 sm:p-8">
-        <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 mb-8">
+        <div className="bg-[hsl(40_43.9%_83.9%)] border-2 border-[hsl(40_43.9%_70%)] rounded-lg p-6 mb-8">
           <p className="text-lg font-bold text-gray-900 leading-relaxed">
             Rate each statement from 0 (Strongly Disagree) to 10 (Strongly Agree). Your responses will generate a personalized readiness report.
           </p>
@@ -318,7 +318,7 @@ const ReadinessQuestionnaire = () => {
               </h3>
               <div className="space-y-4">
                 {questions.map((question) => (
-                  <div key={question.id} className="bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+                  <div key={question.id} className="bg-[hsl(37.5_26.7%_94.1%)] p-4 rounded-lg border border-gray-200 hover:border-teal transition-colors">
                     <label className="text-base font-semibold text-gray-900 mb-3 block">
                       {question.id}. {question.text}
                     </label>

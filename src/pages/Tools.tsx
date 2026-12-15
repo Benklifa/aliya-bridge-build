@@ -211,7 +211,7 @@ const Field = ({ field, value, onChange }: FieldProps) => {
               className={`text-xs px-3 py-1.5 rounded-full border transition ${
                 selected.includes(opt)
                   ? "bg-primary text-white border-transparent"
-                  : "text-slate-600 border-slate-300 bg-white hover:border-slate-400"
+                  : "text-slate-600 border-slate-300 bg-[hsl(37.5_26.7%_94.1%)] hover:border-slate-400"
               }`}
             >
               {opt}
@@ -225,7 +225,7 @@ const Field = ({ field, value, onChange }: FieldProps) => {
     <div className="space-y-1">
       <label className="text-sm font-medium text-primary">{field.label}</label>
       <select
-        className="w-full border border-input rounded-lg p-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+        className="w-full border border-input rounded-lg p-2.5 text-sm bg-[hsl(37.5_26.7%_94.1%)] focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
         value={value || ""}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -312,7 +312,7 @@ const ToolPanel = ({ tool }: { tool: ToolDef }) => {
 
       {result && (
         <div className="space-y-4">
-          <div className="bg-white border border-gold-500 rounded-xl p-5 text-sm leading-relaxed text-slate-800 whitespace-pre-wrap">
+          <div className="bg-[hsl(37.5_26.7%_94.1%)] border border-gold-500 rounded-xl p-5 text-sm leading-relaxed text-slate-800 whitespace-pre-wrap">
             {result}
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -376,7 +376,7 @@ const Tools = () => {
                     className={`text-left rounded-xl border p-3 transition ${
                       isActive
                         ? "bg-primary text-white border-transparent shadow-md"
-                        : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+                        : "bg-[hsl(37.5_26.7%_94.1%)] text-slate-700 border-slate-200 hover:border-slate-300"
                     }`}
                   >
                     <Icon className={`w-4 h-4 mb-1.5 ${isActive ? "text-gold-500" : "text-primary"}`} />
@@ -386,7 +386,7 @@ const Tools = () => {
               })}
             </nav>
 
-            <main className="bg-white rounded-2xl card-shadow p-6">
+            <main className="bg-[hsl(37.5_26.7%_94.1%)] rounded-2xl card-shadow p-6">
               <ToolPanel key={tool.id} tool={tool} />
             </main>
 

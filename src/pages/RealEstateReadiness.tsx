@@ -286,13 +286,13 @@ const RealEstateReadiness = () => {
             <div className="flex gap-4 justify-center print:hidden">
               <Button 
                 onClick={() => window.print()}
-                className="bg-white text-primary hover:bg-gray-100 px-6 py-3"
+                className="bg-[hsl(37.5_26.7%_94.1%)] text-primary hover:bg-[hsl(37.5_26.7%_94.1%)] px-6 py-3"
               >
                 📄 Download PDF Report
               </Button>
               <Button 
                 onClick={handleRestart}
-                className="bg-white text-primary hover:bg-gray-100 px-6 py-3"
+                className="bg-[hsl(37.5_26.7%_94.1%)] text-primary hover:bg-[hsl(37.5_26.7%_94.1%)] px-6 py-3"
               >
                 🔄 Retake Assessment
               </Button>
@@ -345,9 +345,9 @@ const RealEstateReadiness = () => {
               <p className="text-gray-600 mt-2">Based on your responses, here are the top communities that match your preferences and readiness level.</p>
             </div>
             <div className="text-right">
-              <div className="inline-flex items-center gap-2 bg-green-50 px-3 py-1 rounded-full text-xs">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                <span className="text-green-700 font-medium">Live Data</span>
+              <div className="inline-flex items-center gap-2 bg-[hsl(40_43.9%_83.9%)] px-3 py-1 rounded-full text-xs">
+                <span className="w-2 h-2 bg-[hsl(40_43.9%_83.9%)]0 rounded-full animate-pulse"></span>
+                <span className="text-primary font-medium">Live Data</span>
               </div>
               <p className="text-xs text-gray-500 mt-1">Updated weekly</p>
             </div>
@@ -368,15 +368,15 @@ const RealEstateReadiness = () => {
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                  <div className="bg-blue-50 p-3 rounded">
+                  <div className="bg-[hsl(40_43.9%_83.9%)] p-3 rounded">
                     <div className="text-xs text-gray-600">Avg. Purchase Price</div>
                     <div className="text-lg font-bold text-black">{community.avgPrice}</div>
                   </div>
-                  <div className="bg-green-50 p-3 rounded">
+                  <div className="bg-[hsl(40_43.9%_83.9%)] p-3 rounded">
                     <div className="text-xs text-gray-600">Avg. Rent (3BR)</div>
                     <div className="text-lg font-bold text-black">{community.rentPrice}</div>
                   </div>
-                  <div className="bg-yellow-50 p-3 rounded">
+                  <div className="bg-[hsl(40_43.9%_83.9%)] p-3 rounded">
                     <div className="text-xs text-gray-600">Cost of Living</div>
                     <div className="text-lg font-bold text-black">{community.costOfLiving}</div>
                   </div>
@@ -384,7 +384,7 @@ const RealEstateReadiness = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <div className="text-sm font-semibold text-green-700 mb-2">✅ Pros:</div>
+                    <div className="text-sm font-semibold text-primary mb-2">✅ Pros:</div>
                     <ul className="text-sm text-gray-700 space-y-1">
                       {community.pros.map((pro, i) => (
                         <li key={i}>• {pro}</li>
@@ -392,7 +392,7 @@ const RealEstateReadiness = () => {
                     </ul>
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-orange-700 mb-2">⚠️ Considerations:</div>
+                    <div className="text-sm font-semibold text-primary mb-2">⚠️ Considerations:</div>
                     <ul className="text-sm text-gray-700 space-y-1">
                       {community.cons.map((con, i) => (
                         <li key={i}>• {con}</li>
@@ -517,22 +517,22 @@ const RealEstateReadiness = () => {
         <Card className="p-6 print:break-inside-avoid">
           <h3 className="text-2xl font-serif font-bold text-primary mb-4">🤝 Professional Resources</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-blue-50 p-4 rounded-lg">
+            <div className="bg-[hsl(40_43.9%_83.9%)] p-4 rounded-lg">
               <h4 className="font-bold text-black mb-2">🏦 Financial Planning</h4>
               <p className="text-sm text-gray-700 mb-3">Work with advisors who specialize in Aliyah financial planning to optimize your budget and financing strategy.</p>
               <Button className="bg-primary text-white hover:bg-navy-700 w-full">Schedule Consultation</Button>
             </div>
-            <div className="bg-green-50 p-4 rounded-lg">
+            <div className="bg-[hsl(40_43.9%_83.9%)] p-4 rounded-lg">
               <h4 className="font-bold text-black mb-2">🏘️ Real Estate Agents</h4>
               <p className="text-sm text-gray-700 mb-3">Connect with experienced agents who work with Olim and understand your unique needs and timeline.</p>
               <Button className="bg-primary text-white hover:bg-navy-700 w-full">Find an Agent</Button>
             </div>
-            <div className="bg-yellow-50 p-4 rounded-lg">
+            <div className="bg-[hsl(40_43.9%_83.9%)] p-4 rounded-lg">
               <h4 className="font-bold text-black mb-2">⚖️ Legal Services</h4>
               <p className="text-sm text-gray-700 mb-3">Consult with Israeli real estate attorneys to navigate contracts, regulations, and Olim benefits.</p>
               <Button className="bg-primary text-white hover:bg-navy-700 w-full">Legal Consultation</Button>
             </div>
-            <div className="bg-purple-50 p-4 rounded-lg">
+            <div className="bg-[hsl(40_43.9%_83.9%)] p-4 rounded-lg">
               <h4 className="font-bold text-black mb-2">🏦 Mortgage Brokers</h4>
               <p className="text-sm text-gray-700 mb-3">Explore mortgage options with brokers who specialize in helping Olim secure favorable financing.</p>
               <Button className="bg-primary text-white hover:bg-navy-700 w-full">Mortgage Options</Button>
@@ -563,7 +563,7 @@ const RealEstateReadiness = () => {
           <Card className="p-6 bg-gradient-to-br from-green-50 to-green-100 print:hidden">
             <div className="text-center">
               <div className="text-4xl mb-2">✅</div>
-              <h3 className="text-2xl font-serif font-bold text-green-700 mb-2">Thank You!</h3>
+              <h3 className="text-2xl font-serif font-bold text-primary mb-2">Thank You!</h3>
               <p className="text-gray-700">Check your email for your personalized action plan and resources. We'll be in touch soon!</p>
             </div>
           </Card>
@@ -649,7 +649,7 @@ const RealEstateReadiness = () => {
               {responses
                 .filter(q => q.category === category)
                 .map((question) => (
-                  <div key={question.id} className="bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+                  <div key={question.id} className="bg-[hsl(37.5_26.7%_94.1%)] p-4 rounded-lg border border-gray-200 hover:border-teal transition-colors">
                     <label className="text-base font-semibold text-gray-900 mb-3 block">
                       {question.id}. {question.text}
                     </label>

@@ -152,7 +152,7 @@ const AliyaPlan = () => {
       </div>
 
       {/* Checklist */}
-      <div className="py-10 bg-white">
+      <div className="py-10 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-serif text-2xl font-bold text-primary text-center mb-2">
@@ -174,7 +174,7 @@ const AliyaPlan = () => {
       </div>
 
       {/* Fees, licensing, and tax statements (explicit white band: body background is navy) */}
-      <div className="py-10 bg-white">
+      <div className="py-10 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
@@ -209,7 +209,7 @@ const AliyaPlan = () => {
           <div className="max-w-lg mx-auto cta-panel shadow-lg p-8">
             {isSubmitted ? (
               <div className="text-center">
-                <CheckCircle size={48} className="text-gold-500 mx-auto mb-4" />
+                <CheckCircle size={48} className="text-teal mx-auto mb-4" />
                 <h2 className="font-serif text-2xl font-bold text-primary mb-2">Thank You</h2>
                 <p className="text-primary/80">
                   Your request has been received. We will be in touch to schedule your consultation.
@@ -265,7 +265,7 @@ const AliyaPlan = () => {
       </div>
 
       {/* Page footer statement */}
-      <div className="py-6 bg-white">
+      <div className="py-6 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <p className="max-w-4xl mx-auto text-center text-sm text-muted-foreground">
             Educational only, not individual tax, legal, or investment advice. Aliya Financial, LLC is an investment adviser registered in New Jersey; registration does not imply a certain level of skill or training. Insurance is offered separately through a licensed agent and pays commissions. Aliya Financial is based in the United States and is not licensed in Israel.

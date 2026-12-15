@@ -6,25 +6,25 @@ const HowWereDifferent = () => {
       icon: Award,
       title: "Licensed & Experienced",
       description: "Cross-border planning, investment, and compliance expertise with U.S. and Israeli market knowledge.",
-      color: "text-blue-600"
+      color: "text-primary"
     },
     {
       icon: Target,
       title: "Defined Success",
       description: "Your lifestyle—now and later—drives the plan and the metrics we use to measure progress.",
-      color: "text-green-600"
+      color: "text-teal"
     },
     {
       icon: Globe,
       title: "Cross-Border Mastery",
       description: "U.S.–Israel taxes, regulations, and logistics integrated seamlessly into your comprehensive plan.",
-      color: "text-purple-600"
+      color: "text-teal"
     },
     {
       icon: Shield,
       title: "Fiduciary Mindset",
       description: "Transparent recommendations aligned with your goals, not commission-driven product sales.",
-      color: "text-orange-600"
+      color: "text-teal"
     }
   ];
 
@@ -47,7 +47,7 @@ const HowWereDifferent = () => {
               return (
                 <div 
                   key={index}
-                  className="bg-white rounded-lg card-shadow p-6 text-center hover:shadow-lg transition-shadow group"
+                  className="bg-[hsl(37.5_26.7%_94.1%)] rounded-lg card-shadow p-6 text-center hover:shadow-lg transition-shadow group"
                 >
                   <div className="flex justify-center mb-4">
                     <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center group-hover:bg-accent/10 transition-colors">
