@@ -17,7 +17,7 @@ const About = () => {
     },
     {
       name: "Lisa Geller",
-      title: "Co-owner, Operations and Administration",
+      title: "Budget and debt analyst, client communications",
       credentials: "CISM | MBA (NYU Stern) | 25+ Years Banking Experience",
       bio: "Lisa Geller has over 25 years of experience in banking, finance, program management, and risk governance. She holds Certified Information Security Manager (CISM) and Open FAIR (Risk Analysis) certifications, a dual MBA in Finance and Technology from the NYU Stern School of Business, and a BA in Communications from SUNY Albany.\n\nHer work centers on client logistics, budgeting, financing and real estate solutions, and internal operations.",
       email: "Lisa@AliyaFinancial.com",

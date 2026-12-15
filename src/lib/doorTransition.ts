@@ -2,7 +2,7 @@ import { flushSync } from "react-dom";
 
 /**
  * "Walk through the door": swing the door open, push forward through the doorway, then fade the new page in.
- * Total about 0.95s. Uses the View Transitions API for the final fade where supported; otherwise fades an overlay.
+ * Total about 1.45s (slowed down at Michael's request). Uses the View Transitions API for the final fade where supported; otherwise fades an overlay.
  * Reduced motion: a plain cross fade. Callers only use this for plain left clicks, so middle click,
  * cmd/ctrl click and no-JS navigation keep working through the real <a href>.
  */
@@ -31,7 +31,7 @@ export async function walkThroughDoor(link: HTMLElement, go: Go) {
 
     // 1) swing the door open on its hinge
     link.classList.add("door-walking");
-    await sleep(300);
+    await sleep(500);
 
     // 2) push forward through the doorway: a warm light panel grows from the door opening to fill the screen
     const frame = (link.querySelector(".door-light") as HTMLElement) ?? link;
@@ -59,7 +59,7 @@ export async function walkThroughDoor(link: HTMLElement, go: Go) {
         { transform: "translate(0,0) scale(1)", borderRadius: overlay.style.borderRadius },
         { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, borderRadius: "0px" },
       ],
-      { duration: 380, easing: "cubic-bezier(0.55, 0, 0.75, 0.3)", fill: "forwards" },
+      { duration: 560, easing: "cubic-bezier(0.55, 0, 0.75, 0.3)", fill: "forwards" },
     ).finished;
 
     // 3) the new page fades in
@@ -72,7 +72,7 @@ export async function walkThroughDoor(link: HTMLElement, go: Go) {
     } else {
       go();
       window.scrollTo(0, 0);
-      await overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: "ease-out", fill: "forwards" }).finished;
+      await overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: "ease-out", fill: "forwards" }).finished;
       overlay.remove();
     }
   } finally {

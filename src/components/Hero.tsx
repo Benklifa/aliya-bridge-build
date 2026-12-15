@@ -1,16 +1,17 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import Placeholder from "./Placeholder";
 import HedgingSticker from "./HedgingSticker";
 
-// Swap the hero headline here (two lines; the second line is shown in gold). Michael has not picked a final one.
-const HERO_LINE_1 = "Investment Advice for Life's";
-const HERO_LINE_2 = "Biggest Transitions";
+// Swap the hero headline here (two lines; the second line is shown in the accent color).
+// COMPLIANCE HOLD: Michael chose this headline (Dec 15, 2026). It uses "Financial Planning", which is on
+// hold until the ADV amendment is filed. Do not publish it live until Compliance clears it.
+const HERO_LINE_1 = "Financial Planning and Investment Management for life's biggest transitions...";
+const HERO_LINE_2 = "and all the small ones too.";
 const HERO_SUBHEAD = "Retirement, a new chapter, or a new country? We give U.S. investors advice that moves with them.";
 
 const team = [
   { name: "Michael Benklifa", title: "Investment Adviser Representative", photo: "/images/team/michael.jpg" },
-  { name: "Lisa Geller", title: "Co-owner, Operations and Administration", photo: "/images/team/lisa.jpg" },
+  { name: "Lisa Geller", title: "Budget and debt analyst, client communications", photo: "/images/team/lisa.jpg" },
 ];
 
 const Hero = () => {
@@ -23,7 +24,7 @@ const Hero = () => {
             <h1
               id="hero-heading"
               className="font-serif font-bold text-white mb-2 fade-in"
-              style={{ fontSize: "clamp(1.7rem, 0.95rem + 2.6vw, 2.9rem)", lineHeight: 1.15 }}
+              style={{ fontSize: "clamp(1.5rem, 0.9rem + 2.2vw, 2.5rem)", lineHeight: 1.18 }}
             >
               {HERO_LINE_1}
               <br />
@@ -38,15 +39,9 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right: Michael and Lisa */}
-          <aside className="cta-panel shadow-xl p-5 sm:p-6" aria-labelledby="hero-team-heading">
-            <h2 id="hero-team-heading" className="font-serif text-xl sm:text-2xl font-bold text-primary text-center">
-              Say hello to Michael and Lisa
-            </h2>
-            <p className="text-center text-primary/80 text-sm mt-1 mb-4">
-              A husband and wife team. Michael Benklifa provides all investment advice.
-            </p>
-            <ul className="grid grid-cols-2 gap-4">
+          {/* Right: Michael and Lisa (subtle box: pictures, names, titles, About link; no heading) */}
+          <aside className="hero-profiles mx-auto w-full max-w-sm lg:max-w-[19rem]" aria-label="Michael and Lisa">
+            <ul className="grid grid-cols-2 gap-3">
               {team.map((m) => (
                 <li key={m.name} className="text-center">
                   <img
@@ -56,19 +51,18 @@ const Hero = () => {
                     height={480}
                     loading="eager"
                     decoding="async"
-                    className="w-full aspect-[5/6] rounded-md object-cover shadow-md"
+                    className="w-full aspect-[5/6] rounded-md object-cover"
                   />
-                  <p className="font-serif font-bold text-primary mt-2 leading-tight">{m.name}</p>
-                  <p className="text-xs sm:text-sm text-gold-700 font-serif-italic leading-snug mt-0.5">{m.title}</p>
+                  <p className="font-serif font-bold text-white mt-2 leading-tight text-sm sm:text-base">{m.name}</p>
+                  <p className="text-xs text-white/80 font-serif-italic leading-snug mt-0.5">{m.title}</p>
                 </li>
               ))}
             </ul>
-            <p className="text-center mt-4">
-              <Link to="/about" className="inline-flex items-center gap-1.5 font-semibold text-primary underline underline-offset-4 hover:text-gold-700">
-                Get to know us <ArrowRight size={16} />
+            <p className="text-center mt-3">
+              <Link to="/about" className="hero-profiles-link inline-flex items-center gap-1.5 text-sm font-semibold text-white underline underline-offset-4">
+                Get to know us <ArrowRight size={14} />
               </Link>
             </p>
-            <Placeholder className="mt-4 text-xs">confirm these two headshots, or supply final professional photos</Placeholder>
           </aside>
         </div>
       </div>
