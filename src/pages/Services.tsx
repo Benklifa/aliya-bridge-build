@@ -17,19 +17,18 @@ const Services = () => {
           <div className="max-w-md mx-auto">
             <div className="cta-panel text-center px-6 py-5 shadow-lg">
               <h2 className="font-serif text-xl font-bold text-primary mb-2">
-                Ready to Get Started?
+                Let's find your fit.
               </h2>
               <hr className="hairline-gold" />
               <p className="text-primary/70 text-sm mt-2 mb-4">
-                Schedule a complimentary consultation to discuss which services
-                are right for you.
+                Tell us what's on your mind. The first conversation is on us.
               </p>
               <Link
                 to="/contact"
                 className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md font-semibold text-gold-600 hover:text-gold-500 transition-colors"
               >
                 <Phone size={18} />
-                <span>Request a free consultation</span>
+                <span>Book a free consultation</span>
               </Link>
             </div>
           </div>

@@ -1,18 +1,18 @@
 const steps = [
   {
-    title: "A free first call",
-    text: "We start with a no-obligation conversation about your situation.",
+    title: "Let's talk",
+    text: "A free, no-obligation conversation about where you are and where you're headed.",
   },
   {
-    title: "Retirement-income modeling",
+    title: "See it in dollars and shekels",
     text: "Michael uses BlueView, our modeling software, to model your retirement income in dollars and shekels.",
   },
   {
-    title: "Written recommendations",
+    title: "Get it in writing",
     text: "You receive written recommendations based on your situation and goals.",
   },
   {
-    title: "Ongoing portfolio management",
+    title: "We stay on it",
     text: (
       <>
         Our advisory fee is 1% a year of the value of the assets we manage, as described in our{" "}
@@ -31,11 +31,11 @@ const steps = [
 ];
 
 const HomeHowItWorks = () => (
-  <section className="py-10 bg-primary" aria-labelledby="how-it-works-heading">
+  <section className="how-band py-10 bg-primary" aria-labelledby="how-it-works-heading">
     <div className="container mx-auto px-4">
       <div className="max-w-5xl mx-auto">
         <h2 id="how-it-works-heading" className="font-serif text-2xl font-bold text-white text-center mb-2">
-          How it works
+          Four steps. One conversation at a time.
         </h2>
         <hr className="hairline-gold" />
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">

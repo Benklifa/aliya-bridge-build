@@ -5,16 +5,16 @@ import Placeholder from "@/components/Placeholder";
 import HomeConsultationCta from "@/components/HomeConsultationCta";
 
 const soundFamiliar = [
-  "You watched your portfolio drop and wondered whether it was built for this.",
-  "You'd like a strategy for down markets before the next one arrives.",
-  "You're curious how options can be used to hedge a portfolio or generate income.",
-  "You want someone to explain the tradeoffs in plain English.",
+  "You watched your portfolio slide and wondered if anyone had a plan B.",
+  "You'd like a game plan for down markets before the next one shows up.",
+  "You're curious how options can hedge a portfolio or generate income.",
+  "You want the tradeoffs in plain English.",
 ];
 
 const howWeHelp = [
   "Portfolio strategies that can include hedging with options.",
-  "A straight explanation of what each strategy costs and what it can and can't do.",
-  "Ongoing management as markets change.",
+  "A straight talk on what each hedge costs and what it can and can't do.",
+  "Ongoing management as markets move.",
 ];
 
 const books = [
@@ -27,11 +27,11 @@ const Hedging = () => (
     <section className="bg-primary pt-8 pb-12">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <h1 className="fs-h1 font-serif font-bold text-white mb-2">Hope is not a hedging strategy.</h1>
+          <h1 className="fs-h1 font-serif font-bold text-white mb-2">Prayer is not an investment strategy.</h1>
           <hr className="hairline-gold" />
           <p className="fs-body-lg font-serif-italic text-white mt-6">
-            Michael wrote two books on options, and he uses options to help protect portfolios in down markets. Whether
-            you're already invested or just wondering what a hedge could look like, let's talk it through.
+            Markets drop. It happens. Michael wrote two books on options, and he uses them to help protect portfolios when
+            markets get rough. Let's see whether yours is ready for the next dip.
           </p>
         </div>
       </div>
@@ -49,7 +49,7 @@ const Hedging = () => (
             </ul>
           </div>
           <div>
-            <h2 className="font-serif text-2xl font-bold text-primary mb-4">How we help</h2>
+            <h2 className="font-serif text-2xl font-bold text-primary mb-4">Where we come in</h2>
             <ul className="space-y-3">
               {howWeHelp.map((s) => (
                 <li key={s} className="flex items-start gap-3 text-primary leading-snug">
@@ -62,7 +62,7 @@ const Hedging = () => (
         </div>
 
         <div className="max-w-5xl mx-auto mt-10">
-          <h2 className="font-serif text-xl font-bold text-primary mb-3">Michael's books</h2>
+          <h2 className="font-serif text-xl font-bold text-primary mb-3">Michael wrote the book. Two, actually.</h2>
           <div className="flex flex-wrap gap-3">
             {books.map((b) => (
               <a

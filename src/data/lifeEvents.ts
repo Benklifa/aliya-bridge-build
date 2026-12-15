@@ -34,6 +34,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "retirement",
     label: "Retirement",
+    headline: "Your savings, ready to start paying you.",
     cardBlurb: "Years of saving, ready to become a paycheck.",
     icon: PiggyBank,
     hoverBlurb:
@@ -42,7 +43,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about retirement income, account withdrawals, and Social Security, including how a move to Israel can affect them. General information from a cross-border investment adviser.",
     pageIntro:
-      "Retirement is one of the biggest financial pivots you'll make: income shifts from a paycheck to a mix of Social Security, pensions, and withdrawals, and every one of those pieces is taxed differently depending on where you live.",
+      "Work stops. The bills don't. Let's turn what you've built into income, wherever you plan to live.",
     whyItMatters: [
       "The order you draw from taxable, tax-deferred, and Roth accounts can materially change your lifetime tax bill.",
       "Social Security claiming age, pension elections, and required minimum distributions are largely irreversible once made.",
@@ -57,6 +58,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "inheritance",
     label: "Inheritance",
+    headline: "A gift, and a lot of questions.",
     cardBlurb: "Someone left you something. Let's make good choices with it.",
     icon: Scroll,
     hoverBlurb:
@@ -65,7 +67,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about receiving or helping settle an inheritance, including U.S. and Israeli reporting and tax timing. General information from a cross-border investment adviser.",
     pageIntro:
-      "Whether you're receiving an inheritance or helping settle one, the financial and reporting questions that follow rarely have obvious answers, especially once a second country and currency are involved.",
+      "Someone you love left you something. Let's take a breath and make thoughtful choices with it, even across two countries.",
     whyItMatters: [
       "Inherited accounts (IRAs, brokerage accounts, property) each carry different tax treatment and distribution rules.",
       "Cross-border inheritances can trigger U.S. reporting requirements (like FBAR or Form 3520) that are easy to miss.",
@@ -80,6 +82,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "marriage",
     label: "Marriage",
+    headline: "Two lives. One future.",
     cardBlurb: "Two lives, two sets of accounts, one fresh start.",
     icon: Heart,
     hoverBlurb:
@@ -88,7 +91,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about combining accounts, benefits, and goals when you marry, including when one or both spouses may move to Israel. General information from a cross-border investment adviser.",
     pageIntro:
-      "Marriage merges more than two lives. It merges two financial histories, two sets of goals, and often two different sets of accounts, benefits, and tax considerations.",
+      "You're merging more than furniture. Let's bring two sets of accounts and goals into one picture you both like.",
     whyItMatters: [
       "Filing status changes affect tax brackets, deductions, and retirement account contribution limits.",
       "Beneficiary designations, wills, and insurance coverage typically need to be updated after a marriage.",
@@ -103,6 +106,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "divorce",
     label: "Divorce",
+    headline: "A fresh start deserves a clear picture.",
     cardBlurb: "A new chapter deserves a clear picture of your money.",
     icon: HeartCrack,
     hoverBlurb:
@@ -111,7 +115,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about dividing accounts and setting up a new household budget in a divorce, including cross-border assets. General information from a cross-border investment adviser.",
     pageIntro:
-      "Divorce requires untangling shared accounts, shared tax history, and shared plans. That process gets more complex, not less, when cross-border assets or an Aliya timeline are involved.",
+      "New chapter, new numbers. Let's get clear on what's yours and where it goes next.",
     whyItMatters: [
       "Splitting retirement accounts, real estate, and investment accounts each carries its own tax and timing considerations.",
       "Filing status, dependents, and support arrangements change your tax picture going forward.",
@@ -126,6 +130,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "empty-nest",
     label: "Empty Nest",
+    headline: "The house is quiet. The possibilities aren't.",
     cardBlurb: "The house is quiet. The possibilities aren't.",
     icon: Home,
     hoverBlurb:
@@ -134,7 +139,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about cash flow, savings, and housing once children leave home, including an Aliya timeline. General information from a cross-border investment adviser.",
     pageIntro:
-      "Once the kids are out on their own, the financial plan built around raising them usually needs one too: freed-up cash flow, a house that may no longer fit, and a timeline that's suddenly a lot more open.",
+      "The kids are launched. Now it's your turn. Let's line up your money with the next chapter.",
     whyItMatters: [
       "Money once earmarked for tuition, activities, and dependents can be redirected toward retirement, savings, or an Aliya timeline.",
       "A larger home may no longer make financial or practical sense; downsizing (or relocating) changes your tax and cash-flow picture.",
@@ -149,6 +154,7 @@ export const lifeEvents: LifeEvent[] = [
   {
     slug: "estate-planning",
     label: "Estate Questions",
+    headline: "Leave it the way you meant it.",
     cardBlurb: "Make sure what you leave behind lands where you meant it to.",
     // Meta Pixel content_name kept as the original label so reporting stays continuous.
     pixelName: "Estate Planning",
@@ -159,7 +165,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions to raise with U.S. and Israeli estate attorneys before a move to Israel, such as wills and beneficiary forms. Aliya Financial does not draft wills or give legal advice.",
     pageIntro:
-      "A will and a beneficiary form that work perfectly in the U.S. don't automatically carry the same effect in Israel. Cross-border estate planning means making sure your wishes hold up in both places.",
+      "Make sure what you leave behind lands where you meant it to, in the U.S., in Israel, or both. We work alongside your estate attorney.",
     whyItMatters: [
       "U.S. and Israeli inheritance law can conflict. Without coordination, a plan valid in one country may not hold in the other.",
       "Beneficiary designations on retirement and brokerage accounts generally override what's written in a will.",

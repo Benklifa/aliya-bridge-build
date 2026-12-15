@@ -51,7 +51,7 @@ const DidYouKnowTicker = () => {
               })}
             </ul>
             <Link
-              to="/life-events/aliya"
+              to="/aliya-plan"
               className="inline-block mt-4 text-sm text-gold-700 hover:text-primary font-semibold transition-colors"
               style={{ minHeight: "auto", minWidth: "auto" }}
             >

@@ -1,5 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { Calendar } from "lucide-react";
+import DidYouKnowTicker from "@/components/DidYouKnowTicker";
+import HomeLeadMagnetDraft from "@/components/HomeLeadMagnetDraft";
 import Layout from "@/components/Layout";
 import { getLifeEvent } from "@/data/lifeEvents";
 import NotFound from "./NotFound";
@@ -48,7 +50,7 @@ const LifeEvent = () => {
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
               <h2 className="font-serif text-2xl font-bold text-primary mb-4">
-                Why It Matters
+                Why it matters
               </h2>
               <ul className="diamond-bullets space-y-3 text-muted-foreground leading-snug">
                 {event.whyItMatters.map((point, index) => (
@@ -59,7 +61,7 @@ const LifeEvent = () => {
 
             <div>
               <h2 className="font-serif text-2xl font-bold text-primary mb-4">
-                How We Help
+                Where we come in
               </h2>
               <ul className="diamond-bullets space-y-3 text-muted-foreground leading-snug">
                 {event.howWeHelp.map((point, index) => (
@@ -95,6 +97,13 @@ const LifeEvent = () => {
         </div>
       </div>
 
+      {event.slug === "aliya" && (
+        <>
+          <DidYouKnowTicker />
+          <HomeLeadMagnetDraft />
+        </>
+      )}
+
       <div className="py-8">
         <div className="container mx-auto px-4">
           <div className="max-w-md mx-auto">
@@ -111,7 +120,7 @@ const LifeEvent = () => {
                 className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md font-semibold text-gold-600 hover:text-gold-500 transition-colors"
               >
                 <Calendar size={18} />
-                <span>Request a free consultation</span>
+                <span>Book a free consultation</span>
               </Link>
             </div>
           </div>

@@ -31,12 +31,12 @@ const About = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="fs-h1 font-serif font-bold text-white mb-2">
-              About Aliya Financial
+              Meet the family behind the firm.
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              We're Michael and Lisa, a husband and wife team. We made Aliya ourselves, and now we help
-              families get their investments ready for the same journey. Michael provides all investment advice.
+              We're Michael and Lisa, husband and wife. We've lived the big moves ourselves, Aliya included,
+              and we love helping families make theirs. Michael provides all investment advice.
             </p>
           </div>
         </div>

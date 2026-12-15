@@ -4,16 +4,19 @@ import { useEffect, useState } from "react";
  * PREVIEW ONLY. Never ship this to production.
  * Lets Michael flip the whole site between candidate color schemes.
  * Hidden on the live domain as a safety net. Choice is kept in localStorage
- * and can be set with ?palette=current|navy-sand|ink-olive|sea-stone.
+ * and can be set with ?palette=current|navy-sand|ink-olive|sea-stone|navy-teal.
+ * Default for this preview: navy-teal.
  */
 const PALETTES = [
   { id: "current", label: "a. Current colors" },
   { id: "navy-sand", label: "b. Navy and sand" },
   { id: "ink-olive", label: "c. Ink and olive" },
   { id: "sea-stone", label: "d. Sea and stone" },
+  { id: "navy-teal", label: "e. Navy and teal" },
 ] as const;
 type PaletteId = (typeof PALETTES)[number]["id"];
 const KEY = "aliya-preview-palette";
+const DEFAULT_PALETTE: PaletteId = "navy-teal";
 
 const apply = (id: PaletteId) => {
   const root = document.documentElement;
@@ -23,7 +26,7 @@ const apply = (id: PaletteId) => {
 
 const PaletteSwitcher = () => {
   const [mounted, setMounted] = useState(false);
-  const [palette, setPalette] = useState<PaletteId>("current");
+  const [palette, setPalette] = useState<PaletteId>(DEFAULT_PALETTE);
   const [open, setOpen] = useState(true);
 
   useEffect(() => {
@@ -32,7 +35,7 @@ const PaletteSwitcher = () => {
     const saved = window.localStorage.getItem(KEY);
     const initial = (PALETTES.find((p) => p.id === fromUrl)?.id ??
       PALETTES.find((p) => p.id === saved)?.id ??
-      "current") as PaletteId;
+      DEFAULT_PALETTE) as PaletteId;
     setPalette(initial);
     apply(initial);
     setMounted(true);

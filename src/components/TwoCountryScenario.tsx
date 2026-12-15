@@ -48,16 +48,15 @@ const TwoCountryScenario = () => {
     <section className="py-10 px-4 bg-primary">
       <div className="max-w-4xl mx-auto">
         <p className="text-xs font-bold tracking-widest uppercase text-gold-500 mb-3">
-          Our signature planning model
+          How we think about it
         </p>
         <h2 className="font-serif text-3xl font-bold text-white mb-4">
-          The Two-Country Scenario
+          One life. Two countries.
         </h2>
         <p className="text-slate-200 leading-snug max-w-2xl mb-6">
-          Making Aliya introduces structural changes to tax planning, income,
-          budget, real estate, estate planning and more. Make decisions that
-          are informed and quantified, not hypothetical, whether you act on
-          it now, in a year, in ten years or never.
+          Aliya changes your income, budget, real estate and estate picture
+          all at once. See the numbers before you decide, whether you move
+          now, in ten years, or never.
         </p>
 
         <div className="grid sm:grid-cols-2 gap-4 mb-6">

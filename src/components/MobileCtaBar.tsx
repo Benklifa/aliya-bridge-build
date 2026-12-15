@@ -11,7 +11,7 @@ import { scrollToId } from "@/lib/scrollToAnchor";
 const MobileCtaBar = ({
   targetId,
   heroCtaId,
-  label = "Request a free consultation",
+  label = "Book a free consultation",
   showAfterScrollRatio,
 }: {
   targetId: string;

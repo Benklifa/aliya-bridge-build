@@ -5,28 +5,28 @@ const ServicesPreview = () => {
   const services = [
     {
       icon: PieChart,
-      title: "Advice for Your Whole Financial Picture",
-      description: "Investment advice that takes your goals, cash flow, and any planned move to Israel into account. Specialized expertise in U.S.-Israel cross-border scenarios. On estate matters, we can coordinate with your estate attorneys.",
+      title: "The whole picture, not just the portfolio",
+      description: "Your goals, your cash flow, and any move to Israel, all in one conversation. On estate matters, we work alongside your attorneys.",
     },
     {
       icon: TrendingUp,
-      title: "Investment Management", 
-      description: "Professional portfolio management with tax-aware investment strategies, considering dual-country implications. Investing involves risk.",
+      title: "Portfolios that keep up with your life",
+      description: "Hands-on portfolio management with a tax-aware eye on both sides of the ocean. Investing involves risk.",
     },
     {
       icon: Briefcase,
-      title: "Alternative Investments",
+      title: "Beyond stocks and bonds",
       description: "Access to alternative investment strategies and risk management solutions for eligible accredited investors seeking portfolio diversification.",
     },
     {
       icon: Calendar,
-      title: "Retirement Income Strategies",
-      description: "Personalized retirement income strategies designed to provide lasting financial security, including Social Security optimization, IRA distributions, and pension planning.",
+      title: "Turn savings into a paycheck",
+      description: "Social Security timing, IRA withdrawals and pensions, lined up so your savings can start paying you.",
     },
     {
       icon: FileText,
-      title: "Planning for Aliya",
-      description: "Specialized planning for individuals and families relocating to Israel, covering dual-country tax implications, asset transfer, currency, and benefits coordination.",
+      title: "Aliya, ready when you are",
+      description: "Moving to Israel? Your investments can make the trip too: currency, accounts, and coordination with your tax professionals.",
     }
   ];
 
@@ -36,11 +36,11 @@ const ServicesPreview = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
             <h1 className="fs-h1 font-serif font-bold text-white mb-2">
-              Our Services
+              Advice that travels with you.
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white max-w-2xl mx-auto mt-4">
-              Investment advice for retirement, wealth management, and life's major transitions, including a move from the U.S. to Israel.
+              Retirement, life's big turns, or a move across the ocean. Here's where we come in.
             </p>
           </div>
 
