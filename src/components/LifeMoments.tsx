@@ -7,8 +7,8 @@ import { lifeEvents } from "@/data/lifeEvents";
  * door swings open a little to show warm light behind it. Aliya is one door among many.
  */
 // Swap the doors section heading and intro here. Michael is choosing a new heading.
-const DOORS_HEADING = "Which door are you walking through?";
-const DOORS_INTRO = "Every big moment opens a new door. Pick yours, and let's walk through it together.";
+const DOORS_HEADING = "One door closes, another opens. Let's walk through together.";
+const DOORS_INTRO = "Pick the moment that fits your life.";
 
 const LifeMoments = () => (
   <section id="life-moments" className="bg-primary py-12 md:py-16 scroll-mt-32" aria-labelledby="life-moments-heading">
