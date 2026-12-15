@@ -24,6 +24,7 @@ const apply = (id: PaletteId) => {
 const PaletteSwitcher = () => {
   const [mounted, setMounted] = useState(false);
   const [palette, setPalette] = useState<PaletteId>("current");
+  const [open, setOpen] = useState(true);
 
   useEffect(() => {
     if (/(^|\.)aliyafinancial\.com$/i.test(window.location.hostname)) return;
@@ -39,14 +40,36 @@ const PaletteSwitcher = () => {
 
   if (!mounted) return null;
 
+  if (!open)
+    return (
+      <button
+        data-preview-only
+        onClick={() => setOpen(true)}
+        className="fixed left-2 bottom-24 md:bottom-4 z-[60] rounded-full border-2 border-dashed border-fuchsia-600 bg-yellow-100 px-3 text-xs font-bold text-fuchsia-900 shadow-lg"
+        style={{ minHeight: "32px" }}
+      >
+        Preview only: colors
+      </button>
+    );
+
   return (
     <div
       data-preview-only
       className="fixed left-2 bottom-24 md:bottom-4 z-[60] rounded-lg border-2 border-dashed border-fuchsia-600 bg-yellow-100 px-3 py-2 text-xs text-fuchsia-900 shadow-lg"
     >
-      <label htmlFor="palette-select" className="block font-bold mb-1">
-        Preview only: color scheme
-      </label>
+      <div className="flex items-center justify-between gap-2 mb-1">
+        <label htmlFor="palette-select" className="font-bold">
+          Preview only: color scheme
+        </label>
+        <button
+          onClick={() => setOpen(false)}
+          aria-label="Minimize color scheme control"
+          className="font-bold leading-none px-1"
+          style={{ minHeight: "auto", minWidth: "auto" }}
+        >
+          ×
+        </button>
+      </div>
       <select
         id="palette-select"
         value={palette}
