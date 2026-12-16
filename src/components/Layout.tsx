@@ -131,7 +131,7 @@ const Navigation = () => {
                   <div
                     className="fs-logo font-bold text-white"
                     style={{
-                      fontFamily: "'Times New Roman', Times, serif",
+                      fontFamily: "'Playfair Display Wordmark', 'Playfair Display', Georgia, serif",
                       fontVariant: "small-caps",
                       letterSpacing: "clamp(0em, -0.45em + 2.9vw, 0.28em)",
                       whiteSpace: "nowrap",

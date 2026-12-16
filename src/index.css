@@ -380,3 +380,15 @@ footer .border-t {
 .border-gold-500\/50 {
   border-color: hsl(var(--teal-highlight));
 }
+
+/* Dec 16d: header wordmark in Playfair Display bold (Michael picked option C).
+   The site's Google Fonts @import sits after other rules, so browsers ignore it and
+   Playfair Display never loads for visitors. This self-hosted bold file is registered
+   under its own family name so only the wordmark uses it; nothing else changes. */
+@font-face {
+  font-family: "Playfair Display Wordmark";
+  src: url("/fonts/playfair-display-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
