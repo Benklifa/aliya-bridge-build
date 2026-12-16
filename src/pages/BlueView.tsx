@@ -101,9 +101,7 @@ const BlueView = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <p className="fs-body text-muted-foreground leading-normal">
-              BlueView is the planning tool Michael uses to prepare The BlueView Plan. It brings
-              your savings, income, and spending together in one clear picture, so you can see
-              where you stand and talk through where you are headed.
+              BlueView is proprietary software designed and developed by Aliya Financial for exclusive use on behalf of our clients. It is unique in the industry, created especially for dual-country financial planning. Accounts, investments, insurance, mortgages, loans, income, spending, budgeting and taxes, from both countries, in both currencies, all in one place. Two countries, one plan.
             </p>
             <p className="fs-body text-muted-foreground leading-normal mt-4">
               The guidance is personal: it comes from Michael and the people
