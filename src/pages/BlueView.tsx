@@ -106,8 +106,7 @@ const BlueView = () => {
               where you stand and talk through where you are headed.
             </p>
             <p className="fs-body text-muted-foreground leading-normal mt-4">
-              Michael prepares your BlueView Plan, a clear picture of your retirement income in
-              dollars and shekels. The guidance is personal: it comes from Michael and the people
+              The guidance is personal: it comes from Michael and the people
               at Aliya Financial, who get to know you and help you weigh your choices.
             </p>
           </div>
