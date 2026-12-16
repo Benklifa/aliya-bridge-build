@@ -31,6 +31,10 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
     title: t("Services"),
     description: "Investment advisory services from Aliya Financial, a cross-border investment adviser registered in New Jersey.",
   },
+  "/blueview": {
+    title: t("The BlueView Plan"),
+    description: "See how Michael uses BlueView to prepare The BlueView Plan, a clear picture of your retirement income in dollars and shekels, with guidance from the people at Aliya Financial.",
+  },
   "/contact": {
     title: t("Contact Us"),
     description: "Contact Aliya Financial by email or phone, or send a message to request a free consultation.",

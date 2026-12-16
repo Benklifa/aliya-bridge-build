@@ -74,6 +74,7 @@ const Navigation = () => {
     // { name: "Learning Tools", path: "/tools" },
     { name: "About Us", path: "/about" },
     { name: "Services", path: "/services" },
+    { name: "BlueView", path: "/blueview" },
     // { name: "Events", path: "/events" },
     // { name: "In the News", path: "/news" },
     // { name: "FAQ", path: "/faq" },
@@ -232,19 +233,27 @@ const Footer = () => {
                 <span className="break-all">info@aliyafinancial.com</span>
               </a>
               <a
-                href="tel:+17325087320"
+                href="tel:+15166397000"
                 className="flex items-center space-x-2 py-1 hover:text-accent transition-colors"
                 style={{ minHeight: "auto", minWidth: "auto" }}
               >
                 <Phone size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
-                <span>732-508-7320</span>
+                <span>USA: +1 516-639-7000</span>
+              </a>
+              <a
+                href="tel:+972532387207"
+                className="flex items-center space-x-2 py-1 hover:text-accent transition-colors"
+                style={{ minHeight: "auto", minWidth: "auto" }}
+              >
+                <Phone size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
+                <span>Israel: +972 53-238-7207</span>
               </a>
             </div>
           </div>
 
-          {/* Locations */}
+          {/* Location */}
           <div className="space-y-1.5 sm:space-y-2">
-            <h3 className="font-serif font-semibold text-base sm:text-lg text-primary">Locations</h3>
+            <h3 className="font-serif font-semibold text-base sm:text-lg text-primary">Location</h3>
             <div className="space-y-1 text-xs sm:text-sm text-muted-foreground">
               <div className="flex items-start space-x-2">
                 <MapPin size={14} className="sm:w-4 sm:h-4 mt-0.5 flex-shrink-0" />

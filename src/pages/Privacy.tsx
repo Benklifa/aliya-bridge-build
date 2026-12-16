@@ -107,7 +107,7 @@ const Privacy = () => {
                 </table>
               </div>
               <p className="text-muted-foreground mt-4">
-                <strong className="text-primary">Questions?</strong> Call <a href="tel:+17325087320" className="text-gold-700 hover:text-primary underline">732-508-7320</a> or email{' '}
+                <strong className="text-primary">Questions?</strong> Call <a href="tel:+15166397000" className="text-gold-700 hover:text-primary underline">USA: +1 516-639-7000</a> or <a href="tel:+972532387207" className="text-gold-700 hover:text-primary underline">Israel: +972 53-238-7207</a> or email{' '}
                 <a href="mailto:michael@aliyafinancial.com" className="text-gold-700 hover:text-primary underline">
                   michael@aliyafinancial.com
                 </a>.
@@ -324,7 +324,7 @@ const Privacy = () => {
                 <p className="text-muted-foreground">
                   Aliya Financial, LLC
                   <br />
-                  Phone: <a href="tel:+17325087320" className="text-gold-700 hover:text-primary underline">732-508-7320</a>
+                  Phone: <a href="tel:+15166397000" className="text-gold-700 hover:text-primary underline">USA: +1 516-639-7000</a>{" | "}<a href="tel:+972532387207" className="text-gold-700 hover:text-primary underline">Israel: +972 53-238-7207</a>
                   <br />
                   Email:{" "}
                   <a href="mailto:michael@aliyafinancial.com" className="text-gold-700 hover:text-primary underline">michael@aliyafinancial.com</a>

@@ -314,10 +314,7 @@ const Contact = () => {
                     <div>
                       <h4 className="font-semibold text-primary mb-2">Email</h4>
                       <p className="text-primary">
-                        <a href="mailto:Lisa@AliyaFinancial.com" className="underline underline-offset-2 hover:text-accent">Lisa@AliyaFinancial.com</a>
-                      </p>
-                      <p className="text-primary">
-                        <a href="mailto:Michael@AliyaFinancial.com" className="underline underline-offset-2 hover:text-accent">Michael@AliyaFinancial.com</a>
+                        <a href="mailto:info@aliyafinancial.com" className="underline underline-offset-2 hover:text-accent">info@aliyafinancial.com</a>
                       </p>
                     </div>
                   </div>
@@ -327,7 +324,10 @@ const Contact = () => {
                     <div>
                       <h4 className="font-semibold text-primary mb-2">Phone</h4>
                       <p className="text-primary">
-                        <a href="tel:+17325087320" className="underline underline-offset-2 hover:text-accent">732-508-7320</a>
+                        <a href="tel:+15166397000" className="underline underline-offset-2 hover:text-accent">USA: +1 516-639-7000</a>
+                      </p>
+                      <p className="text-primary">
+                        <a href="tel:+972532387207" className="underline underline-offset-2 hover:text-accent">Israel: +972 53-238-7207</a>
                       </p>
                     </div>
                   </div>
@@ -335,7 +335,7 @@ const Contact = () => {
                   <div className="flex items-start space-x-4">
                     <MapPin size={24} className="text-gold-600 mt-1" />
                     <div>
-                      <h4 className="font-semibold text-primary mb-2">Locations</h4>
+                      <h4 className="font-semibold text-primary mb-2">Location</h4>
                       <p className="text-primary">Highland Park, NJ (USA)</p>
                     </div>
                   </div>

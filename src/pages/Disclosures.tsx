@@ -185,7 +185,7 @@ const Disclosures: React.FC = () => {
               <div className="bg-card/50 p-4 rounded-lg mb-4">
                 <p className="text-primary"><strong>Aliya Financial</strong></p>
                 <p className="text-muted-foreground">Email: <a href="mailto:info@aliyafinancial.com" className="underline hover:text-accent">info@aliyafinancial.com</a></p>
-                <p className="text-muted-foreground">Phone: <a href="tel:+17325087320" className="underline hover:text-accent">732-508-7320</a></p>
+                <p className="text-muted-foreground">Phone: <a href="tel:+15166397000" className="underline hover:text-accent">USA: +1 516-639-7000</a>{" | "}<a href="tel:+972532387207" className="underline hover:text-accent">Israel: +972 53-238-7207</a></p>
                 <p className="text-muted-foreground">Location: Highland Park, NJ (USA)</p>
               </div>
               <p className="text-muted-foreground mb-2">
