@@ -84,41 +84,46 @@ const BlueView = () => {
   return (
     <Layout>
       {/* Hero */}
-      <div className="bg-primary pt-6 pb-10">
+      <div className="bg-primary pt-4 pb-5 sm:pt-5 sm:pb-6">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="fs-h1 font-serif font-bold text-white mb-2">The BlueView Plan</h1>
             <hr className="hairline-gold" />
-            <p className="fs-body-lg font-serif-italic text-white mt-4">
-              Your retirement, pictured clearly in dollars and shekels.
+            <p className="fs-body-lg font-serif-italic text-white mt-2">
+              Your financial future, in dollars and shekels
             </p>
           </div>
         </div>
       </div>
 
       {/* Intro */}
-      <div className="py-10 bg-[hsl(37.5_26.7%_94.1%)]">
+      <div className="py-6 sm:py-7 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="fs-body text-muted-foreground leading-normal">
-              BlueView is proprietary software designed and developed by Aliya Financial for exclusive use on behalf of our clients. It is unique in the industry, created especially for dual-country financial planning. Accounts, investments, insurance, mortgages, loans, income, spending, budgeting and taxes, from both countries, in both currencies, all in one place. Two countries, one plan.
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="fs-body text-muted-foreground leading-relaxed">
+              BlueView is proprietary software designed and developed by Aliya Financial for exclusive use on behalf of our clients.{" \u00A0"}It is unique in the industry, created especially for dual-country financial planning.
             </p>
-            <p className="fs-body text-muted-foreground leading-normal mt-4">
-              The guidance is personal: it comes from Michael and the people
-              at Aliya Financial, who get to know you and help you weigh your choices.
+            <p className="fs-body text-muted-foreground leading-relaxed mt-4">
+              Accounts, investments, insurance, mortgages, loans, income, spending, budgeting and taxes, from both countries, in both currencies, all in one place.
+            </p>
+            <p className="font-serif text-2xl sm:text-3xl font-bold text-teal leading-snug mt-5">
+              Two countries, one plan.
+            </p>
+            <p className="fs-body text-muted-foreground leading-relaxed mt-5">
+              BlueView crunches the numbers.{" \u00A0"}The choices, and putting your plan into action, come from real people who take the time to get to know you.
             </p>
           </div>
         </div>
       </div>
 
       {/* Video placeholder */}
-      <div className="py-10">
+      <div className="py-6 sm:py-7">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="font-serif text-2xl font-bold text-primary mb-2">BlueView in motion</h2>
             <hr className="hairline-gold" />
             <div
-              className="mt-6 aspect-video w-full rounded-lg bg-primary border-2 border-teal shadow-lg flex flex-col items-center justify-center px-6"
+              className="mt-5 aspect-video w-full rounded-lg bg-primary border-2 border-teal shadow-lg flex flex-col items-center justify-center px-6"
               role="img"
               aria-label="Video placeholder: video coming soon"
             >
@@ -135,14 +140,14 @@ const BlueView = () => {
       </div>
 
       {/* Screens */}
-      <div className="py-10 bg-[hsl(37.5_26.7%_94.1%)]">
+      <div className="py-6 sm:py-7 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <h2 className="font-serif text-2xl font-bold text-primary text-center mb-2">
               Inside BlueView
             </h2>
             <hr className="hairline-gold" />
-            <div className="mt-10 space-y-12">
+            <div className="mt-6 sm:mt-8 space-y-8 sm:space-y-10">
               {screens.map((s, i) => (
                 <div
                   key={s.img}
@@ -158,7 +163,7 @@ const BlueView = () => {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground text-center mt-10">
+            <p className="text-xs text-muted-foreground text-center mt-8">
               Screens show a fictional sample family for illustration.
             </p>
           </div>
@@ -166,7 +171,7 @@ const BlueView = () => {
       </div>
 
       {/* CTA */}
-      <div className="py-8">
+      <div className="py-6">
         <div className="container mx-auto px-4">
           <div className="max-w-md mx-auto">
             <div className="cta-panel text-center px-6 py-5 shadow-lg">
