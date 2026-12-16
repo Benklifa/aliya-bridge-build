@@ -115,7 +115,7 @@ const ReadinessQuestionnaire = () => {
     
     let overallStatus = "";
     if (overall >= 70) {
-      overallStatus = "🟢 Ready for Aliyah";
+      overallStatus = "🟢 Ready for Aliya";
     } else if (overall >= 50) {
       overallStatus = "🟡 Partially Ready";
     } else {
@@ -166,7 +166,7 @@ const ReadinessQuestionnaire = () => {
         steps: [
           "Book an initial consultation to create a personalized readiness roadmap",
           "Address critical gaps immediately in your lowest scoring areas",
-          "Consider your Aliyah timeline to ensure core areas are strengthened"
+          "Consider your Aliya timeline to ensure core areas are strengthened"
         ]
       };
     }

@@ -9,6 +9,7 @@ const News = () => {
             <h1 className="font-serif text-5xl font-bold text-white mb-6">
               In the News
             </h1>
+            <hr className="hairline-gold" />
             <p className="text-xl text-white leading-relaxed mb-4">
               Featured articles about Aliya Financial and cross-border financial planning education.
             </p>

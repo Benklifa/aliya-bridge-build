@@ -1,5 +1,5 @@
 // Vercel Serverless Function for lead-magnet subscriptions
-// ("The 18-Month Aliyah Countdown" checklist capture on the homepage).
+// ("The 18-Month Aliya Countdown" checklist capture on the homepage).
 // Follows the same nodemailer/Gmail SMTP pattern as the event-registration
 // function, with credentials read from environment variables:
 //   GMAIL_USER          — sending Gmail address (default michael@aliyafinancial.com)
@@ -67,7 +67,7 @@ export default async function handler(req, res) {
           </div>
 
           <div class="content">
-            <h2 style="color: #1e3a8a;">New request for The 18-Month Aliyah Countdown</h2>
+            <h2 style="color: #1e3a8a;">New request for The 18-Month Aliya Countdown</h2>
 
             <div class="lead-details">
               <div class="detail-row">

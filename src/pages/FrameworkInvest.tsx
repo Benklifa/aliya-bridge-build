@@ -16,7 +16,7 @@ const FrameworkInvest = () => {
                 </div>
               </div>
               <div className="mb-4">
-                <span className="font-serif text-5xl font-bold text-accent mr-3">I</span>
+                <span className="font-serif text-5xl font-bold text-teal mr-3">I</span>
                 <span className="text-4xl font-bold text-foreground">Invest (& Insure)</span>
               </div>
               <p className="text-xl text-white">
@@ -111,14 +111,14 @@ const FrameworkInvest = () => {
             <div className="flex justify-between mt-12">
               <Link 
                 to="/framework/l"
-                className="inline-flex items-center space-x-2 text-accent hover:text-accent/80"
+                className="inline-flex items-center space-x-2 text-teal hover:text-teal/80"
               >
                 <span>← Previous: Live</span>
               </Link>
               
               <Link 
                 to="/framework/y"
-                className="inline-flex items-center space-x-2 text-accent hover:text-accent/80"
+                className="inline-flex items-center space-x-2 text-teal hover:text-teal/80"
               >
                 <span>Next: Y'rusha (Legacy) →</span>
               </Link>

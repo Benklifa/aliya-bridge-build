@@ -348,6 +348,7 @@ const WhereShouldILive = () => {
               <h1 className="font-serif text-5xl font-bold text-white mb-4">
                 Where Should I Live in Israel?
               </h1>
+              <hr className="hairline-gold" />
               <p className="text-xl text-white leading-relaxed">
                 Based on your answers, this report identifies communities that best fit your lifestyle, budget, and priorities — and explains why each location may or may not be right for you.
               </p>
@@ -736,6 +737,7 @@ const WhereShouldILive = () => {
             <h1 className="font-serif text-5xl font-bold text-white mb-4">
               Where Should I Live in Israel?
             </h1>
+            <hr className="hairline-gold" />
             <p className="text-xl text-white leading-relaxed">
               Discover which Israeli communities best match your lifestyle, budget, and priorities.
             </p>

@@ -90,6 +90,7 @@ const Events = () => {
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4">
               Upcoming Events
             </h1>
+            <hr className="hairline-gold !mx-0" />
             <p className="text-base sm:text-lg text-black">
               Join us for exclusive seminars and workshops on investment advice for people preparing to make Aliya.
             </p>
@@ -120,15 +121,15 @@ const Events = () => {
                   </p>
                   <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
                     <div className="flex items-center text-sm sm:text-base text-black">
-                      <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 text-accent flex-shrink-0" />
+                      <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 text-teal flex-shrink-0" />
                       <span>{formatDate(event.date)}</span>
                     </div>
                     <div className="flex items-center text-sm sm:text-base text-black">
-                      <Clock className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 text-accent flex-shrink-0" />
+                      <Clock className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 text-teal flex-shrink-0" />
                       <span>{formatTime(event.time)}</span>
                     </div>
                     <div className="flex items-start text-sm sm:text-base text-black">
-                      <MapPin className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 text-accent flex-shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 text-teal flex-shrink-0 mt-0.5" />
                       <span>{event.location}</span>
                     </div>
                   </div>

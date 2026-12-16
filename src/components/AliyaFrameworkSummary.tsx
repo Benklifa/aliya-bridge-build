@@ -6,7 +6,7 @@ const AliyaFrameworkSummary = () => {
     {
       letter: "A",
       title: "Align",
-      description: "Budgeting, housing, healthcare, transportation, and currency/inflation realities aligned with your Aliyah vision.",
+      description: "Budgeting, housing, healthcare, transportation, and currency/inflation realities aligned with your Aliya vision.",
       puzzlePiece: "/lovable-uploads/ae86307b-b07d-4f24-b1a1-d3edd4b05bbb.png"
     },
     {
@@ -45,7 +45,7 @@ const AliyaFrameworkSummary = () => {
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               Our comprehensive approach to cross-border financial planning, 
-              designed specifically for successful Aliyah transitions.
+              designed specifically for successful Aliya transitions.
             </p>
           </div>
 

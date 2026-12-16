@@ -1,7 +1,7 @@
 import Layout from "@/components/Layout";
 import { BookOpen } from "lucide-react";
 
-// "The Aliyah Financial Dictionary" — static educational glossary page.
+// "The Aliya Financial Dictionary" — static educational glossary page.
 // Internal-linking hub for blog posts.
 
 interface GlossaryTerm {
@@ -18,10 +18,10 @@ const GLOSSARY: GlossaryGroup[] = [
   {
     category: "The Move Itself",
     terms: [
-      { term: "Aliyah", def: "Immigration to Israel by Jews under the Law of Return — literally “ascent.” In financial planning terms, a change of tax residency with consequences in both countries." },
+      { term: "Aliya", def: "Immigration to Israel by Jews under the Law of Return — literally “ascent.” In financial planning terms, a change of tax residency with consequences in both countries." },
       { term: "Oleh / Olim", def: "A new immigrant to Israel (plural: olim). Your status date as an oleh drives eligibility windows for several Israeli benefits." },
-      { term: "Teudat Oleh", def: "The immigrant booklet/certificate documenting your Aliyah date and status — the anchor document for benefit eligibility timelines." },
-      { term: "Nefesh B'Nefesh", def: "The nonprofit that facilitates Aliyah from North America and the U.K., coordinating with the Jewish Agency on applications, flights, and initial logistics." },
+      { term: "Teudat Oleh", def: "The immigrant booklet/certificate documenting your Aliya date and status — the anchor document for benefit eligibility timelines." },
+      { term: "Nefesh B'Nefesh", def: "The nonprofit that facilitates Aliya from North America and the U.K., coordinating with the Jewish Agency on applications, flights, and initial logistics." },
       { term: "Sal Klita", def: "The “absorption basket” — a package of initial financial assistance Israel provides to new olim during their first months." },
       { term: "Apostille", def: "An international certification that makes U.S. documents (birth certificates, marriage licenses) legally recognized in Israel — a common pre-move paperwork step." },
     ],
@@ -34,7 +34,7 @@ const GLOSSARY: GlossaryGroup[] = [
       { term: "PFIC", def: "Passive Foreign Investment Company — the punitive U.S. tax regime that generally applies to Israeli mutual funds and pooled investments held by U.S. citizens. A key reason account decisions are examined before opening Israeli investment accounts." },
       { term: "FBAR", def: "The Report of Foreign Bank and Financial Accounts — a U.S. filing generally required once your non-U.S. accounts exceed $10,000 in aggregate. Applies to most olim who open Israeli accounts." },
       { term: "FATCA", def: "The U.S. law requiring foreign financial institutions to report on U.S. account holders — the reason Israeli banks ask detailed questions of American clients." },
-      { term: "Citizenship-Based Taxation", def: "The U.S. taxes its citizens on worldwide income regardless of where they live — so U.S. filing obligations generally continue after Aliyah." },
+      { term: "Citizenship-Based Taxation", def: "The U.S. taxes its citizens on worldwide income regardless of where they live — so U.S. filing obligations generally continue after Aliya." },
       { term: "Section 121 Exclusion", def: "The U.S. rule that can exclude a large portion of gain on the sale of a primary residence, subject to ownership and use tests — which is why the timing of a U.S. home sale relative to a move gets examined." },
     ],
   },
@@ -47,7 +47,7 @@ const GLOSSARY: GlossaryGroup[] = [
       { term: "Keren Hishtalmut", def: "An Israeli “advanced study fund” — in practice, a popular medium-term savings vehicle with favorable Israeli tax treatment (whose U.S. treatment raises its own questions)." },
       { term: "Kupat Holim", def: "Israel's health funds (Clalit, Maccabi, Meuhedet, Leumit) — membership in one is how residents access the universal healthcare system." },
       { term: "Medicare Part B Decision", def: "The question every retiring oleh faces: Medicare generally doesn't cover care abroad, but dropping Part B can mean lifelong premium penalties if you ever return. A classic keep-or-drop tradeoff." },
-      { term: "Roth Treatment Ambiguity", def: "The unresolved question of how Israel taxes Roth IRA distributions after the exemption period — the treaty predates Roth accounts, and practitioners differ. One of the most consequential open questions in Aliyah planning." },
+      { term: "Roth Treatment Ambiguity", def: "The unresolved question of how Israel taxes Roth IRA distributions after the exemption period — the treaty predates Roth accounts, and practitioners differ. One of the most consequential open questions in Aliya planning." },
     ],
   },
   {
@@ -71,8 +71,9 @@ const Glossary = () => {
             </p>
             <h1 className="font-serif text-5xl font-bold text-white mb-6 flex items-center justify-center gap-4">
               <BookOpen className="w-10 h-10 text-gold-500" />
-              The Aliyah Financial Dictionary
+              The Aliya Financial Dictionary
             </h1>
+            <hr className="hairline-gold" />
             <p className="text-xl text-white leading-relaxed">
               The terms that come up constantly in U.S.–Israel financial planning — defined in plain
               English. Bookmark it; you'll meet all of these on the journey.
@@ -81,7 +82,7 @@ const Glossary = () => {
         </div>
       </div>
 
-      <div className="py-16">
+      <div className="py-16 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <div className="space-y-10">

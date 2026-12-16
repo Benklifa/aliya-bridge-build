@@ -327,3 +327,56 @@ footer .border-border,
 footer .border-t {
   border-color: rgba(255, 255, 255, 0.25);
 }
+
+/* Dec 16b: visible teal (#1E6F7A) accents on child pages. Teal is used for rules,
+   filled shapes, borders, bullets, icons and links on light backgrounds only;
+   text on navy stays white or sand (never teal text on navy). */
+.hairline-gold {
+  height: 3px;
+  width: 4.5rem;
+  border-radius: 2px;
+  background: hsl(var(--teal-highlight));
+}
+.cta-panel {
+  border-top: 4px solid hsl(var(--teal-highlight));
+}
+.bg-card {
+  border-top: 4px solid hsl(var(--teal-highlight));
+}
+.diamond-bullets li::before {
+  color: hsl(var(--teal-highlight));
+}
+.btn-primary {
+  background-color: hsl(var(--teal-highlight));
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: hsl(187.2 60.5% 24%);
+}
+.bg-accent\/10 {
+  background-color: hsl(var(--teal-highlight));
+}
+.group:hover .group-hover\:bg-accent\/20 {
+  background-color: hsl(187.2 60.5% 24%);
+}
+.bg-accent\/10 .text-accent {
+  color: #fff;
+}
+.bg-accent {
+  background-color: hsl(var(--teal-highlight));
+}
+.text-gold-600,
+.text-teal {
+  color: hsl(var(--teal-highlight));
+}
+.bg-gold-500\/10 {
+  background-color: hsl(var(--teal-highlight));
+  border-color: hsl(var(--teal-highlight));
+}
+.bg-gold-500\/10 .text-gold-500 {
+  color: #fff;
+}
+.border-gold-500,
+.border-gold-500\/50 {
+  border-color: hsl(var(--teal-highlight));
+}

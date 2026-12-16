@@ -14,8 +14,9 @@ const ReadinessScore = () => {
                 Aliya Readiness Score™
               </h1>
             </div>
+            <hr className="hairline-gold" />
             <p className="text-xl text-white leading-relaxed">
-              Take this automated educational readiness assessment to see how prepared you are for Aliyah. 
+              Take this automated educational readiness assessment to see how prepared you are for Aliya. 
               You'll receive a general preparedness score with illustrative planning considerations.
             </p>
             <p className="text-sm text-white/90 italic mt-4">

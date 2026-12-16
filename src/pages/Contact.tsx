@@ -26,7 +26,7 @@ const Contact = () => {
     "Investment Management", 
     "Alternative Investments",
     "Retirement Income Strategies",
-    "Complete Aliyah Planning",
+    "Complete Aliya Planning",
     "General Inquiry",
     "Other"
   ];
@@ -280,7 +280,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleInputChange}
                     className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                    placeholder="Tell us about your Aliyah timeline, current financial situation, and specific questions..."
+                    placeholder="Tell us about your Aliya timeline, current financial situation, and specific questions..."
                   />
                 </div>
                 

@@ -14,7 +14,7 @@ const SocialProof = () => {
     {
       type: "article",
       icon: Newspaper,
-      title: "Aliyah Financial Strategies",
+      title: "Aliya Financial Strategies",
       description: "Featured article on cross-border retirement planning",
       publication: "Financial Planning Magazine",
       link: "#",

@@ -200,6 +200,7 @@ const AmIReadyToBuy = () => {
               <h1 className="font-serif text-5xl font-bold text-white mb-4">
                 Am I Ready to Buy a House?
               </h1>
+              <hr className="hairline-gold" />
               <p className="text-xl text-white leading-relaxed">
                 This personalized report evaluates your readiness to purchase a home in Israel — financially, practically, and emotionally — and highlights next steps to help you move confidently toward your goal.
               </p>
@@ -628,6 +629,7 @@ const AmIReadyToBuy = () => {
             <h1 className="font-serif text-5xl font-bold text-white mb-4">
               Am I Ready to Buy a House?
             </h1>
+            <hr className="hairline-gold" />
             <p className="text-xl text-white leading-relaxed">
               Assess your rent vs. buy readiness and long-term housing stability in Israel.
             </p>

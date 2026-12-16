@@ -14,6 +14,7 @@ const RealEstateReadinessParent = () => {
             <h1 className="font-serif text-5xl font-bold text-white mb-4">
               Real Estate Readiness
             </h1>
+            <hr className="hairline-gold" />
             <p className="text-xl text-white leading-relaxed mb-6">
               Navigate your housing journey in Israel with confidence and clarity.
             </p>

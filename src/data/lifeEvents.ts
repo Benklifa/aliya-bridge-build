@@ -83,12 +83,12 @@ export const lifeEvents: LifeEvent[] = [
     whyItMatters: [
       "Filing status changes affect tax brackets, deductions, and retirement account contribution limits.",
       "Beneficiary designations, wills, and insurance coverage typically need to be updated after a marriage.",
-      "If one spouse is considering Aliyah and the other isn't yet ready, that gap needs an explicit financial plan of its own.",
+      "If one spouse is considering Aliya and the other isn't yet ready, that gap needs an explicit financial plan of its own.",
     ],
     howWeHelp: [
       "Build a combined financial picture that respects both partners' goals and timelines.",
       "Update beneficiary designations, insurance, and account titling to reflect your new household.",
-      "Model shared scenarios — including an Aliyah timeline that may not be identical for both spouses.",
+      "Model shared scenarios — including an Aliya timeline that may not be identical for both spouses.",
     ],
   },
   {
@@ -101,7 +101,7 @@ export const lifeEvents: LifeEvent[] = [
     metaDescription:
       "Questions about dividing accounts and setting up a new household budget in a divorce, including cross-border assets. General information from a cross-border investment adviser.",
     pageIntro:
-      "Divorce requires untangling shared accounts, shared tax history, and shared plans — a process that gets more complex, not less, when cross-border assets or an Aliyah plan are involved.",
+      "Divorce requires untangling shared accounts, shared tax history, and shared plans — a process that gets more complex, not less, when cross-border assets or an Aliya plan are involved.",
     whyItMatters: [
       "Splitting retirement accounts, real estate, and investment accounts each carries its own tax and timing considerations.",
       "Filing status, dependents, and support arrangements change your tax picture going forward.",
@@ -118,21 +118,21 @@ export const lifeEvents: LifeEvent[] = [
     label: "Empty Nest",
     icon: Home,
     hoverBlurb:
-      "When the kids move out, your home, your budget, and your timeline all deserve a second look — especially if Aliyah moves from 'someday' to 'now.'",
+      "When the kids move out, your home, your budget, and your timeline all deserve a second look — especially if Aliya moves from 'someday' to 'now.'",
     pageTitle: "Money Questions for Empty Nesters",
     metaDescription:
       "Questions about cash flow, savings, and housing once children leave home, including an Aliya timeline. General information from a cross-border investment adviser.",
     pageIntro:
-      "Once the kids are out on their own, the financial plan built around raising them usually needs one too — freed-up cash flow, a house that may no longer fit, and a timeline that's suddenly a lot more open.",
+      "The kids have moved out and a new chapter begins. It's a wonderful time to take a fresh look at your savings, retirement, and the goals ahead.",
     whyItMatters: [
-      "Money once earmarked for tuition, activities, and dependents can be redirected — toward retirement, savings, or an Aliyah timeline.",
+      "Money once earmarked for tuition, activities, and dependents can be redirected — toward retirement, savings, or an Aliya timeline.",
       "A larger home may no longer make financial or practical sense; downsizing (or relocating) changes your tax and cash-flow picture.",
-      "This is often the first real window to seriously evaluate an Aliyah plan without day-to-day parenting logistics in the way.",
+      "This is often the first real window to seriously evaluate an Aliya plan without day-to-day parenting logistics in the way.",
     ],
     howWeHelp: [
-      "Redirect freed-up cash flow toward retirement savings, debt payoff, or an Aliyah fund — deliberately, not by default.",
+      "Redirect freed-up cash flow toward retirement savings, debt payoff, or an Aliya fund — deliberately, not by default.",
       "Model the financial impact of downsizing, relocating, or selling a home you no longer need.",
-      "If Aliyah is now on the table, walk through the Readiness Score and A.L.I.Y.A. Framework to see what the timeline could look like.",
+      "If Aliya is now on the table, walk through the Readiness Score and A.L.I.Y.A. Framework to see what the timeline could look like.",
     ],
   },
   {
@@ -164,19 +164,19 @@ export const lifeEvents: LifeEvent[] = [
     label: "Aliya",
     icon: Plane,
     hoverBlurb:
-      "Making Aliyah touches your taxes, your accounts, your real estate, and your retirement timeline all at once — this is the transition we specialize in.",
+      "Making Aliya touches your taxes, your accounts, your real estate, and your retirement timeline all at once — this is the transition we specialize in.",
     pageTitle: "Money Questions Before Aliya",
     metaDescription:
       "U.S. money questions to consider before a move to Israel, such as retirement accounts, taxes, currency, and real estate. General information from a cross-border investment adviser.",
     pageIntro:
-      "Making Aliyah is the transition we built this firm around. It touches nearly every part of your financial life — taxes, retirement accounts, real estate, and how your savings in dollars will fund spending in shekels.",
+      "Making Aliya is the transition we built this firm around. It touches nearly every part of your financial life — taxes, retirement accounts, real estate, and how your savings in dollars will fund spending in shekels.",
     whyItMatters: [
       "The 10-year Israeli tax exemption window creates a real, time-limited planning opportunity for new olim.",
       "IRA, Roth, and pension withdrawals are taxed differently once you're an Israeli tax resident.",
       "Deciding whether to sell, hold, rent, or buy real estate on either side of the move has lasting tax and cash-flow effects.",
     ],
     howWeHelp: [
-      "Model your Aliyah timeline against IRA, Roth, and pension withdrawal strategy to maximize tax efficiency.",
+      "Model your Aliya timeline against IRA, Roth, and pension withdrawal strategy to maximize tax efficiency.",
       "Build a real estate strategy — sell, hold, rent, or buy — that fits your specific situation.",
       "Take our Readiness Score or explore the full A.L.I.Y.A. Framework to see the complete planning approach.",
     ],

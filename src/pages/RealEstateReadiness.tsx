@@ -224,7 +224,7 @@ const RealEstateReadiness = () => {
       "Budget & Financing": "Work with a financial advisor to clarify your budget, explore mortgage pre-approval options, and develop a currency conversion strategy. Research Olim benefits and tax implications.",
       "Lifestyle & Community": "Visit Israel to tour neighborhoods, connect with local Anglo communities, and research schools and services. Consider renting first to explore different areas before purchasing.",
       "Timeline & Logistics": "Connect with experienced real estate agents who work with Olim, consult with an Israeli real estate attorney, and create a detailed timeline with milestones for your purchase.",
-      "Market Knowledge": "Research current market trends, attend Aliyah fairs with real estate sessions, and subscribe to Israeli real estate platforms. Consider working with a buyer's agent who specializes in helping Olim.",
+      "Market Knowledge": "Research current market trends, attend Aliya fairs with real estate sessions, and subscribe to Israeli real estate platforms. Consider working with a buyer's agent who specializes in helping Olim.",
     };
     return recommendations[categoryName] || "";
   };
@@ -266,6 +266,7 @@ const RealEstateReadiness = () => {
               <h1 className="font-serif text-5xl font-bold text-white mb-4">
                 Real Estate Readiness Assessment
               </h1>
+              <hr className="hairline-gold" />
               <p className="text-xl text-white leading-relaxed">
                 Your personalized readiness report with community recommendations for purchasing property in Israel.
               </p>
@@ -519,7 +520,7 @@ const RealEstateReadiness = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-[hsl(40_43.9%_83.9%)] p-4 rounded-lg">
               <h4 className="font-bold text-black mb-2">🏦 Financial Planning</h4>
-              <p className="text-sm text-gray-700 mb-3">Work with advisors who specialize in Aliyah financial planning to optimize your budget and financing strategy.</p>
+              <p className="text-sm text-gray-700 mb-3">Work with advisors who specialize in Aliya financial planning to optimize your budget and financing strategy.</p>
               <Button className="bg-primary text-white hover:bg-navy-700 w-full">Schedule Consultation</Button>
             </div>
             <div className="bg-[hsl(40_43.9%_83.9%)] p-4 rounded-lg">
@@ -616,6 +617,7 @@ const RealEstateReadiness = () => {
             <h1 className="font-serif text-5xl font-bold text-white mb-4">
               Real Estate Readiness Assessment
             </h1>
+            <hr className="hairline-gold" />
             <p className="text-xl text-white leading-relaxed">
               Discover your readiness to purchase property in Israel and get personalized community recommendations.
             </p>

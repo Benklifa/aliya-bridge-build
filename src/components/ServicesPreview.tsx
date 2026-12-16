@@ -25,7 +25,7 @@ const ServicesPreview = () => {
     },
     {
       icon: FileText,
-      title: "Complete Aliyah Planning",
+      title: "Complete Aliya Planning",
       description: "Specialized planning for individuals and families relocating to Israel — covering dual-country tax implications, asset transfer, currency, and benefits coordination.",
     }
   ];

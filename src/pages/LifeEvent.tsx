@@ -90,7 +90,7 @@ const LifeEvent = () => {
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md font-semibold text-gold-600 hover:text-primary transition-colors"
+                className="btn-gold inline-flex items-center space-x-2 px-5 py-2.5 rounded-md font-semibold transition-colors"
               >
                 <Calendar size={18} />
                 <span>Request a free consultation</span>

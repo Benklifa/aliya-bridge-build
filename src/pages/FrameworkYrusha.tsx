@@ -16,7 +16,7 @@ const FrameworkYrusha = () => {
                 </div>
               </div>
               <div className="mb-4">
-                <span className="font-serif text-5xl font-bold text-accent mr-3">Y</span>
+                <span className="font-serif text-5xl font-bold text-teal mr-3">Y</span>
                 <span className="text-4xl font-bold text-foreground">Y'rusha (Legacy)</span>
               </div>
               <p className="text-xl text-white">
@@ -111,14 +111,14 @@ const FrameworkYrusha = () => {
             <div className="flex justify-between mt-12">
               <Link 
                 to="/framework/i"
-                className="inline-flex items-center space-x-2 text-accent hover:text-accent/80"
+                className="inline-flex items-center space-x-2 text-teal hover:text-teal/80"
               >
                 <span>← Previous: Invest (& Insure)</span>
               </Link>
               
               <Link 
                 to="/framework/adapt"
-                className="inline-flex items-center space-x-2 text-accent hover:text-accent/80"
+                className="inline-flex items-center space-x-2 text-teal hover:text-teal/80"
               >
                 <span>Next: Adapt →</span>
               </Link>
