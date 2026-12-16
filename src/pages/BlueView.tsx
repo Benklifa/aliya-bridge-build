@@ -101,16 +101,13 @@ const BlueView = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
             <p className="fs-body text-muted-foreground leading-relaxed">
-              BlueView is proprietary software designed and developed by Aliya Financial for exclusive use on behalf of our clients.{" \u00A0"}It is unique in the industry, created especially for dual-country financial planning.
-            </p>
-            <p className="fs-body text-muted-foreground leading-relaxed mt-4">
-              Accounts, investments, insurance, mortgages, loans, income, spending, budgeting and taxes, from both countries, in both currencies, all in one place.
+              BlueView is proprietary, dual-national financial planning software designed and developed by Aliya Financial.{" \u00A0"}Accounts, investments, insurance, mortgages, loans, income, spending, budgeting and taxes, from both countries, in both currencies, all in one place.
             </p>
             <p className="font-serif text-2xl sm:text-3xl font-bold text-teal leading-snug mt-5">
               Two countries, one plan.
             </p>
             <p className="fs-body text-muted-foreground leading-relaxed mt-5">
-              BlueView crunches the numbers.{" \u00A0"}The choices, and putting your plan into action, come from real people who take the time to get to know you.
+              BlueView crunches the numbers.{" \u00A0"}Your plan is put into action by real people who know what is important to you.
             </p>
           </div>
         </div>
