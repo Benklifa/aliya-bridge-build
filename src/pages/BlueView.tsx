@@ -52,8 +52,8 @@ const screens = [
     caption: "Cash-flow projection: a year by year view.",
   },
   {
-    title: "Written recommendations, from Michael",
-    text: "The recommendations in your plan are written by Michael, in his own words. The software does not write them or decide them for you.",
+    title: "Real action plan from real people",
+    text: "The recommendations in your plan are written by your adviser at Aliya Financial. \u00A0BlueView does the analysis, and your adviser turns that into an actionable plan.",
     img: "blueview-reports-recommendations",
     w: 1800,
     h: 1012,
