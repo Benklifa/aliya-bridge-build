@@ -117,7 +117,7 @@ const BlueView = () => {
       <div className="py-6 sm:py-7">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="font-serif text-2xl font-bold text-white mb-2">BlueView in motion</h2>
+            <h2 className="font-serif text-2xl font-bold text-white mb-2">BlueView in action</h2>
             <hr className="hairline-gold" />
             <div
               className="mt-5 aspect-video w-full rounded-lg bg-primary border-2 border-teal shadow-lg flex flex-col items-center justify-center px-6"
