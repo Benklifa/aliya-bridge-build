@@ -18,14 +18,14 @@ const t = (name: string) => `${name} | ${SITE}`;
 export const DEFAULT_META: RouteMetaEntry = {
   title: t("Cross-Border Investment Adviser"),
   description:
-    "Aliya Financial, LLC is a cross-border investment adviser registered in New Jersey, serving U.S. clients, including Americans preparing to make Aliya.",
+    "Aliya Financial LLC is a cross-border investment adviser registered in New Jersey, serving U.S. clients, including Americans preparing to make Aliya.",
 };
 
 export const routeMeta: Record<string, RouteMetaEntry> = {
   "/": DEFAULT_META,
   "/about": {
     title: t("About Us"),
-    description: "About Aliya Financial, LLC, a cross-border investment adviser registered in New Jersey and based in Highland Park, NJ.",
+    description: "About Aliya Financial LLC, a cross-border investment adviser registered in New Jersey and based in Highland Park, NJ.",
   },
   "/services": {
     title: t("Services"),
@@ -37,7 +37,7 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
   },
   "/free-plan": {
     title: t("Request Your Free BlueView Plan"),
-    description: "Request a complimentary BlueView financial plan from Aliya Financial, your cross-border investment adviser.",
+    description: "Request a complimentary BlueView financial plan from Aliya Financial LLC, a cross-border investment adviser registered in New Jersey. Limited-time offer; see offer terms.",
   },
   "/contact": {
     title: t("Contact Us"),
@@ -101,7 +101,7 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
   },
   "/disclosures": {
     title: t("Disclosures"),
-    description: "Important disclosures for Aliya Financial, LLC, an investment adviser registered in New Jersey (CRD 340264).",
+    description: "Important disclosures for Aliya Financial LLC, an investment adviser registered in New Jersey (CRD 340264).",
   },
   "/privacy": {
     title: t("Privacy Policy"),

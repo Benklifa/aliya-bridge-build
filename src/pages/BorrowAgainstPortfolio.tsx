@@ -238,7 +238,7 @@ const BorrowAgainstPortfolio = () => {
             <div>
               <h2 className="font-serif text-2xl font-bold text-primary mb-3">Who Makes the Loan</h2>
               <p className="text-muted-foreground leading-snug mb-3">
-                Loans are made and serviced by the brokerage firm or custodian that holds your account, not by Aliya Financial, LLC. Aliya Financial does not lend money, does not arrange loans or mortgages, and is not a mortgage broker. Aliya Financial receives no compensation from the custodian for these loans. Loan approval, terms, interest rates, and collateral requirements are determined solely by the lender.
+                Loans are made and serviced by the brokerage firm or custodian that holds your account, not by Aliya Financial LLC. Aliya Financial does not lend money, does not arrange loans or mortgages, and is not a mortgage broker. Aliya Financial receives no compensation from the custodian for these loans. Loan approval, terms, interest rates, and collateral requirements are determined solely by the lender.
               </p>
               <p className="text-muted-foreground leading-snug">
                 Aliya Financial's advisory fee is up to 1% a year, charged on the full value of the holdings in your account, not reduced by any loan balance. That means if you borrow against your portfolio, you pay the advisory fee on assets that are supporting a loan. For example, on a $500,000 portfolio with a $100,000 loan, the fee is figured on $500,000, not $400,000, which is about $1,000 a year more than if it were figured net of the loan. Borrowing instead of selling also keeps assets in the account, so the firm continues to earn that fee: keeping about $200,000 invested at 1% means about $2,000 a year in advisory fees. These are conflicts of interest, and we will discuss them with you before you decide. You don't need an adviser to borrow against a portfolio; brokerages offer these loans directly. Insurance and annuities are offered separately and pay commissions.
@@ -345,7 +345,7 @@ const BorrowAgainstPortfolio = () => {
       <div className="py-6 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <p className="max-w-4xl mx-auto text-center text-sm text-muted-foreground">
-            Educational only, not individual tax, legal, or investment advice. Aliya Financial, LLC is an investment adviser registered in New Jersey; registration does not imply a certain level of skill or training. Insurance is offered separately through a licensed agent and pays commissions. Aliya Financial is based in the United States and is not licensed in Israel.
+            Educational only, not individual tax, legal, or investment advice. Aliya Financial LLC is an investment adviser registered in New Jersey; registration does not imply a certain level of skill or training. Insurance is offered separately through a licensed agent and pays commissions. Aliya Financial is based in the United States and is not licensed in Israel.
           </p>
         </div>
       </div>

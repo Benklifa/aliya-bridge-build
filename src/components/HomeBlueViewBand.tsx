@@ -27,7 +27,11 @@ const HomeBlueViewBand = () => (
               <ArrowRight size={18} />
             </Link>
             <p className="text-xs text-primary/70 mt-2 leading-snug md:text-right [text-wrap:balance]">
-              A limited-time offer.
+              A limited-time offer, December 17 through December 31, 2026.{" \u00A0"}No obligation to become a client.{" \u00A0"}
+              <Link to="/free-plan#offer-terms" className="text-teal font-semibold underline underline-offset-2 hover:text-primary transition-colors">
+                See offer terms
+              </Link>
+              .
             </p>
           </div>
         </div>

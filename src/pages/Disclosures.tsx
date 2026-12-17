@@ -46,7 +46,7 @@ const Disclosures: React.FC = () => {
               <p className="text-muted-foreground">
                 Additional information about Aliya Financial LLC is available on the Investment Adviser Public Disclosure website at{' '}
                 <a
-                  href="https://adviserinfo.sec.gov/"
+                  href="https://adviserinfo.sec.gov/firm/summary/340264"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gold-700 hover:text-primary underline"
@@ -174,6 +174,16 @@ const Disclosures: React.FC = () => {
               </p>
             </section>
 
+            {/* Financial Planning and the BlueView Plan */}
+            <section>
+              <h2 className="font-serif text-xl font-bold text-primary mb-3">
+                Financial Planning and the BlueView Plan
+              </h2>
+              <p className="text-muted-foreground">
+                In addition to investment management, Aliya Financial LLC offers financial planning as a separate service for a flat fee of up to $5,000 per plan, depending on scope. We may reduce or waive this fee, including during limited-time promotions; the terms and dates of any promotion are stated in writing. A plan provided at no charge carries no obligation to open an advisory account with us or to buy anything. We use planning software we developed in-house, the BlueView Plan, to help prepare financial plans and reports. All advice comes from our investment adviser representatives, not from the software. Projections in plans and reports are hypothetical, depend on assumptions, and do not guarantee actual outcomes. Aliya Financial is not licensed in Israel and does not give Israeli tax, legal, or mortgage advice.
+              </p>
+            </section>
+
             {/* Questions or Complaints */}
             <section>
               <h2 className="font-serif text-xl font-bold text-primary mb-3">
@@ -211,7 +221,7 @@ const Disclosures: React.FC = () => {
 
           {/* Last Updated */}
           <div className="text-center text-muted-foreground text-sm mt-10 pt-6 border-t border-border">
-            <p>Last Updated: February 6, 2026</p>
+            <p>Last Updated: December 17, 2026</p>
           </div>
         </div>
       </div>

@@ -189,7 +189,7 @@ const Privacy = () => {
             <h2 className="font-serif text-2xl font-bold text-primary mb-4">Website Privacy</h2>
             <div className="border-l-4 border-gold-500 bg-card/50 p-6 mb-8 rounded-r-lg">
               <p className="text-muted-foreground">
-                This section explains what information Aliya Financial, LLC collects when you visit
+                This section explains what information Aliya Financial LLC collects when you visit
                 aliyafinancial.com or use its forms, and how we use it.
               </p>
             </div>
@@ -322,7 +322,7 @@ const Privacy = () => {
               <section>
                 <h3 className="font-serif text-lg font-bold text-primary mb-3">Contact</h3>
                 <p className="text-muted-foreground">
-                  Aliya Financial, LLC
+                  Aliya Financial LLC
                   <br />
                   Phone: <a href="tel:+15166397000" className="text-gold-700 hover:text-primary underline">USA: +1 516-639-7000</a>{" | "}<a href="tel:+972532387207" className="text-gold-700 hover:text-primary underline">Israel: +972 53-238-7207</a>
                   <br />

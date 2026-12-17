@@ -184,11 +184,21 @@ const FreePlan = () => {
                     )}
                   </button>
                   <p className="text-xs text-muted-foreground text-center leading-snug [text-wrap:balance]">
-                    A limited-time offer.{" \u00A0"}No obligation.{" \u00A0"}Your plan is prepared by Michael Benklifa, your investment adviser at Aliya Financial.
+                    A limited-time offer, December 17 through December 31, 2026.{" \u00A0"}No obligation to open an advisory account with us or to buy anything.{" \u00A0"}Your plan is prepared by Michael Benklifa, an investment adviser representative of Aliya Financial LLC.
                   </p>
                 </form>
               </>
             )}
+          </div>
+
+          {/* Offer terms (linked from the homepage band as /free-plan#offer-terms) */}
+          <div id="offer-terms" className="scroll-mt-24 max-w-2xl mx-auto mt-8 text-xs text-primary/75 leading-relaxed">
+            <p>
+              <strong className="font-semibold text-primary">Offer terms:</strong> From December 17, 2026 through December 31, 2026, Aliya Financial LLC will prepare a BlueView Plan at no charge for anyone who requests one during the offer period.{" \u00A0"}Requesting a plan does not create an advisory relationship.{" \u00A0"}A plan provided at no charge carries no obligation to open an advisory account with us or to buy anything, and you may implement any plan yourself or through any adviser, broker, or insurance agent you choose.{" \u00A0"}Financial plans normally cost up to $5,000 per plan, depending on scope, as described in our{" "}
+              <a href="https://adviserinfo.sec.gov/firm/summary/340264" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal">Form ADV Part 2A</a>.{" \u00A0"}Offering a plan at no charge gives us an incentive to recommend our advisory services, for which we would earn an advisory fee.{" \u00A0"}See our{" "}
+              <a href="https://adviserinfo.sec.gov/firm/summary/340264" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal">Form ADV Part 2A</a> and our{" "}
+              <Link to="/disclosures" className="underline hover:text-teal">disclosures</Link> for details.
+            </p>
           </div>
         </div>
       </div>

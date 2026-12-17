@@ -162,7 +162,7 @@ const BlueView = () => {
               ))}
             </div>
             <p className="text-xs text-muted-foreground text-center mt-8">
-              Screens show a fictional sample family for illustration.
+              Screens show a fictional sample family for illustration.{" \u00A0"}Projections are hypothetical, depend on assumptions, and do not guarantee actual outcomes.{" \u00A0"}Educational only; not tax, legal, or investment advice.{" \u00A0"}Aliya Financial LLC is not licensed in Israel and does not give Israeli tax, legal, or mortgage advice.
             </p>
           </div>
         </div>

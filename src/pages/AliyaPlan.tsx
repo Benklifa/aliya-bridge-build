@@ -268,7 +268,7 @@ const AliyaPlan = () => {
       <div className="py-6 bg-[hsl(37.5_26.7%_94.1%)]">
         <div className="container mx-auto px-4">
           <p className="max-w-4xl mx-auto text-center text-sm text-muted-foreground">
-            Educational only, not individual tax, legal, or investment advice. Aliya Financial, LLC is an investment adviser registered in New Jersey; registration does not imply a certain level of skill or training. Insurance is offered separately through a licensed agent and pays commissions. Aliya Financial is based in the United States and is not licensed in Israel.
+            Educational only, not individual tax, legal, or investment advice. Aliya Financial LLC is an investment adviser registered in New Jersey; registration does not imply a certain level of skill or training. Insurance is offered separately through a licensed agent and pays commissions. Aliya Financial is based in the United States and is not licensed in Israel.
           </p>
         </div>
       </div>

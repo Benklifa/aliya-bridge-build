@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-// DRAFT (preview only): slim husband-and-wife portrait strip above the footer.
+// DRAFT (preview only): slim team portrait strip above the footer.
 const people = [
   { name: "Michael Benklifa", role: "Managing Member", photo: "/images/team/michael.jpg", alt: "Michael Benklifa" },
   { name: "Lisa Geller", role: "Principal, Operations", photo: "/images/team/lisa.jpg", alt: "Lisa Geller" },
@@ -12,7 +12,7 @@ const HomeTeamStrip = () => (
     <div className="container mx-auto px-4">
       <div className="max-w-4xl mx-auto text-center">
         <h2 id="home-team-heading" className="font-serif text-2xl font-bold text-primary mb-2">
-          Meet the husband and wife team
+          Meet our team
         </h2>
         <hr className="hairline-gold" />
         <p className="font-serif-italic text-primary/80 mt-3">Real people, here for every step.</p>
