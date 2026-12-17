@@ -27,7 +27,7 @@ const HomeBlueViewBand = () => (
               <ArrowRight size={18} />
             </Link>
             <p className="text-xs text-primary/70 mt-2 leading-snug md:text-right [text-wrap:balance]">
-              A limited-time offer.{" \u00A0"}Your plan is prepared with Michael and the people at Aliya Financial.
+              A limited-time offer.
             </p>
           </div>
         </div>
