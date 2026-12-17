@@ -105,12 +105,12 @@ const FreePlan = () => {
                     <input id="fp-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} className={inputClass} />
                   </div>
                   <div>
-                    <label htmlFor="fp-phone" className="block text-sm font-medium text-black mb-2">Phone (optional)</label>
-                    <input id="fp-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} className={inputClass} />
+                    <label htmlFor="fp-phone" className="block text-sm font-medium text-black mb-2">Phone *</label>
+                    <input id="fp-phone" name="phone" type="tel" required autoComplete="tel" value={form.phone} onChange={onChange} className={inputClass} />
                   </div>
                   <div>
-                    <label htmlFor="fp-lives" className="block text-sm font-medium text-black mb-2">Where do you live now? (optional)</label>
-                    <select id="fp-lives" name="livesNow" value={form.livesNow} onChange={onChange} className={inputClass + " bg-white"}>
+                    <label htmlFor="fp-lives" className="block text-sm font-medium text-black mb-2">Where do you live now? *</label>
+                    <select id="fp-lives" name="livesNow" required value={form.livesNow} onChange={onChange} className={inputClass + " bg-white"}>
                       <option value="">Select one</option>
                       <option value="US">United States</option>
                       <option value="Israel">Israel</option>
@@ -118,8 +118,8 @@ const FreePlan = () => {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="fp-help" className="block text-sm font-medium text-black mb-2">What would you like your plan to help with? (optional)</label>
-                    <textarea id="fp-help" name="helpWith" rows={3} value={form.helpWith} onChange={onChange} className={inputClass} />
+                    <label htmlFor="fp-help" className="block text-sm font-medium text-black mb-2">What would you like your plan to help with? *</label>
+                    <textarea id="fp-help" name="helpWith" rows={3} required value={form.helpWith} onChange={onChange} className={inputClass} />
                   </div>
                   <p className="text-xs text-muted-foreground leading-snug">
                     By submitting this form, you agree that Aliya Financial may contact you by email, phone, or text about your inquiry. Message and data rates may apply. Reply STOP to opt out of texts. See our{" "}
