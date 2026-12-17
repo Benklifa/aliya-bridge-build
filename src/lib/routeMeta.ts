@@ -35,6 +35,10 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
     title: t("The BlueView Plan"),
     description: "See how Michael uses BlueView to prepare The BlueView Plan, a clear picture of your retirement income in dollars and shekels, with guidance from the people at Aliya Financial.",
   },
+  "/free-plan": {
+    title: t("Request Your Free BlueView Plan"),
+    description: "Request a complimentary BlueView financial plan from Aliya Financial, your cross-border investment adviser.",
+  },
   "/contact": {
     title: t("Contact Us"),
     description: "Contact Aliya Financial by email or phone, or send a message to request a free consultation.",

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Calendar, Play } from "lucide-react";
+import { ArrowRight, Calendar, Play } from "lucide-react";
 import Layout from "@/components/Layout";
 
 // DRAFT: all BlueView copy on this page is pending Michael's approval and compliance review.
@@ -187,6 +187,15 @@ const BlueView = () => {
                 <Calendar size={18} />
                 <span>Request a free consultation</span>
               </Link>
+              <div className="mt-3">
+                <Link
+                  to="/free-plan"
+                  className="inline-flex items-center gap-1.5 text-teal font-semibold underline underline-offset-4 hover:text-primary transition-colors"
+                >
+                  <span>Request your free plan</span>
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
