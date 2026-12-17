@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Calendar, Play } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import Layout from "@/components/Layout";
 
 // DRAFT: all BlueView copy on this page is pending Michael's approval and compliance review.
@@ -114,25 +114,29 @@ const BlueView = () => {
         </div>
       </div>
 
-      {/* Video placeholder */}
+      {/* Video */}
       <div className="py-6 sm:py-7">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="font-serif text-2xl font-bold text-white mb-2">BlueView in action</h2>
             <hr className="hairline-gold" />
-            <div
-              className="mt-5 aspect-video w-full rounded-lg bg-primary border-2 border-teal shadow-lg flex flex-col items-center justify-center px-6"
-              role="img"
-              aria-label="Video placeholder: video coming soon"
+            <video
+              className="mt-5 aspect-video w-full rounded-lg bg-primary border-2 border-teal shadow-lg"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/videos/blueview-plan-promo-poster.jpg"
+              aria-label="The BlueView Plan promo video"
             >
-              <div className="w-16 h-16 rounded-full bg-gold-500 flex items-center justify-center mb-4">
-                <Play size={28} className="text-white ml-1" fill="currentColor" />
-              </div>
-              <p className="font-serif text-xl sm:text-2xl font-bold text-white">Video coming soon</p>
-              <p className="font-serif-italic text-white/90 mt-2 text-sm sm:text-base">
-                A short tour of BlueView is on its way.
-              </p>
-            </div>
+              <source src="/videos/blueview-plan-promo.mp4" type="video/mp4" />
+              <track
+                kind="subtitles"
+                src="/videos/blueview-plan-promo-he.vtt"
+                srcLang="he"
+                label="עברית (Hebrew)"
+              />
+              Your browser does not support the video tag.
+            </video>
           </div>
         </div>
       </div>
