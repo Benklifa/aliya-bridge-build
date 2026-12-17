@@ -12,17 +12,50 @@ import UtmHiddenFields from "@/components/UtmHiddenFields";
 
 const FORM_SOURCE = "Free BlueView Plan Request";
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const US_PHONE_RE = /^(?:\+?1)?[2-9]\d{2}[2-9]\d{6}$/;
+// Israel: local mobile 05X + 7 digits; local landline 0[2/3/4/8/9] + 7 digits;
+// international +972/972, optional leading 0, then mobile 5X + 7 digits or landline [23489] + 7 digits.
+const IL_LOCAL_MOBILE_RE = /^05\d{8}$/;
+const IL_LOCAL_LANDLINE_RE = /^0[23489]\d{7}$/;
+const IL_INTL_RE = /^\+?9720?(?:5\d{8}|[23489]\d{7})$/;
+
+export const isValidEmail = (v: string) => EMAIL_RE.test(v.trim());
+export const isValidPhone = (v: string) => {
+  const d = v.trim().replace(/[\s\-().]/g, "");
+  if (!d) return false;
+  return US_PHONE_RE.test(d) || IL_LOCAL_MOBILE_RE.test(d) || IL_LOCAL_LANDLINE_RE.test(d) || IL_INTL_RE.test(d);
+};
+
 const FreePlan = () => {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", phone: "", livesNow: "", helpWith: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [touched, setTouched] = useState({ email: false, phone: false });
+
+  const emailOk = isValidEmail(form.email);
+  const phoneOk = isValidPhone(form.phone);
+  const allValid =
+    form.name.trim() !== "" &&
+    emailOk &&
+    phoneOk &&
+    form.livesNow !== "" &&
+    form.helpWith.trim() !== "";
+  const showEmailError = form.email.trim() !== "" && !emailOk && (touched.email || form.email.trim().length > 3);
+  const showPhoneError = form.phone.trim() !== "" && !phoneOk && (touched.phone || form.phone.trim().length >= 7);
+  const onBlur = (e: React.FocusEvent<HTMLInputElement>) =>
+    setTouched((t) => ({ ...t, [e.target.name]: true }));
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!allValid) {
+      setTouched({ email: true, phone: true });
+      return;
+    }
     setIsSubmitting(true);
     try {
       // Same Formspree endpoint as the Contact page.
@@ -102,11 +135,21 @@ const FreePlan = () => {
                   </div>
                   <div>
                     <label htmlFor="fp-email" className="block text-sm font-medium text-black mb-2">Email *</label>
-                    <input id="fp-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} className={inputClass} />
+                    <input id="fp-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} onBlur={onBlur} aria-invalid={showEmailError || undefined} aria-describedby={showEmailError ? "fp-email-error" : undefined} className={inputClass} />
+                    {showEmailError && (
+                      <p id="fp-email-error" className="text-sm text-primary mt-1.5" role="alert">
+                        Please enter a valid email address, like name@example.com.
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label htmlFor="fp-phone" className="block text-sm font-medium text-black mb-2">Phone *</label>
-                    <input id="fp-phone" name="phone" type="tel" required autoComplete="tel" value={form.phone} onChange={onChange} className={inputClass} />
+                    <input id="fp-phone" name="phone" type="tel" required autoComplete="tel" value={form.phone} onChange={onChange} onBlur={onBlur} aria-invalid={showPhoneError || undefined} aria-describedby={showPhoneError ? "fp-phone-error" : undefined} className={inputClass} />
+                    {showPhoneError && (
+                      <p id="fp-phone-error" className="text-sm text-primary mt-1.5" role="alert">
+                        Please enter a valid USA or Israel phone number.
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label htmlFor="fp-lives" className="block text-sm font-medium text-black mb-2">Where do you live now? *</label>
@@ -127,8 +170,9 @@ const FreePlan = () => {
                   </p>
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full btn-primary flex items-center justify-center space-x-2 disabled:opacity-50"
+                    disabled={!allValid || isSubmitting}
+                    aria-disabled={!allValid || isSubmitting}
+                    className="w-full btn-primary flex items-center justify-center space-x-2 disabled:opacity-50 disabled:grayscale disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />
