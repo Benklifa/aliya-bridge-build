@@ -136,7 +136,7 @@ const FreePlan = () => {
                 type="button"
                 onClick={() => setVideoOpen(true)}
                 aria-haspopup="dialog"
-                aria-label="What is BlueView? Click to learn more (2:30)"
+                aria-label="What is BlueView? Click to learn more (2:34)"
                 className="group block w-full text-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
               >
                 <span className="relative block aspect-video w-full overflow-hidden rounded-lg bg-primary border-2 border-teal shadow-lg">
@@ -156,7 +156,7 @@ const FreePlan = () => {
                   </span>
                 </span>
                 <span className="mt-2 block text-center text-sm font-semibold text-primary/80 group-hover:text-teal transition-colors">
-                  Click to learn more (2:30)
+                  Click to learn more (2:34)
                 </span>
               </button>
 
