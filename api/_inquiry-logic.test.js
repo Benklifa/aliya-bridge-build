@@ -1,0 +1,168 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { recordInquiryInCrm, submitInquiry } from "./_inquiry-logic.js";
+
+function jsonResponse(status, body) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    async json() {
+      return body;
+    },
+  };
+}
+
+describe("submitInquiry", () => {
+  it("forwards a valid inquiry to Formspree and records it in the CRM", async () => {
+    const calls = [];
+    const fetchImpl = async (url, options = {}) => {
+      calls.push({ url: String(url), options });
+      if (String(url).includes("formspree")) return jsonResponse(200, { ok: true });
+      if (String(url).includes("/api/contacts")) return jsonResponse(200, { contacts: [] });
+      if (String(url).includes("/api/ingest/contact")) {
+        return jsonResponse(201, { created: true, contact: { id: "ctc_new" } });
+      }
+      if (String(url).includes("/api/ingest/interaction")) {
+        return jsonResponse(201, { created: true, contact: { id: "ctc_new" } });
+      }
+      return jsonResponse(404, { error: "unexpected" });
+    };
+
+    const result = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "Visitor@Example.com",
+        phone: "5165550100",
+        formSource: "Free BlueView Plan Request",
+        helpWith: "Retirement income",
+        livesNow: "US",
+        submissionId: "11111111-2222-4333-8444-555555555555",
+        _subject: "Free BlueView Plan Request",
+      },
+      headers: { origin: "https://aliyafinancial.com", referer: "https://aliyafinancial.com/free-plan" },
+      env: {
+        CRM_INGEST_API_KEY: "test-key",
+        CRM_BASE_URL: "https://crm.example",
+        FORMSPREE_ENDPOINT: "https://formspree.example/f/test",
+      },
+      fetchImpl,
+      now: () => new Date("2026-12-23T15:51:00.000Z"),
+    });
+
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.json, { ok: true });
+
+    const formspree = calls.find((call) => call.url.includes("formspree"));
+    assert.ok(formspree);
+    const formspreeBody = JSON.parse(formspree.options.body);
+    assert.equal(formspreeBody.email, "visitor@example.com");
+    assert.equal(formspreeBody.submissionId, "11111111-2222-4333-8444-555555555555");
+    assert.equal(formspree.options.headers.Origin, "https://aliyafinancial.com");
+
+    const contactCall = calls.find((call) => call.url.endsWith("/api/ingest/contact"));
+    const contactBody = JSON.parse(contactCall.options.body);
+    assert.equal(contactBody.leadSource, "Website Contact Form");
+    assert.equal(contactBody.pipelineStage, "New");
+    assert.equal(contactBody.owner, "Both");
+    assert.equal(contactCall.options.headers.Authorization, "Bearer test-key");
+
+    const interactionCall = calls.find((call) => call.url.endsWith("/api/ingest/interaction"));
+    const interactionBody = JSON.parse(interactionCall.options.body);
+    assert.equal(interactionBody.externalId, "website:11111111-2222-4333-8444-555555555555");
+    assert.equal(interactionBody.source, "Website Booking");
+    assert.equal(interactionBody.direction, "Inbound");
+    assert.equal(interactionBody.subject, "Website contact form - Free BlueView Plan Request");
+  });
+
+  it("keeps the visitor submission successful when the CRM write fails", async () => {
+    const fetchImpl = async (url) => {
+      if (String(url).includes("formspree")) return jsonResponse(200, { ok: true });
+      return jsonResponse(500, { error: "crm down" });
+    };
+
+    const result = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        formSource: "Contact",
+        submissionId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      },
+      env: { CRM_INGEST_API_KEY: "test-key", CRM_BASE_URL: "https://crm.example" },
+      fetchImpl,
+    });
+
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.json, { ok: true });
+  });
+
+  it("does not write to the CRM when Formspree fails", async () => {
+    const calls = [];
+    const fetchImpl = async (url) => {
+      calls.push(String(url));
+      if (String(url).includes("formspree")) return jsonResponse(422, { error: "invalid" });
+      return jsonResponse(200, { contacts: [] });
+    };
+
+    const result = await submitInquiry({
+      body: { name: "Test Visitor", email: "visitor@example.com", formSource: "Aliya Plan" },
+      env: { CRM_INGEST_API_KEY: "test-key" },
+      fetchImpl,
+    });
+
+    assert.equal(result.status, 502);
+    assert.equal(calls.some((url) => url.includes("/api/")), false);
+  });
+
+  it("does not reset an existing contact's pipeline fields", async () => {
+    const calls = [];
+    const fetchImpl = async (url, options = {}) => {
+      calls.push({ url: String(url), options });
+      if (String(url).includes("/api/contacts")) {
+        return jsonResponse(200, {
+          contacts: [{ id: "ctc_existing", emails: ["client@example.com"], pipelineStage: "Active Client" }],
+        });
+      }
+      if (String(url).includes("/api/ingest/contact")) {
+        return jsonResponse(200, { created: false, contact: { id: "ctc_existing" } });
+      }
+      return jsonResponse(201, { created: true, contact: { id: "ctc_existing" } });
+    };
+
+    await recordInquiryInCrm({
+      payload: {
+        name: "Existing Client",
+        email: "client@example.com",
+        phone: "",
+        submissionId: "99999999-2222-4333-8444-555555555555",
+      },
+      formName: "Contact",
+      env: { CRM_INGEST_API_KEY: "test-key", CRM_BASE_URL: "https://crm.example" },
+      fetchImpl,
+    });
+
+    const contactBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/contact")).options.body);
+    assert.equal(contactBody.pipelineStage, undefined);
+    assert.equal(contactBody.leadSource, undefined);
+    assert.equal(contactBody.type, undefined);
+    assert.equal(contactBody.owner, undefined);
+    assert.equal(contactBody.notes, undefined);
+  });
+
+  it("still emails the firm when the CRM key is missing", async () => {
+    const calls = [];
+    const fetchImpl = async (url) => {
+      calls.push(String(url));
+      return jsonResponse(200, { ok: true });
+    };
+
+    const result = await submitInquiry({
+      body: { name: "Test Visitor", email: "visitor@example.com", formSource: "Portfolio Lending" },
+      env: {},
+      fetchImpl,
+    });
+
+    assert.equal(result.status, 200);
+    assert.equal(calls.length, 1);
+    assert.match(calls[0], /formspree/);
+  });
+});
