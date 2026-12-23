@@ -5,6 +5,7 @@ import Layout from "@/components/Layout";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/metaPixel";
 import { getUtm } from "@/lib/utm";
+import { submitInquiry } from "@/lib/submitInquiry";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 
 // DRAFT (preview only): short intake page for the free BlueView financial plan.
@@ -74,11 +75,8 @@ const FreePlan = () => {
     }
     setIsSubmitting(true);
     try {
-      // Same Formspree endpoint as the Contact page.
-      const response = await fetch("https://formspree.io/f/mjgkwkaz", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      // Same inquiry handler as the Contact page: Formspree email plus CRM.
+      const response = await submitInquiry({
           name: form.name,
           email: form.email,
           phone: form.phone,
@@ -89,7 +87,6 @@ const FreePlan = () => {
           _replyto: form.email,
           _subject: "Free BlueView Plan Request",
           ...getUtm(),
-        }),
       });
       if (!response.ok) throw new Error("Form submission failed");
       setIsSubmitted(true);
