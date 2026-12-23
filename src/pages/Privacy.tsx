@@ -210,6 +210,12 @@ const Privacy = () => {
                     which ads bring inquiries.
                   </li>
                   <li>
+                    <strong className="text-primary">Appointment booking.</strong> If you book a call through
+                    our Google Calendar appointment page, Google collects the name, email address, and phone
+                    number you enter and shares them with us so we can schedule and hold the call. Google
+                    handles that information under its own privacy policy.
+                  </li>
+                  <li>
                     <strong className="text-primary">Questions you type into our education tool.</strong> If
                     you use the education tool on our Tools page, what you type is sent through our server
                     to a third-party AI service provider to generate a response. Please do not enter
@@ -237,7 +243,7 @@ const Privacy = () => {
                     <strong className="text-primary">Meta Pixel.</strong> We use the Meta Pixel, a tool from
                     Meta Platforms, the company behind Facebook and Instagram. It uses cookies and similar
                     technology to record visits to our pages and certain actions, such as clicking a phone
-                    or email link or successfully submitting a form, so we can measure and improve our
+                    or email link, clicking to book a call, or successfully submitting a form, so we can measure and improve our
                     advertising on Meta. We do not send your name, email address, phone number, or form
                     answers to Meta through the Pixel. Meta may combine this information with other
                     information it has about you, under its own privacy policy.
@@ -334,7 +340,7 @@ const Privacy = () => {
             </div>
 
             <div className="text-center text-muted-foreground text-sm mt-10 pt-6 border-t border-border">
-              <p>Last updated: October 19, 2026</p>
+              <p>Last updated: December 23, 2026</p>
             </div>
           </section>
         </div>

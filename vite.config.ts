@@ -1,10 +1,101 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import type { IncomingMessage, ServerResponse } from "http";
 
 // Serves /api/market-data during local `vite`/`vite dev` sessions using the
 // same logic as the Vercel serverless function in api/market-data.js, so
 // the homepage ticker works identically in local preview and production.
+const readRequestBody = async (req: { on: (event: string, listener: (chunk?: unknown) => void) => void }) => {
+  const chunks: Buffer[] = [];
+  await new Promise<void>((resolve, reject) => {
+    req.on("data", (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk))));
+    req.on("end", () => resolve());
+    req.on("error", () => reject(new Error("Failed to read request body")));
+  });
+  return Buffer.concat(chunks).toString("utf8");
+};
+
+// Serves /api/inquiry during local `vite` sessions with the same handler as production.
+const inquiryDevMiddleware = (env: Record<string, string>): Plugin => {
+  const applyEnv = () => {
+    if (env.CRM_INGEST_API_KEY) process.env.CRM_INGEST_API_KEY = env.CRM_INGEST_API_KEY;
+    if (env.CRM_BASE_URL) process.env.CRM_BASE_URL = env.CRM_BASE_URL;
+    if (env.FORMSPREE_ENDPOINT) process.env.FORMSPREE_ENDPOINT = env.FORMSPREE_ENDPOINT;
+  };
+  const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
+    applyEnv();
+    server.middlewares.use("/api/inquiry", async (req, res) => {
+      res.setHeader("Content-Type", "application/json");
+      if (req.method !== "POST") {
+        res.statusCode = 405;
+        res.end(JSON.stringify({ error: "Method not allowed" }));
+        return;
+      }
+      try {
+        const { parseJsonBody, submitInquiry } = await import("./api/_inquiry-logic.js");
+        const raw = await readRequestBody(req);
+        const result = await submitInquiry({
+          body: parseJsonBody(raw),
+          headers: {
+            origin: req.headers.origin,
+            referer: req.headers.referer,
+          },
+        });
+        res.statusCode = result.status;
+        res.end(JSON.stringify(result.json));
+      } catch (error) {
+        console.error("Inquiry dev middleware error:", error);
+        res.statusCode = 400;
+        res.end(JSON.stringify({ error: "Invalid request body" }));
+      }
+    });
+  };
+  return {
+    name: "inquiry-dev-middleware",
+    configureServer(server) {
+      attach(server);
+    },
+    configurePreviewServer(server) {
+      attach(server);
+    },
+  };
+};
+
+const availabilityDevMiddleware = (): Plugin => {
+  const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
+    server.middlewares.use("/api/availability", async (req, res) => {
+      res.setHeader("Content-Type", "application/json");
+      if (req.method !== "GET") {
+        res.statusCode = 405;
+        res.end(JSON.stringify({ error: "Method not allowed" }));
+        return;
+      }
+      try {
+        const { listAvailableSlots } = await import("./api/_calendar-logic.js");
+        const url = new URL(req.url || "", "http://localhost");
+        const timeZone = url.searchParams.get("timeZone") || "America/New_York";
+        const result = await listAvailableSlots({ visitorTimeZone: timeZone });
+        res.statusCode = 200;
+        res.end(JSON.stringify(result));
+      } catch (error) {
+        console.error("Availability dev middleware error:", error);
+        res.statusCode = 503;
+        res.end(JSON.stringify({ calendarReady: false, reason: "Calendar availability could not be checked", slots: [] }));
+      }
+    });
+  };
+  return {
+    name: "availability-dev-middleware",
+    configureServer(server) {
+      attach(server);
+    },
+    configurePreviewServer(server) {
+      attach(server);
+    },
+  };
+};
+
 const marketDataDevMiddleware = (): Plugin => ({
   name: "market-data-dev-middleware",
   configureServer(server) {
@@ -57,7 +148,7 @@ export default defineConfig(({ mode }) => {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), marketDataDevMiddleware(), metaPixelHtml(metaPixelId)],
+  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

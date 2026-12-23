@@ -264,7 +264,7 @@ const ReadinessQuestionnaire = () => {
         <Card className="p-8 bg-gold-500 text-center">
           <h3 className="text-2xl font-bold text-primary mb-4">Ready to discuss your results?</h3>
           <p className="text-black mb-6">Our cross-border financial advisors can help you create a personalized action plan and address your specific gaps.</p>
-          <Button 
+          <Button
             onClick={() => window.location.href = '/contact'}
             className="bg-primary text-white hover:bg-navy-700 px-8 py-6 text-lg"
           >
