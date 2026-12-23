@@ -8,6 +8,8 @@ import { getUtm } from "@/lib/utm";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import { scrollToId } from "@/lib/scrollToAnchor";
+import BookingLink from "@/components/BookingLink";
+import { BOOKING_LABEL, BOOKING_NOTE, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
 
 // Landing page for the Meta ad "Buying in Israel: borrowing against a portfolio instead of selling it." Not linked from the nav; noindex (see prerender + effect below).
 // All copy requires compliance review before any change.
@@ -176,15 +178,25 @@ const BorrowAgainstPortfolio = () => {
                 Before you decide, read the risks.
               </a>
             </p>
-            <a
-              id="hero-cta"
-              href="#consultation"
-              onClick={jumpTo("consultation")}
-              className="btn-gold inline-flex items-center space-x-2 px-6 py-3 rounded-md font-semibold mt-4"
-            >
-              <Calendar size={18} />
-              <span>Request a free consultation</span>
-            </a>
+            <div id="hero-cta" className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <BookingLink
+                contentName={FORM_SOURCE}
+                className="btn-gold inline-flex items-center space-x-2 px-6 py-3 rounded-md font-semibold"
+              >
+                <Calendar size={18} />
+                <span>{BOOKING_LABEL}</span>
+              </BookingLink>
+              <a
+                href="#consultation"
+                onClick={jumpTo("consultation")}
+                className="inline-flex items-center space-x-2 px-6 py-3 rounded-md font-semibold border border-gold-500 text-white hover:bg-white/10"
+              >
+                <Send size={18} />
+                <span>Request a free consultation</span>
+              </a>
+            </div>
+            <p className="text-white/80 text-sm mt-3">{BOOKING_NOTE}</p>
+            <p className="text-white/70 text-xs mt-1">{BOOKING_RELATIONSHIP_NOTE}</p>
           </div>
         </div>
       </div>
@@ -302,6 +314,18 @@ const BorrowAgainstPortfolio = () => {
                   A free conversation about whether borrowing against your portfolio may make sense for
                   your situation.
                 </p>
+                <div className="text-center mb-6">
+                  <BookingLink
+                    contentName={FORM_SOURCE}
+                    className="btn-gold inline-flex items-center justify-center space-x-2 w-full px-6 py-3 rounded-md font-semibold"
+                  >
+                    <Calendar size={18} />
+                    <span>{BOOKING_LABEL}</span>
+                  </BookingLink>
+                  <p className="text-primary/70 text-xs mt-2">{BOOKING_NOTE}</p>
+                  <p className="text-primary/60 text-xs mt-1">{BOOKING_RELATIONSHIP_NOTE}</p>
+                  <p className="text-primary/70 text-xs mt-3">Or request a consultation with the form below.</p>
+                </div>
                 <form onSubmit={onSubmit} className="space-y-4">
                   <UtmHiddenFields />
                   <div>

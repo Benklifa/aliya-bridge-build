@@ -3,7 +3,9 @@ import Layout from "../components/Layout";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card } from "@/components/ui/card";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import BookingLink from "@/components/BookingLink";
+import { BOOKING_NOTE, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
 
 interface Question {
   id: number;
@@ -688,12 +690,22 @@ const WhereShouldILive = () => {
               <Card className="p-8 bg-gold-500 text-center">
                 <h3 className="text-2xl font-bold text-primary mb-4">Ready to discuss your results?</h3>
                 <p className="text-black mb-6">Our cross-border financial advisors can help you create a personalized action plan and connect you with trusted professionals in your target communities.</p>
-                <Button 
-                  onClick={() => window.location.href = '/contact'}
-                  className="bg-primary text-white hover:bg-navy-700 px-8 py-6 text-lg"
-                >
-                  📅 Book an Appointment
-                </Button>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <BookingLink
+                    contentName="Where Should I Live"
+                    className="inline-flex items-center justify-center bg-primary text-white hover:bg-navy-700 px-8 py-6 text-lg rounded-md font-medium"
+                  >
+                    📅 Book an Appointment
+                  </BookingLink>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center px-8 py-3 text-lg font-medium text-primary underline underline-offset-4 hover:text-navy-700"
+                  >
+                    Or send a message
+                  </Link>
+                </div>
+                <p className="text-sm text-primary mt-4">{BOOKING_NOTE}</p>
+                <p className="text-xs text-primary/80 mt-1">{BOOKING_RELATIONSHIP_NOTE}</p>
               </Card>
 
               {/* Take Again Button */}

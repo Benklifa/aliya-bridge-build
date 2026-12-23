@@ -1,10 +1,12 @@
 import Layout from "@/components/Layout";
 import { useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle, Calendar } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/metaPixel";
 import { getUtm } from "@/lib/utm";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
+import BookingLink from "@/components/BookingLink";
+import { BOOKING_LABEL, BOOKING_NOTE, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -159,6 +161,24 @@ const Contact = () => {
 
       <div className="pt-10 pb-16">
         <div className="container mx-auto px-4">
+
+          <div className="max-w-6xl mx-auto mb-10 cta-panel shadow-lg p-8 text-center">
+            <h2 className="font-serif text-2xl font-bold text-primary mb-2">
+              {BOOKING_LABEL}
+            </h2>
+            <p className="text-primary/80 mb-4">{BOOKING_NOTE}</p>
+            <BookingLink
+              contentName="Contact"
+              className="btn-gold inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-md font-semibold"
+            >
+              <Calendar size={18} />
+              <span>{BOOKING_LABEL}</span>
+            </BookingLink>
+            <p className="text-xs text-muted-foreground mt-3">{BOOKING_RELATIONSHIP_NOTE}</p>
+            <p className="text-sm text-primary/70 mt-3">
+              Prefer to write first? Use the form below.
+            </p>
+          </div>
 
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
