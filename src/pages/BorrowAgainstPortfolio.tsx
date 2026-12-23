@@ -9,8 +9,9 @@ import { submitInquiry } from "@/lib/submitInquiry";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import { scrollToId } from "@/lib/scrollToAnchor";
-import BookingLink from "@/components/BookingLink";
-import { BOOKING_LABEL, BOOKING_NOTE, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
+import InquiryFormFields from "@/components/InquiryFormFields";
+import SecondaryBookingLink from "@/components/SecondaryBookingLink";
+import { emptyInquiryForm } from "@/lib/inquiryFields";
 
 // Landing page for the Meta ad "Buying in Israel: borrowing against a portfolio instead of selling it." Not linked from the nav; noindex (see prerender + effect below).
 // All copy requires compliance review before any change.
@@ -84,7 +85,7 @@ const risks = [
 
 const BorrowAgainstPortfolio = () => {
   const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [form, setForm] = useState(emptyInquiryForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -106,7 +107,7 @@ const BorrowAgainstPortfolio = () => {
     };
   }, []);
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -118,9 +119,15 @@ const BorrowAgainstPortfolio = () => {
           name: form.name,
           email: form.email,
           phone: form.phone,
+          preferredContactMethod: form.preferredContactMethod,
+          location: form.location,
+          timeZone: form.timeZone,
+          countryState: form.countryState,
+          topic: form.topic || FORM_SOURCE,
+          referralSource: form.referralSource,
+          message: form.message,
           formSource: FORM_SOURCE,
           content_name: FORM_SOURCE,
-          topic: FORM_SOURCE,
           _replyto: form.email,
           _subject: `New Consultation Request - ${FORM_SOURCE}`,
           ...getUtm(),
@@ -129,7 +136,7 @@ const BorrowAgainstPortfolio = () => {
       setIsSubmitted(true);
       // Meta Pixel: successful submission only. No PII.
       trackEvent("Lead", { content_name: FORM_SOURCE });
-      setForm({ name: "", email: "", phone: "" });
+      setForm(emptyInquiryForm());
     } catch {
       toast({
         title: "Error",
@@ -149,9 +156,6 @@ const BorrowAgainstPortfolio = () => {
       window.history.replaceState(window.history.state, "", `#${id}`);
     }
   };
-
-  const inputClass =
-    "w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent";
 
   return (
     <Layout>
@@ -175,25 +179,15 @@ const BorrowAgainstPortfolio = () => {
                 Before you decide, read the risks.
               </a>
             </p>
-            <div id="hero-cta" className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <BookingLink
-                contentName={FORM_SOURCE}
-                className="btn-gold inline-flex items-center space-x-2 px-6 py-3 rounded-md font-semibold"
-              >
-                <Calendar size={18} />
-                <span>{BOOKING_LABEL}</span>
-              </BookingLink>
-              <a
-                href="#consultation"
-                onClick={jumpTo("consultation")}
-                className="inline-flex items-center space-x-2 px-6 py-3 rounded-md font-semibold border border-gold-500 text-white hover:bg-white/10"
-              >
-                <Send size={18} />
-                <span>Request a free consultation</span>
-              </a>
-            </div>
-            <p className="text-white/80 text-sm mt-3">{BOOKING_NOTE}</p>
-            <p className="text-white/70 text-xs mt-1">{BOOKING_RELATIONSHIP_NOTE}</p>
+            <a
+              id="hero-cta"
+              href="#consultation"
+              onClick={jumpTo("consultation")}
+              className="btn-gold inline-flex items-center space-x-2 px-6 py-3 rounded-md font-semibold mt-4"
+            >
+              <Calendar size={18} />
+              <span>Request a free consultation</span>
+            </a>
           </div>
         </div>
       </div>
@@ -292,7 +286,7 @@ const BorrowAgainstPortfolio = () => {
       {/* 6. CTA form */}
       <div id="consultation" className="py-10 bg-primary scroll-mt-24">
         <div className="container mx-auto px-4">
-          <div className="max-w-lg mx-auto cta-panel shadow-lg p-8">
+          <div className="max-w-xl mx-auto cta-panel shadow-lg p-8">
             {isSubmitted ? (
               <div className="text-center">
                 <CheckCircle size={48} className="text-teal mx-auto mb-4" />
@@ -311,32 +305,9 @@ const BorrowAgainstPortfolio = () => {
                   A free conversation about whether borrowing against your portfolio may make sense for
                   your situation.
                 </p>
-                <div className="text-center mb-6">
-                  <BookingLink
-                    contentName={FORM_SOURCE}
-                    className="btn-gold inline-flex items-center justify-center space-x-2 w-full px-6 py-3 rounded-md font-semibold"
-                  >
-                    <Calendar size={18} />
-                    <span>{BOOKING_LABEL}</span>
-                  </BookingLink>
-                  <p className="text-primary/70 text-xs mt-2">{BOOKING_NOTE}</p>
-                  <p className="text-primary/60 text-xs mt-1">{BOOKING_RELATIONSHIP_NOTE}</p>
-                  <p className="text-primary/70 text-xs mt-3">Or request a consultation with the form below.</p>
-                </div>
                 <form onSubmit={onSubmit} className="space-y-4">
                   <UtmHiddenFields />
-                  <div>
-                    <label htmlFor="pl-name" className="block text-sm font-medium text-black mb-2">Full Name *</label>
-                    <input id="pl-name" name="name" type="text" required autoComplete="name" value={form.name} onChange={onChange} className={inputClass} />
-                  </div>
-                  <div>
-                    <label htmlFor="pl-email" className="block text-sm font-medium text-black mb-2">Email Address *</label>
-                    <input id="pl-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} className={inputClass} />
-                  </div>
-                  <div>
-                    <label htmlFor="pl-phone" className="block text-sm font-medium text-black mb-2">Phone Number</label>
-                    <input id="pl-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} className={inputClass} />
-                  </div>
+                  <InquiryFormFields idPrefix="pl" values={form} onChange={onChange} />
                   <p className="text-xs text-muted-foreground leading-snug">
                     By submitting this form, you agree that Aliya Financial may contact you by email, phone, or text about your inquiry. Message and data rates may apply. Reply STOP to opt out of texts. See our{" "}
                     <Link to="/privacy#website" className="underline hover:text-accent">Privacy Policy</Link>. Submitting this form does not establish an advisory relationship and is not an application for, offer of, or commitment to lend.
@@ -356,6 +327,7 @@ const BorrowAgainstPortfolio = () => {
                     )}
                   </button>
                 </form>
+                <SecondaryBookingLink contentName={FORM_SOURCE} className="mt-4 text-center" />
               </>
             )}
           </div>

@@ -16,10 +16,21 @@ const FORM_NAMES = {
   "Free BlueView Plan Request": "Free BlueView Plan Request",
 };
 
+const PREFERRED_CONTACT_METHODS = new Set(["Email", "Phone", "WhatsApp", "Text"]);
+const SHARED_CONTACT_FORMS = new Set([
+  "Contact",
+  "Aliya Plan",
+  "Portfolio Lending",
+  "Free BlueView Plan Request",
+]);
+
 const FORMSPREE_FIELDS = [
   "name",
   "email",
   "phone",
+  "preferredContactMethod",
+  "location",
+  "timeZone",
   "countryState",
   "topic",
   "referralSource",
@@ -73,10 +84,13 @@ function inquirySummary(payload, formName) {
   const lines = [
     `Form: ${formName}`,
     payload.topic ? `Topic: ${payload.topic}` : "",
+    payload.phone ? `Phone: ${payload.phone}` : "",
+    payload.preferredContactMethod ? `Preferred contact method: ${payload.preferredContactMethod}` : "",
+    payload.location ? `Location: ${payload.location}` : "",
+    payload.timeZone ? `Time zone: ${payload.timeZone}` : "",
     payload.countryState ? `Country/State: ${payload.countryState}` : "",
     payload.livesNow ? `Lives now: ${payload.livesNow}` : "",
     payload.referralSource ? `Heard about us: ${payload.referralSource}` : "",
-    payload.phone ? `Phone: ${payload.phone}` : "",
     payload.utm_source || payload.utm_medium || payload.utm_campaign
       ? `Campaign: ${[payload.utm_source, payload.utm_medium, payload.utm_campaign, payload.utm_content].filter(Boolean).join(" / ")}`
       : "",
@@ -232,11 +246,113 @@ export async function recordInquiryInCrm({
   };
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function inquiryEmailRows(payload, formName) {
+  const rows = [
+    ["Form", formName],
+    ["Name", payload.name],
+    ["Email", payload.email],
+    ["Phone", payload.phone],
+    ["Preferred contact method", payload.preferredContactMethod],
+    ["Location", payload.location],
+    ["Time zone", payload.timeZone],
+    ["Country/State", payload.countryState],
+    ["Topic", payload.topic],
+    ["Heard about us", payload.referralSource],
+    ["Message", payload.message],
+    ["Lives now", payload.livesNow],
+    ["Plan help", payload.helpWith],
+    ["Campaign source", payload.utm_source],
+    ["Campaign medium", payload.utm_medium],
+    ["Campaign name", payload.utm_campaign],
+    ["Campaign content", payload.utm_content],
+    ["Submission ID", payload.submissionId],
+  ];
+  return rows.filter(([, value]) => value);
+}
+
+async function defaultSendMail(env, message) {
+  const gmailUser = (env.GMAIL_USER || "michael@aliyafinancial.com").trim();
+  const gmailPassword = (env.GMAIL_APP_PASSWORD || "").trim();
+  if (!gmailPassword) {
+    throw new Error("GMAIL_APP_PASSWORD is not set");
+  }
+  const nodemailer = await import("nodemailer");
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: gmailUser, pass: gmailPassword },
+  });
+  await transporter.sendMail({
+    from: `"Aliya Financial Website" <${gmailUser}>`,
+    ...message,
+  });
+}
+
+// Formspree notifications are addressed to michael@ only. A copy can appear in
+// lisa@'s inbox, but that copy is still addressed to michael@, so Lisa is not a
+// confirmed Formspree recipient. Send Lisa a dedicated notification. Do not also
+// email michael@ from this route, because Formspree already delivers to him.
+export async function notifyLisaOfInquiry({
+  payload,
+  formName,
+  env = process.env,
+  sendMail,
+}) {
+  const rows = inquiryEmailRows(payload, formName);
+  const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
+  const htmlRows = rows
+    .map(
+      ([label, value]) =>
+        `<div style="margin:10px 0;padding:10px;border-bottom:1px solid #e5e7eb;"><strong style="color:#1e3a8a;">${escapeHtml(label)}:</strong> ${escapeHtml(value)}</div>`,
+    )
+    .join("");
+  const message = {
+    to: "lisa@aliyafinancial.com",
+    replyTo: payload.email,
+    subject: `Website inquiry - ${formName}`,
+    text,
+    html: `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#333;"><h2 style="color:#1e3a8a;">New website inquiry</h2>${htmlRows}</div>`,
+  };
+
+  if (typeof sendMail === "function") {
+    await sendMail(message);
+    return { ok: true, skipped: false };
+  }
+  if (!(env.GMAIL_APP_PASSWORD || "").trim()) {
+    return { ok: false, skipped: true, reason: "GMAIL_APP_PASSWORD is not set" };
+  }
+  await defaultSendMail(env, message);
+  return { ok: true, skipped: false };
+}
+
+function validateSharedContactFields(body, formName) {
+  if (!SHARED_CONTACT_FORMS.has(formName)) return null;
+  const phone = trimField(body?.phone, 40);
+  const preferredContactMethod = trimField(body?.preferredContactMethod, 40);
+  const location = trimField(body?.location, 200);
+  const timeZone = trimField(body?.timeZone, 80);
+  if (!phone) return "Please provide your phone number";
+  if (!PREFERRED_CONTACT_METHODS.has(preferredContactMethod)) {
+    return "Please choose a preferred contact method";
+  }
+  if (!location) return "Please provide your location";
+  if (!timeZone) return "Please provide your time zone";
+  return null;
+}
+
 export async function submitInquiry({
   body,
   headers = {},
   env = process.env,
   fetchImpl = fetch,
+  sendMail,
   now,
 }) {
   const name = trimField(body?.name, 200);
@@ -246,6 +362,11 @@ export async function submitInquiry({
   }
   if (!email || !EMAIL_RE.test(email)) {
     return { status: 400, json: { error: "Please provide a valid email address" } };
+  }
+  const formNameForValidation = formNameFromPayload(body || {});
+  const sharedFieldError = validateSharedContactFields(body || {}, formNameForValidation);
+  if (sharedFieldError) {
+    return { status: 400, json: { error: sharedFieldError } };
   }
 
   const submissionId = sanitizeSubmissionId(body?.submissionId) || `web-${Date.now()}`;
@@ -285,6 +406,15 @@ export async function submitInquiry({
     }
   } catch (error) {
     console.error("CRM inquiry ingest failed:", error);
+  }
+
+  try {
+    const notice = await notifyLisaOfInquiry({ payload, formName, env, sendMail });
+    if (!notice.ok) {
+      console.error("Lisa inquiry email skipped:", notice.reason);
+    }
+  } catch (error) {
+    console.error("Lisa inquiry email failed:", error);
   }
 
   return { status: 200, json: { ok: true } };

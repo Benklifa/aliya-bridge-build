@@ -7,6 +7,7 @@ import { trackEvent } from "@/lib/metaPixel";
 import { getUtm } from "@/lib/utm";
 import { submitInquiry } from "@/lib/submitInquiry";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
+import { PREFERRED_CONTACT_METHODS, detectedTimeZone, timeZoneOptions } from "@/lib/inquiryFields";
 
 // DRAFT (preview only): short intake page for the free BlueView financial plan.
 // Copy pending Michael's approval and compliance review.
@@ -30,7 +31,16 @@ export const isValidPhone = (v: string) => {
 
 const FreePlan = () => {
   const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", phone: "", livesNow: "", helpWith: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    preferredContactMethod: "",
+    location: "",
+    timeZone: detectedTimeZone(),
+    livesNow: "",
+    helpWith: "",
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [touched, setTouched] = useState({ email: false, phone: false });
@@ -57,6 +67,9 @@ const FreePlan = () => {
     form.name.trim() !== "" &&
     emailOk &&
     phoneOk &&
+    form.preferredContactMethod !== "" &&
+    form.location.trim() !== "" &&
+    form.timeZone !== "" &&
     form.livesNow !== "" &&
     form.helpWith.trim() !== "";
   const showEmailError = form.email.trim() !== "" && !emailOk && (touched.email || form.email.trim().length > 3);
@@ -80,6 +93,9 @@ const FreePlan = () => {
           name: form.name,
           email: form.email,
           phone: form.phone,
+          preferredContactMethod: form.preferredContactMethod,
+          location: form.location,
+          timeZone: form.timeZone,
           livesNow: form.livesNow,
           helpWith: form.helpWith,
           formSource: FORM_SOURCE,
@@ -92,7 +108,16 @@ const FreePlan = () => {
       setIsSubmitted(true);
       // Meta Pixel: successful submission only. No PII.
       trackEvent("Lead", { content_name: FORM_SOURCE });
-      setForm({ name: "", email: "", phone: "", livesNow: "", helpWith: "" });
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        preferredContactMethod: "",
+        location: "",
+        timeZone: detectedTimeZone(),
+        livesNow: "",
+        helpWith: "",
+      });
     } catch {
       toast({
         title: "Error",
@@ -215,6 +240,27 @@ const FreePlan = () => {
                         Please enter a valid USA or Israel phone number.
                       </p>
                     )}
+                  </div>
+                  <div>
+                    <label htmlFor="fp-preferred" className="block text-sm font-medium text-black mb-2">Preferred contact method *</label>
+                    <select id="fp-preferred" name="preferredContactMethod" required value={form.preferredContactMethod} onChange={onChange} className={inputClass + " bg-white"}>
+                      <option value="">Select a method...</option>
+                      {PREFERRED_CONTACT_METHODS.map((method) => (
+                        <option key={method} value={method}>{method}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="fp-location" className="block text-sm font-medium text-black mb-2">Location *</label>
+                    <input id="fp-location" name="location" type="text" required value={form.location} onChange={onChange} placeholder="City, country" className={inputClass} />
+                  </div>
+                  <div>
+                    <label htmlFor="fp-timezone" className="block text-sm font-medium text-black mb-2">Time zone *</label>
+                    <select id="fp-timezone" name="timeZone" required value={form.timeZone} onChange={onChange} className={inputClass + " bg-white"}>
+                      {timeZoneOptions(form.timeZone).map((zone) => (
+                        <option key={zone} value={zone}>{zone}</option>
+                      ))}
+                    </select>
                   </div>
                   <div>
                     <label htmlFor="fp-lives" className="block text-sm font-medium text-black mb-2">Where do you live now? *</label>

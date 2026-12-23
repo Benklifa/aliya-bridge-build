@@ -1,53 +1,20 @@
 import Layout from "@/components/Layout";
 import { useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle, Calendar } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/metaPixel";
 import { getUtm } from "@/lib/utm";
 import { submitInquiry } from "@/lib/submitInquiry";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
-import BookingLink from "@/components/BookingLink";
-import { BOOKING_LABEL, BOOKING_NOTE, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
+import InquiryFormFields from "@/components/InquiryFormFields";
+import SecondaryBookingLink from "@/components/SecondaryBookingLink";
+import { emptyInquiryForm } from "@/lib/inquiryFields";
 
 const Contact = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    countryState: "",
-    topic: "",
-    referralSource: "",
-    message: ""
-  });
+  const [formData, setFormData] = useState(emptyInquiryForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const topics = [
-    "Event Registration",
-    "Advice for Your Whole Financial Picture",
-    "Investment Management", 
-    "Alternative Investments",
-    "Retirement Income Strategies",
-    "Complete Aliya Planning",
-    "General Inquiry",
-    "Other"
-  ];
-
-  const referralSources = [
-    "Google Search",
-    "Bing Search",
-    "Facebook",
-    "Instagram",
-    "LinkedIn",
-    "Twitter/X",
-    "YouTube",
-    "Friend or Family Referral",
-    "Professional Referral",
-    "Community Event",
-    "Nefesh B'Nefesh",
-    "Other"
-  ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -58,12 +25,15 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Server forwards to Formspree (Michael@ and Lisa@) and records the inquiry in the CRM.
+    // Server forwards to Formspree (addressed to Michael@), emails Lisa@, and records the inquiry in the CRM.
     try {
       const response = await submitInquiry({
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
+          preferredContactMethod: formData.preferredContactMethod,
+          location: formData.location,
+          timeZone: formData.timeZone,
           countryState: formData.countryState,
           topic: formData.topic,
           referralSource: formData.referralSource,
@@ -84,15 +54,7 @@ const Contact = () => {
         });
         
         // Reset form
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          countryState: "",
-          topic: "",
-          referralSource: "",
-          message: ""
-        });
+        setFormData(emptyInquiryForm());
       } else {
         throw new Error("Form submission failed");
       }
@@ -158,24 +120,6 @@ const Contact = () => {
       <div className="pt-10 pb-16">
         <div className="container mx-auto px-4">
 
-          <div className="max-w-6xl mx-auto mb-10 cta-panel shadow-lg p-8 text-center">
-            <h2 className="font-serif text-2xl font-bold text-primary mb-2">
-              {BOOKING_LABEL}
-            </h2>
-            <p className="text-primary/80 mb-4">{BOOKING_NOTE}</p>
-            <BookingLink
-              contentName="Contact"
-              className="btn-gold inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-md font-semibold"
-            >
-              <Calendar size={18} />
-              <span>{BOOKING_LABEL}</span>
-            </BookingLink>
-            <p className="text-xs text-muted-foreground mt-3">{BOOKING_RELATIONSHIP_NOTE}</p>
-            <p className="text-sm text-primary/70 mt-3">
-              Prefer to write first? Use the form below.
-            </p>
-          </div>
-
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <div className="cta-panel shadow-lg p-8">
@@ -185,121 +129,7 @@ const Contact = () => {
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <UtmHiddenFields />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-black mb-2">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-black mb-2">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                    />
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-black mb-2">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="countryState" className="block text-sm font-medium text-black mb-2">
-                      Country/State
-                    </label>
-                    <input
-                      type="text"
-                      id="countryState"
-                      name="countryState"
-                      value={formData.countryState}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                      placeholder="e.g., New York, USA"
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <label htmlFor="topic" className="block text-sm font-medium text-black mb-2">
-                    Topic of Interest
-                  </label>
-                  <select
-                    id="topic"
-                    name="topic"
-                    value={formData.topic}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                  >
-                    <option value="">Select a topic...</option>
-                    {topics.map(topic => (
-                      <option key={topic} value={topic}>{topic}</option>
-                    ))}
-                  </select>
-                </div>
-                
-                <div>
-                  <label htmlFor="referralSource" className="block text-sm font-medium text-black mb-2">
-                    How did you hear about us?
-                  </label>
-                  <select
-                    id="referralSource"
-                    name="referralSource"
-                    value={formData.referralSource}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                  >
-                    <option value="">Select an option...</option>
-                    {referralSources.map(source => (
-                      <option key={source} value={source}>{source}</option>
-                    ))}
-                  </select>
-                </div>
-                
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-black mb-2">
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={6}
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent"
-                    placeholder="Tell us about your Aliya timeline, current financial situation, and specific questions..."
-                  />
-                </div>
-                
+                <InquiryFormFields idPrefix="contact" values={formData} onChange={handleInputChange} />
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -314,6 +144,7 @@ const Contact = () => {
                     </>
                   )}
                 </button>
+                <SecondaryBookingLink contentName="Contact" />
               </form>
             </div>
 

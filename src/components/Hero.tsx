@@ -7,34 +7,29 @@ import LifeEventLinks, {
 import { lifeEvents } from "@/data/lifeEvents";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import BookingLink from "@/components/BookingLink";
-import { BOOKING_LABEL, BOOKING_NOTE, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
+import { BOOKING_LABEL, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
 
 const ConsultationCta = () => (
   <div className="flex flex-col items-center gap-3">
-    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-      <BookingLink
-        contentName="Homepage"
-        className="inline-flex flex-col items-center gap-0.5 bg-gold-500 text-primary px-6 py-2.5 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-gold-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition-all duration-200"
-      >
-        <span className="inline-flex items-center gap-2 font-serif font-bold text-base">
-          <Calendar size={18} />
-          {BOOKING_LABEL}
-        </span>
-        <span className="text-xs font-medium">{BOOKING_NOTE}</span>
+    <Link
+      to="/contact"
+      className="inline-flex flex-col items-center gap-0.5 bg-gold-500 text-primary px-6 py-2.5 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-gold-600 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition-all duration-200"
+    >
+      <span className="inline-flex items-center gap-2 font-serif font-bold text-base">
+        <Calendar size={18} />
+        Request a free consultation
+      </span>
+      <span className="text-xs font-medium">
+        No products. No pressure. Ask us anything.
+      </span>
+    </Link>
+    <p className="text-white/80 text-xs max-w-md">
+      Or{" "}
+      <BookingLink contentName="Homepage" className="underline underline-offset-2 hover:text-white">
+        {BOOKING_LABEL}
       </BookingLink>
-      <Link
-        to="/contact"
-        className="inline-flex flex-col items-center gap-0.5 border border-gold-500 text-white px-6 py-2.5 rounded-full hover:bg-white/10 transition-all duration-200"
-      >
-        <span className="inline-flex items-center gap-2 font-serif font-bold text-base">
-          Request a free consultation
-        </span>
-        <span className="text-xs font-medium text-white/80">
-          No products. No pressure. Ask us anything.
-        </span>
-      </Link>
-    </div>
-    <p className="text-white/80 text-xs max-w-md">{BOOKING_RELATIONSHIP_NOTE}</p>
+      . {BOOKING_RELATIONSHIP_NOTE}
+    </p>
   </div>
 );
 

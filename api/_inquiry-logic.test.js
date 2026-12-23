@@ -33,6 +33,9 @@ describe("submitInquiry", () => {
         name: "Test Visitor",
         email: "Visitor@Example.com",
         phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Highland Park, NJ",
+        timeZone: "America/New_York",
         formSource: "Free BlueView Plan Request",
         helpWith: "Retirement income",
         livesNow: "US",
@@ -84,6 +87,10 @@ describe("submitInquiry", () => {
       body: {
         name: "Test Visitor",
         email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Phone",
+        location: "New York, USA",
+        timeZone: "America/New_York",
         formSource: "Contact",
         submissionId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
       },
@@ -104,7 +111,15 @@ describe("submitInquiry", () => {
     };
 
     const result = await submitInquiry({
-      body: { name: "Test Visitor", email: "visitor@example.com", formSource: "Aliya Plan" },
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "WhatsApp",
+        location: "Jerusalem, Israel",
+        timeZone: "Asia/Jerusalem",
+        formSource: "Aliya Plan",
+      },
       env: { CRM_INGEST_API_KEY: "test-key" },
       fetchImpl,
     });
@@ -156,7 +171,15 @@ describe("submitInquiry", () => {
     };
 
     const result = await submitInquiry({
-      body: { name: "Test Visitor", email: "visitor@example.com", formSource: "Portfolio Lending" },
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Text",
+        location: "Teaneck, NJ",
+        timeZone: "America/New_York",
+        formSource: "Portfolio Lending",
+      },
       env: {},
       fetchImpl,
     });
@@ -164,5 +187,53 @@ describe("submitInquiry", () => {
     assert.equal(result.status, 200);
     assert.equal(calls.length, 1);
     assert.match(calls[0], /formspree/);
+  });
+
+  it("rejects a contact inquiry that is missing a required shared field", async () => {
+    const result = await submitInquiry({
+      body: { name: "Test Visitor", email: "visitor@example.com", formSource: "Contact" },
+      env: {},
+      fetchImpl: async () => jsonResponse(200, { ok: true }),
+    });
+    assert.equal(result.status, 400);
+  });
+
+  it("emails Lisa with every submitted field and does not email Michael again", async () => {
+    const sent = [];
+    const fetchImpl = async (url) => {
+      if (String(url).includes("formspree")) return jsonResponse(200, { ok: true });
+      return jsonResponse(200, { contacts: [] });
+    };
+
+    const result = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Brooklyn, NY",
+        timeZone: "America/New_York",
+        countryState: "New York",
+        topic: "Complete Aliya Planning",
+        referralSource: "Google Search",
+        message: "Please call next week",
+        formSource: "Contact",
+        submissionId: "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff",
+      },
+      env: {},
+      fetchImpl,
+      sendMail: async (message) => {
+        sent.push(message);
+      },
+    });
+
+    assert.equal(result.status, 200);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, "lisa@aliyafinancial.com");
+    assert.match(sent[0].text, /Preferred contact method: Email/);
+    assert.match(sent[0].text, /Location: Brooklyn, NY/);
+    assert.match(sent[0].text, /Time zone: America\/New_York/);
+    assert.match(sent[0].text, /Message: Please call next week/);
+    assert.equal(sent[0].to.includes("michael@"), false);
   });
 });

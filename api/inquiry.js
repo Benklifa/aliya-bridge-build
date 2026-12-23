@@ -4,6 +4,8 @@
 //   CRM_INGEST_API_KEY  — Bearer token for CRM ingest (required for CRM write)
 //   CRM_BASE_URL        — optional CRM origin; defaults to the production CRM
 //   FORMSPREE_ENDPOINT  — optional Formspree URL; defaults to the site form
+//   GMAIL_USER          — sending Gmail address (default michael@aliyafinancial.com)
+//   GMAIL_APP_PASSWORD  — Gmail app password; used to email lisa@ after Formspree accepts
 
 import { parseJsonBody, submitInquiry } from "./_inquiry-logic.js";
 
