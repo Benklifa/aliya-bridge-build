@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import SecondaryBookingLink from "@/components/SecondaryBookingLink";
 import Layout from "../components/Layout";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -587,7 +586,6 @@ const AmIReadyToBuy = () => {
                 >
                   📅 Book an Appointment
                 </Button>
-                <SecondaryBookingLink contentName="Am I Ready to Buy" className="mt-4" />
               </Card>
 
               {/* Take Again Button */}

@@ -24,13 +24,8 @@ const FORM_NAMES = {
   "Free BlueView Plan Request": "Free BlueView Plan Request",
 };
 
-const MEETING_PREFERENCE_FORMS = new Set([
-  "Aliya Plan",
-  "Portfolio Lending",
-  "Consultation Request",
-]);
-
 const PREFERRED_CONTACT_METHODS = new Set(["Email", "Phone", "WhatsApp", "Text"]);
+const INQUIRY_ACTIONS = new Set(["inquiry", "booking"]);
 const SHARED_CONTACT_FORMS = new Set([
   "Contact",
   "Aliya Plan",
@@ -43,10 +38,13 @@ const FORMSPREE_FIELDS = [
   "name",
   "email",
   "phone",
+  "whatsapp",
   "preferredContactMethod",
   "location",
   "timeZone",
   "meetingPreference",
+  "preferredTime",
+  "action",
   "countryState",
   "topic",
   "referralSource",
@@ -111,9 +109,12 @@ function inquirySummary(payload, formName) {
     `Form: ${formName}`,
     payload.topic ? `Topic: ${payload.topic}` : "",
     payload.phone ? `Phone: ${payload.phone}` : "",
+    payload.whatsapp ? `WhatsApp: ${payload.whatsapp}` : "",
     payload.preferredContactMethod ? `Preferred contact method: ${payload.preferredContactMethod}` : "",
     payload.location ? `Current location: ${payload.location}` : "",
     payload.timeZone ? `Time zone: ${payload.timeZone}` : "",
+    payload.action ? `Action: ${payload.action}` : "",
+    payload.preferredTime ? `Preferred time: ${payload.preferredTime}` : "",
     payload.meetingPreference ? `Meeting preference: ${payload.meetingPreference}` : "",
     payload.countryState ? `Country/State: ${payload.countryState}` : "",
     payload.livesNow ? `Lives now: ${payload.livesNow}` : "",
@@ -221,6 +222,7 @@ export async function recordInquiryInCrm({
     source: "Website Booking",
   };
   if (payload.phone) contactBody.phone = payload.phone;
+  if (payload.whatsapp) contactBody.whatsapp = payload.whatsapp;
 
   // The CRM contact record has no dedicated location field. The closest stored
   // field is notes. New contacts get a Current location line. Existing contacts
@@ -294,9 +296,12 @@ function inquiryEmailRows(payload, formName) {
     ["Name", payload.name],
     ["Email", payload.email],
     ["Phone", payload.phone],
+    ["WhatsApp", payload.whatsapp],
     ["Preferred contact method", payload.preferredContactMethod],
     ["Current location", payload.location],
     ["Time zone", payload.timeZone],
+    ["Action", payload.action],
+    ["Preferred time", payload.preferredTime],
     ["Meeting preference", payload.meetingPreference],
     ["Country/State", payload.countryState],
     ["Topic", payload.topic],
@@ -367,6 +372,11 @@ export async function notifyLisaOfInquiry({
   return { ok: true, skipped: false };
 }
 
+function inquiryAction(body) {
+  const action = trimField(body?.action, 20).toLowerCase();
+  return INQUIRY_ACTIONS.has(action) ? action : "inquiry";
+}
+
 function validateSharedContactFields(body, formName) {
   if (!SHARED_CONTACT_FORMS.has(formName)) return null;
   const phone = trimField(body?.phone, 40);
@@ -379,7 +389,7 @@ function validateSharedContactFields(body, formName) {
   }
   if (!location) return "Please provide your current location";
   if (!timeZone) return "Please provide your time zone";
-  if (MEETING_PREFERENCE_FORMS.has(formName) && visitorMatchesOfficeLocation(location, timeZone)) {
+  if (inquiryAction(body) === "booking" && visitorMatchesOfficeLocation(location, timeZone)) {
     const meetingPreference = trimField(body?.meetingPreference, 40);
     if (!MEETING_PREFERENCES.includes(meetingPreference)) {
       return "Please choose a meeting preference";
@@ -388,13 +398,17 @@ function validateSharedContactFields(body, formName) {
   return null;
 }
 
-function withMeetingPreference(body, formName) {
-  if (!MEETING_PREFERENCE_FORMS.has(formName)) {
-    const { meetingPreference, ...rest } = body || {};
-    return rest;
+function withMeetingPreference(body) {
+  if (inquiryAction(body) !== "booking") {
+    const { meetingPreference, preferredTime, ...rest } = body || {};
+    return { ...rest, action: "inquiry" };
   }
   const meetingPreference = resolvedMeetingPreference(body?.location, body?.timeZone, body?.meetingPreference);
-  return { ...body, meetingPreference: meetingPreference || DEFAULT_MEETING_PREFERENCE };
+  return {
+    ...body,
+    action: "booking",
+    meetingPreference: meetingPreference || DEFAULT_MEETING_PREFERENCE,
+  };
 }
 
 export async function submitInquiry({
@@ -421,7 +435,7 @@ export async function submitInquiry({
 
   const submissionId = sanitizeSubmissionId(body?.submissionId) || `web-${Date.now()}`;
   const formName = formNameFromPayload(body || {});
-  const payload = buildFormspreePayload({ ...withMeetingPreference(body, formName), name, email }, submissionId);
+  const payload = buildFormspreePayload({ ...withMeetingPreference(body), name, email }, submissionId);
   const formspreeEndpoint = (env.FORMSPREE_ENDPOINT || DEFAULT_FORMSPREE_ENDPOINT).trim();
 
   const formspreeHeaders = {

@@ -3,8 +3,6 @@ import {
   PREFERRED_CONTACT_METHODS,
   REFERRAL_SOURCES,
   timeZoneOptions,
-  visitorMatchesOfficeLocation,
-  MEETING_PREFERENCES,
   type InquiryFormValues,
 } from "@/lib/inquiryFields";
 
@@ -15,10 +13,9 @@ type InquiryFormFieldsProps = {
   idPrefix: string;
   values: InquiryFormValues;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
-  askMeetingPreference?: boolean;
 };
 
-const InquiryFormFields = ({ idPrefix, values, onChange, askMeetingPreference = false }: InquiryFormFieldsProps) => (
+const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProps) => (
   <>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
@@ -70,25 +67,40 @@ const InquiryFormFields = ({ idPrefix, values, onChange, askMeetingPreference = 
         />
       </div>
       <div>
-        <label htmlFor={`${idPrefix}-preferred`} className="block text-sm font-medium text-black mb-2">
-          Preferred contact method *
+        <label htmlFor={`${idPrefix}-whatsapp`} className="block text-sm font-medium text-black mb-2">
+          WhatsApp (if different from phone number)
         </label>
-        <select
-          id={`${idPrefix}-preferred`}
-          name="preferredContactMethod"
-          required
-          value={values.preferredContactMethod}
+        <input
+          id={`${idPrefix}-whatsapp`}
+          name="whatsapp"
+          type="tel"
+          autoComplete="tel"
+          value={values.whatsapp}
           onChange={onChange}
-          className={`${inputClass} bg-white`}
-        >
-          <option value="">Select a method...</option>
-          {PREFERRED_CONTACT_METHODS.map((method) => (
-            <option key={method} value={method}>
-              {method}
-            </option>
-          ))}
-        </select>
+          className={inputClass}
+        />
       </div>
+    </div>
+
+    <div>
+      <label htmlFor={`${idPrefix}-preferred`} className="block text-sm font-medium text-black mb-2">
+        Preferred contact method *
+      </label>
+      <select
+        id={`${idPrefix}-preferred`}
+        name="preferredContactMethod"
+        required
+        value={values.preferredContactMethod}
+        onChange={onChange}
+        className={`${inputClass} bg-white`}
+      >
+        <option value="">Select a method...</option>
+        {PREFERRED_CONTACT_METHODS.map((method) => (
+          <option key={method} value={method}>
+            {method}
+          </option>
+        ))}
+      </select>
     </div>
 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -127,29 +139,6 @@ const InquiryFormFields = ({ idPrefix, values, onChange, askMeetingPreference = 
         </select>
       </div>
     </div>
-
-    {askMeetingPreference && visitorMatchesOfficeLocation(values.location, values.timeZone) && (
-      <div>
-        <label htmlFor={`${idPrefix}-meeting`} className="block text-sm font-medium text-black mb-2">
-          Meeting preference *
-        </label>
-        <select
-          id={`${idPrefix}-meeting`}
-          name="meetingPreference"
-          required
-          value={values.meetingPreference}
-          onChange={onChange}
-          className={`${inputClass} bg-white`}
-        >
-          <option value="">Select one...</option>
-          {MEETING_PREFERENCES.map((preference) => (
-            <option key={preference} value={preference}>
-              {preference}
-            </option>
-          ))}
-        </select>
-      </div>
-    )}
 
     <div>
       <label htmlFor={`${idPrefix}-country`} className="block text-sm font-medium text-black mb-2">

@@ -10,6 +10,7 @@ export { MEETING_PREFERENCES, OFFICE_LOCATION, resolvedMeetingPreference, visito
 export const PREFERRED_CONTACT_METHODS = ["Email", "Phone", "WhatsApp", "Text"] as const;
 
 export const CONTACT_TOPICS = [
+  "Free BlueView Plan Request",
   "Event Registration",
   "Advice for Your Whole Financial Picture",
   "Investment Management",
@@ -62,6 +63,7 @@ export type InquiryFormValues = {
   name: string;
   email: string;
   phone: string;
+  whatsapp: string;
   preferredContactMethod: string;
   location: string;
   timeZone: string;
@@ -72,10 +74,11 @@ export type InquiryFormValues = {
   message: string;
 };
 
-export const emptyInquiryForm = (): InquiryFormValues => ({
+export const emptyInquiryForm = (defaults: Partial<InquiryFormValues> = {}): InquiryFormValues => ({
   name: "",
   email: "",
   phone: "",
+  whatsapp: "",
   preferredContactMethod: "",
   location: "",
   timeZone: detectedTimeZone(),
@@ -84,4 +87,7 @@ export const emptyInquiryForm = (): InquiryFormValues => ({
   topic: "",
   referralSource: "",
   message: "",
+  ...defaults,
 });
+
+export const PICK_TIME_LABEL = "Pick a time for your free consultation to get started";

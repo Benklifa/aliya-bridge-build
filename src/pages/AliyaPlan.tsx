@@ -1,17 +1,9 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { Calendar, CheckCircle, Send } from "lucide-react";
+import { useEffect } from "react";
+import { Calendar } from "lucide-react";
 import Layout from "@/components/Layout";
-import { useToast } from "@/hooks/use-toast";
-import { trackEvent } from "@/lib/metaPixel";
 import { scrollToId } from "@/lib/scrollToAnchor";
-import { getUtm } from "@/lib/utm";
-import { submitInquiry } from "@/lib/submitInquiry";
-import UtmHiddenFields from "@/components/UtmHiddenFields";
 import MobileCtaBar from "@/components/MobileCtaBar";
-import InquiryFormFields from "@/components/InquiryFormFields";
-import SecondaryBookingLink from "@/components/SecondaryBookingLink";
-import { emptyInquiryForm, resolvedMeetingPreference } from "@/lib/inquiryFields";
+import SharedInquiryForm from "@/components/SharedInquiryForm";
 
 // Landing page for the Meta ad: headline "Planning for Aliya, not just planning to plan",
 // hook "The garage sale can wait until spring. The investment plan can't."
@@ -53,10 +45,6 @@ const checklist = [
 ];
 
 const AliyaPlan = () => {
-  const { toast } = useToast();
-  const [form, setForm] = useState(emptyInquiryForm);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
   // Keep this page out of search indexes during client-side navigation too
   // (the prerendered HTML already carries the robots meta tag).
@@ -75,48 +63,6 @@ const AliyaPlan = () => {
       else if (tag) tag.content = previous;
     };
   }, []);
-
-  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      // Same inquiry handler as the Contact page: Formspree email plus CRM.
-      const response = await submitInquiry({
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          preferredContactMethod: form.preferredContactMethod,
-          location: form.location,
-          timeZone: form.timeZone,
-          meetingPreference: resolvedMeetingPreference(form.location, form.timeZone, form.meetingPreference),
-          countryState: form.countryState,
-          topic: form.topic || FORM_SOURCE,
-          referralSource: form.referralSource,
-          message: form.message,
-          formSource: FORM_SOURCE,
-          content_name: FORM_SOURCE,
-          _replyto: form.email,
-          _subject: `New Consultation Request - ${FORM_SOURCE}`,
-          ...getUtm(),
-      });
-      if (!response.ok) throw new Error("Form submission failed");
-      setIsSubmitted(true);
-      // Meta Pixel: successful submission only. No PII.
-      trackEvent("Lead", { content_name: FORM_SOURCE });
-      setForm(emptyInquiryForm());
-    } catch {
-      toast({
-        title: "Error",
-        description: "There was a problem sending your request. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   // Smooth in-page jump to the form (same as the lending page). Updates the
   // hash with a relative URL, so the path and query string (UTM) are kept.
@@ -211,49 +157,13 @@ const AliyaPlan = () => {
       <div id="consultation" className="py-10 bg-primary scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="max-w-xl mx-auto cta-panel shadow-lg p-8">
-            {isSubmitted ? (
-              <div className="text-center">
-                <CheckCircle size={48} className="text-teal mx-auto mb-4" />
-                <h2 className="font-serif text-2xl font-bold text-primary mb-2">Thank You</h2>
-                <p className="text-primary/80">
-                  Your request has been received. We will be in touch to schedule your consultation.
-                </p>
-              </div>
-            ) : (
-              <>
-                <h2 className="font-serif text-2xl font-bold text-primary mb-2 text-center">
-                  Book a Free Consultation
-                </h2>
-                <hr className="hairline-gold" />
-                <p className="text-primary/70 text-sm text-center mt-2 mb-6">
-                  A free conversation about your Aliya plan and the U.S. money questions that come
-                  with it.
-                </p>
-                <form onSubmit={onSubmit} className="space-y-4">
-                  <UtmHiddenFields />
-                  <InquiryFormFields idPrefix="pl" values={form} onChange={onChange} askMeetingPreference />
-                  <p className="text-xs text-muted-foreground leading-snug">
-                    By submitting this form, you agree that Aliya Financial may contact you by email, phone, or text about your inquiry. Message and data rates may apply. Reply STOP to opt out of texts. See our{" "}
-                    <Link to="/privacy#website" className="underline hover:text-accent">Privacy Policy</Link>. Submitting this form does not establish an advisory relationship.
-                  </p>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full btn-primary flex items-center justify-center space-x-2 disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />
-                    ) : (
-                      <>
-                        <Send size={20} />
-                        <span>Request a free consultation</span>
-                      </>
-                    )}
-                  </button>
-                </form>
-                <SecondaryBookingLink contentName={FORM_SOURCE} className="mt-4 text-center" />
-              </>
-            )}
+            <SharedInquiryForm
+              idPrefix="aliya-plan"
+              formSource={FORM_SOURCE}
+              defaultTopic="Complete Aliya Planning"
+              heading="Get in touch"
+              intro="A free conversation about your Aliya plan and the U.S. money questions that come with it."
+            />
           </div>
         </div>
       </div>

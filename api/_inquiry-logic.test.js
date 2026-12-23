@@ -36,6 +36,7 @@ describe("submitInquiry", () => {
         preferredContactMethod: "Email",
         location: "Highland Park, NJ",
         timeZone: "America/New_York",
+        whatsapp: "5165550199",
         formSource: "Free BlueView Plan Request",
         helpWith: "Retirement income",
         livesNow: "US",
@@ -66,6 +67,7 @@ describe("submitInquiry", () => {
     const contactBody = JSON.parse(contactCall.options.body);
     assert.equal(contactBody.leadSource, "Website Contact Form");
     assert.match(contactBody.notes, /Current location: Highland Park, NJ/);
+    assert.equal(contactBody.whatsapp, "5165550199");
     assert.equal(contactBody.pipelineStage, "New");
     assert.equal(contactBody.owner, "Both");
     assert.equal(contactCall.options.headers.Authorization, "Bearer test-key");
@@ -217,6 +219,7 @@ describe("submitInquiry", () => {
         preferredContactMethod: "Email",
         location: "Brooklyn, NY",
         timeZone: "America/New_York",
+        whatsapp: "9175550100",
         countryState: "New York",
         topic: "Complete Aliya Planning",
         referralSource: "Google Search",
@@ -235,6 +238,7 @@ describe("submitInquiry", () => {
     assert.equal(sent.length, 1);
     assert.equal(sent[0].to, "lisa@aliyafinancial.com");
     assert.match(sent[0].text, /Preferred contact method: Email/);
+    assert.match(sent[0].text, /WhatsApp: 9175550100/);
     assert.match(sent[0].text, /Current location: Brooklyn, NY/);
     assert.match(sent[0].text, /Time zone: America\/New_York/);
     assert.equal(sent[0].text.includes("Meeting preference:"), false);
@@ -260,8 +264,8 @@ describe("submitInquiry", () => {
     assert.equal(result.status, 200);
   });
 
-  it("requires a meeting preference when the visitor is in Jerusalem", async () => {
-    const missing = await submitInquiry({
+  it("does not require a meeting preference on the inquiry path", async () => {
+    const result = await submitInquiry({
       body: {
         name: "Test Visitor",
         email: "visitor@example.com",
@@ -270,6 +274,26 @@ describe("submitInquiry", () => {
         location: "Jerusalem, Israel",
         timeZone: "Asia/Jerusalem",
         formSource: "Aliya Plan",
+        action: "inquiry",
+      },
+      env: {},
+      fetchImpl: async () => jsonResponse(200, { ok: true }),
+      sendMail: async () => {},
+    });
+    assert.equal(result.status, 200);
+  });
+
+  it("requires a meeting preference on the booking path when the visitor is in Jerusalem", async () => {
+    const missing = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Jerusalem, Israel",
+        timeZone: "Asia/Jerusalem",
+        formSource: "Contact",
+        action: "booking",
       },
       env: {},
       fetchImpl: async () => jsonResponse(200, { ok: true }),
@@ -277,6 +301,7 @@ describe("submitInquiry", () => {
     assert.equal(missing.status, 400);
 
     const calls = [];
+    const sent = [];
     const fetchImpl = async (url, options = {}) => {
       calls.push({ url: String(url), options });
       if (String(url).includes("formspree")) return jsonResponse(200, { ok: true });
@@ -288,21 +313,36 @@ describe("submitInquiry", () => {
         name: "Test Visitor",
         email: "visitor@example.com",
         phone: "5165550100",
-        preferredContactMethod: "Email",
+        whatsapp: "0525550100",
+        preferredContactMethod: "WhatsApp",
         location: "Israel-Jerusalem",
         timeZone: "Asia/Jerusalem",
         meetingPreference: "In person",
-        formSource: "Aliya Plan",
+        preferredTime: "Thu, Dec 24, 11:00 AM (Asia/Jerusalem)",
+        formSource: "Contact",
+        action: "booking",
         submissionId: "cccccccc-dddd-4eee-8fff-000000000000",
       },
       env: { CRM_INGEST_API_KEY: "test-key", CRM_BASE_URL: "https://crm.example" },
       fetchImpl,
-      sendMail: async () => {},
+      sendMail: async (message) => {
+        sent.push(message);
+      },
     });
     assert.equal(accepted.status, 200);
     const formspreeBody = JSON.parse(calls.find((call) => call.url.includes("formspree")).options.body);
     assert.equal(formspreeBody.meetingPreference, "In person");
+    assert.equal(formspreeBody.whatsapp, "0525550100");
+    assert.equal(formspreeBody.action, "booking");
+    const contactBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/contact")).options.body);
+    assert.equal(contactBody.whatsapp, "0525550100");
+    assert.match(contactBody.notes, /Current location: Israel-Jerusalem \(Asia\/Jerusalem\)/);
     const interactionBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/interaction")).options.body);
     assert.match(interactionBody.body, /Meeting preference: In person/);
+    assert.match(interactionBody.body, /WhatsApp: 0525550100/);
+    assert.match(interactionBody.body, /Preferred time: Thu, Dec 24, 11:00 AM/);
+    assert.match(sent[0].text, /WhatsApp: 0525550100/);
+    assert.match(sent[0].text, /Current location: Israel-Jerusalem/);
+    assert.match(sent[0].text, /Time zone: Asia\/Jerusalem/);
   });
 });

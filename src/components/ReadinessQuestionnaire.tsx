@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card } from "@/components/ui/card";
-import SecondaryBookingLink from "@/components/SecondaryBookingLink";
 
 interface Question {
   id: number;
@@ -271,7 +270,6 @@ const ReadinessQuestionnaire = () => {
           >
             📅 Book an Appointment
           </Button>
-          <SecondaryBookingLink contentName="Readiness Questionnaire" className="mt-4" />
         </Card>
 
         {/* Take Again Button */}

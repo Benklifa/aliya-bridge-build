@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
-import SecondaryBookingLink from "@/components/SecondaryBookingLink";
 
 interface Question {
   id: number;
@@ -695,7 +694,6 @@ const WhereShouldILive = () => {
                 >
                   📅 Book an Appointment
                 </Button>
-                <SecondaryBookingLink contentName="Where Should I Live" className="mt-4" />
               </Card>
 
               {/* Take Again Button */}

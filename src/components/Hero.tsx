@@ -6,8 +6,6 @@ import LifeEventLinks, {
 } from "./LifeEventLinks";
 import { lifeEvents } from "@/data/lifeEvents";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import BookingLink from "@/components/BookingLink";
-import { BOOKING_LABEL, BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
 
 const ConsultationCta = () => (
   <div className="flex flex-col items-center gap-3">
@@ -23,13 +21,6 @@ const ConsultationCta = () => (
         No products. No pressure. Ask us anything.
       </span>
     </Link>
-    <p className="text-white/80 text-xs max-w-md">
-      Or{" "}
-      <BookingLink contentName="Homepage" className="underline underline-offset-2 hover:text-white">
-        {BOOKING_LABEL}
-      </BookingLink>
-      . {BOOKING_RELATIONSHIP_NOTE}
-    </p>
   </div>
 );
 
