@@ -76,7 +76,7 @@ const Contact = () => {
                 <ul className="space-y-3 text-sm text-primary">
                   <li className="flex items-start space-x-2">
                     <div className="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0" />
-                    <span>We aim to respond promptly, typically within 1-2 business days</span>
+                    <span>Prompt response</span>
                   </li>
                   <li className="flex items-start space-x-2">
                     <div className="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0" />
