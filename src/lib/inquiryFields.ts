@@ -90,4 +90,4 @@ export const emptyInquiryForm = (defaults: Partial<InquiryFormValues> = {}): Inq
   ...defaults,
 });
 
-export const PICK_TIME_LABEL = "Pick a time for your free consultation to get started";
+export const PICK_TIME_LABEL = "Pick a time for your free consultation";

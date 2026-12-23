@@ -16,6 +16,6 @@ export function bookingDestination(search = "") {
   return dest.toString();
 }
 
-export const BOOKING_LABEL = "Pick a time for your free consultation to get started";
+export const BOOKING_LABEL = "Pick a time for your free consultation";
 export const BOOKING_NOTE = "Free 30-minute consultation. No obligation.";
 export const BOOKING_RELATIONSHIP_NOTE = "A free consultation does not create an advisory relationship.";

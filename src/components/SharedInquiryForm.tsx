@@ -304,7 +304,7 @@ const SharedInquiryForm = ({
           ) : (
             <>
               <Send size={20} />
-              <span>Send an inquiry</span>
+              <span>Send inquiry</span>
             </>
           )}
         </button>
