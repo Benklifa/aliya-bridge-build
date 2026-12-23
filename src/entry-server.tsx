@@ -10,6 +10,7 @@ export const routes: string[] = [
   "/framework/adapt", "/about", "/services", "/events", "/news", "/contact", "/faq",
   "/readiness", "/where-should-i-live", "/am-i-ready-to-buy", "/tools", "/glossary",
   "/disclosures", "/privacy", "/blueview", "/free-plan", "/borrow-against-portfolio", "/aliya-plan",
+  "/book",
   ...lifeEvents.map((e) => `/life-events/${e.slug}`),
 ];
 

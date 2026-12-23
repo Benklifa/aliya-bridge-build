@@ -31,6 +31,10 @@
   ],
   "rewrites": [
     {
+      "source": "/book",
+      "destination": "/book/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

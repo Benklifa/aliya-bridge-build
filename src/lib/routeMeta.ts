@@ -43,6 +43,10 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
     title: t("Contact Us"),
     description: "Contact Aliya Financial by email or phone, or send a message to request a free consultation.",
   },
+  "/book": {
+    title: t("Book a Free Consultation"),
+    description: "Request a free consultation with Aliya Financial. Online booking opens here when the appointment page is available.",
+  },
   "/events": {
     title: t("Events"),
     description: "Seminars and workshops from Aliya Financial for people preparing to make Aliya.",

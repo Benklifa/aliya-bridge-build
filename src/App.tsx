@@ -16,6 +16,7 @@ import Services from "./pages/Services";
 import Events from "./pages/Events";
 import News from "./pages/News";
 import Contact from "./pages/Contact";
+import Book from "./pages/Book";
 import FAQ from "./pages/FAQ";
 import ReadinessScore from "./pages/ReadinessScore";
 import WhereShouldILive from "./pages/WhereShouldILive";
@@ -64,6 +65,7 @@ const App = ({ Router = DefaultRouter }: { Router?: RouterShell }) => {
           <Route path="/events" element={<Events />} />
           <Route path="/news" element={<News />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/book" element={<Book />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/readiness" element={<ReadinessScore />} />
           <Route path="/where-should-i-live" element={<WhereShouldILive />} />
