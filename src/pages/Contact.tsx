@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/metaPixel";
 import { getUtm } from "@/lib/utm";
+import { submitInquiry } from "@/lib/submitInquiry";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 
 const Contact = () => {
@@ -55,14 +56,9 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Send form data to Formspree (delivers to Michael@aliyafinancial.com and Lisa@aliyafinancial.com)
+    // Server forwards to Formspree (Michael@ and Lisa@) and records the inquiry in the CRM.
     try {
-      const response = await fetch("https://formspree.io/f/mjgkwkaz", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
+      const response = await submitInquiry({
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
@@ -70,10 +66,10 @@ const Contact = () => {
           topic: formData.topic,
           referralSource: formData.referralSource,
           message: formData.message,
+          formSource: "Contact",
           _replyto: formData.email,
           _subject: `New Contact Form Submission - ${formData.topic || 'General Inquiry'}`,
           ...getUtm(),
-        })
       });
 
       if (response.ok) {

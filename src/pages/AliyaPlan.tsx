@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/metaPixel";
 import { scrollToId } from "@/lib/scrollToAnchor";
 import { getUtm } from "@/lib/utm";
+import { submitInquiry } from "@/lib/submitInquiry";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 import MobileCtaBar from "@/components/MobileCtaBar";
 
@@ -79,11 +80,8 @@ const AliyaPlan = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      // Same Formspree endpoint as the Contact page.
-      const response = await fetch("https://formspree.io/f/mjgkwkaz", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      // Same inquiry handler as the Contact page: Formspree email plus CRM.
+      const response = await submitInquiry({
           name: form.name,
           email: form.email,
           phone: form.phone,
@@ -93,7 +91,6 @@ const AliyaPlan = () => {
           _replyto: form.email,
           _subject: `New Consultation Request - ${FORM_SOURCE}`,
           ...getUtm(),
-        }),
       });
       if (!response.ok) throw new Error("Form submission failed");
       setIsSubmitted(true);
