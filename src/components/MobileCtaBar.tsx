@@ -55,6 +55,8 @@ const MobileCtaBar = ({
     }
   };
 
+  const secondaryReady = secondary ? /^https?:\/\//i.test(secondary.href) : false;
+
   return (
     <div
       data-mobile-cta-bar
@@ -68,11 +70,15 @@ const MobileCtaBar = ({
         <div className="grid grid-cols-2 gap-2">
           <a
             href={secondary.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={secondary.onClick}
+            target={secondaryReady ? "_blank" : undefined}
+            rel={secondaryReady ? "noopener noreferrer" : undefined}
+            onClick={(e) => {
+              if (!secondaryReady) e.preventDefault();
+              secondary.onClick?.();
+            }}
             tabIndex={show ? 0 : -1}
             className="btn-gold flex items-center justify-center rounded-md px-2 py-3 text-sm font-semibold text-center"
+            aria-disabled={!secondaryReady}
           >
             {secondary.label}
           </a>
