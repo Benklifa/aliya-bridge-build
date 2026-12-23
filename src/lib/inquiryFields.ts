@@ -1,3 +1,12 @@
+import {
+  MEETING_PREFERENCES,
+  OFFICE_LOCATION,
+  resolvedMeetingPreference,
+  visitorMatchesOfficeLocation,
+} from "../../shared/officeLocation.js";
+
+export { MEETING_PREFERENCES, OFFICE_LOCATION, resolvedMeetingPreference, visitorMatchesOfficeLocation };
+
 export const PREFERRED_CONTACT_METHODS = ["Email", "Phone", "WhatsApp", "Text"] as const;
 
 export const CONTACT_TOPICS = [
@@ -56,6 +65,7 @@ export type InquiryFormValues = {
   preferredContactMethod: string;
   location: string;
   timeZone: string;
+  meetingPreference: string;
   countryState: string;
   topic: string;
   referralSource: string;
@@ -69,6 +79,7 @@ export const emptyInquiryForm = (): InquiryFormValues => ({
   preferredContactMethod: "",
   location: "",
   timeZone: detectedTimeZone(),
+  meetingPreference: "",
   countryState: "",
   topic: "",
   referralSource: "",

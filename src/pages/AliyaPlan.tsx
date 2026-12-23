@@ -11,7 +11,7 @@ import UtmHiddenFields from "@/components/UtmHiddenFields";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import InquiryFormFields from "@/components/InquiryFormFields";
 import SecondaryBookingLink from "@/components/SecondaryBookingLink";
-import { emptyInquiryForm } from "@/lib/inquiryFields";
+import { emptyInquiryForm, resolvedMeetingPreference } from "@/lib/inquiryFields";
 
 // Landing page for the Meta ad: headline "Planning for Aliya, not just planning to plan",
 // hook "The garage sale can wait until spring. The investment plan can't."
@@ -91,6 +91,7 @@ const AliyaPlan = () => {
           preferredContactMethod: form.preferredContactMethod,
           location: form.location,
           timeZone: form.timeZone,
+          meetingPreference: resolvedMeetingPreference(form.location, form.timeZone, form.meetingPreference),
           countryState: form.countryState,
           topic: form.topic || FORM_SOURCE,
           referralSource: form.referralSource,
@@ -230,7 +231,7 @@ const AliyaPlan = () => {
                 </p>
                 <form onSubmit={onSubmit} className="space-y-4">
                   <UtmHiddenFields />
-                  <InquiryFormFields idPrefix="pl" values={form} onChange={onChange} />
+                  <InquiryFormFields idPrefix="pl" values={form} onChange={onChange} askMeetingPreference />
                   <p className="text-xs text-muted-foreground leading-snug">
                     By submitting this form, you agree that Aliya Financial may contact you by email, phone, or text about your inquiry. Message and data rates may apply. Reply STOP to opt out of texts. See our{" "}
                     <Link to="/privacy#website" className="underline hover:text-accent">Privacy Policy</Link>. Submitting this form does not establish an advisory relationship.

@@ -11,7 +11,7 @@ import MobileCtaBar from "@/components/MobileCtaBar";
 import { scrollToId } from "@/lib/scrollToAnchor";
 import InquiryFormFields from "@/components/InquiryFormFields";
 import SecondaryBookingLink from "@/components/SecondaryBookingLink";
-import { emptyInquiryForm } from "@/lib/inquiryFields";
+import { emptyInquiryForm, resolvedMeetingPreference } from "@/lib/inquiryFields";
 
 // Landing page for the Meta ad "Buying in Israel: borrowing against a portfolio instead of selling it." Not linked from the nav; noindex (see prerender + effect below).
 // All copy requires compliance review before any change.
@@ -122,6 +122,7 @@ const BorrowAgainstPortfolio = () => {
           preferredContactMethod: form.preferredContactMethod,
           location: form.location,
           timeZone: form.timeZone,
+          meetingPreference: resolvedMeetingPreference(form.location, form.timeZone, form.meetingPreference),
           countryState: form.countryState,
           topic: form.topic || FORM_SOURCE,
           referralSource: form.referralSource,
@@ -307,7 +308,7 @@ const BorrowAgainstPortfolio = () => {
                 </p>
                 <form onSubmit={onSubmit} className="space-y-4">
                   <UtmHiddenFields />
-                  <InquiryFormFields idPrefix="pl" values={form} onChange={onChange} />
+                  <InquiryFormFields idPrefix="pl" values={form} onChange={onChange} askMeetingPreference />
                   <p className="text-xs text-muted-foreground leading-snug">
                     By submitting this form, you agree that Aliya Financial may contact you by email, phone, or text about your inquiry. Message and data rates may apply. Reply STOP to opt out of texts. See our{" "}
                     <Link to="/privacy#website" className="underline hover:text-accent">Privacy Policy</Link>. Submitting this form does not establish an advisory relationship and is not an application for, offer of, or commitment to lend.

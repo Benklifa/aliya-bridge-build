@@ -65,6 +65,7 @@ describe("submitInquiry", () => {
     const contactCall = calls.find((call) => call.url.endsWith("/api/ingest/contact"));
     const contactBody = JSON.parse(contactCall.options.body);
     assert.equal(contactBody.leadSource, "Website Contact Form");
+    assert.match(contactBody.notes, /Current location: Highland Park, NJ/);
     assert.equal(contactBody.pipelineStage, "New");
     assert.equal(contactBody.owner, "Both");
     assert.equal(contactCall.options.headers.Authorization, "Bearer test-key");
@@ -118,6 +119,7 @@ describe("submitInquiry", () => {
         preferredContactMethod: "WhatsApp",
         location: "Jerusalem, Israel",
         timeZone: "Asia/Jerusalem",
+        meetingPreference: "Zoom",
         formSource: "Aliya Plan",
       },
       env: { CRM_INGEST_API_KEY: "test-key" },
@@ -134,7 +136,7 @@ describe("submitInquiry", () => {
       calls.push({ url: String(url), options });
       if (String(url).includes("/api/contacts")) {
         return jsonResponse(200, {
-          contacts: [{ id: "ctc_existing", emails: ["client@example.com"], pipelineStage: "Active Client" }],
+          contacts: [{ id: "ctc_existing", emails: ["client@example.com"], pipelineStage: "Active Client", notes: "Do not overwrite" }],
         });
       }
       if (String(url).includes("/api/ingest/contact")) {
@@ -148,6 +150,8 @@ describe("submitInquiry", () => {
         name: "Existing Client",
         email: "client@example.com",
         phone: "",
+        location: "Jerusalem, Israel",
+        timeZone: "Asia/Jerusalem",
         submissionId: "99999999-2222-4333-8444-555555555555",
       },
       formName: "Contact",
@@ -160,7 +164,7 @@ describe("submitInquiry", () => {
     assert.equal(contactBody.leadSource, undefined);
     assert.equal(contactBody.type, undefined);
     assert.equal(contactBody.owner, undefined);
-    assert.equal(contactBody.notes, undefined);
+    assert.equal(contactBody.notes, "Do not overwrite\nCurrent location: Jerusalem, Israel (Asia/Jerusalem)");
   });
 
   it("still emails the firm when the CRM key is missing", async () => {
@@ -231,9 +235,74 @@ describe("submitInquiry", () => {
     assert.equal(sent.length, 1);
     assert.equal(sent[0].to, "lisa@aliyafinancial.com");
     assert.match(sent[0].text, /Preferred contact method: Email/);
-    assert.match(sent[0].text, /Location: Brooklyn, NY/);
+    assert.match(sent[0].text, /Current location: Brooklyn, NY/);
     assert.match(sent[0].text, /Time zone: America\/New_York/);
+    assert.equal(sent[0].text.includes("Meeting preference:"), false);
     assert.match(sent[0].text, /Message: Please call next week/);
     assert.equal(sent[0].to.includes("michael@"), false);
+  });
+
+  it("does not require a meeting preference on the contact form", async () => {
+    const result = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Jerusalem, Israel",
+        timeZone: "Asia/Jerusalem",
+        formSource: "Contact",
+      },
+      env: {},
+      fetchImpl: async () => jsonResponse(200, { ok: true }),
+      sendMail: async () => {},
+    });
+    assert.equal(result.status, 200);
+  });
+
+  it("requires a meeting preference when the visitor is in Jerusalem", async () => {
+    const missing = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Jerusalem, Israel",
+        timeZone: "Asia/Jerusalem",
+        formSource: "Aliya Plan",
+      },
+      env: {},
+      fetchImpl: async () => jsonResponse(200, { ok: true }),
+    });
+    assert.equal(missing.status, 400);
+
+    const calls = [];
+    const fetchImpl = async (url, options = {}) => {
+      calls.push({ url: String(url), options });
+      if (String(url).includes("formspree")) return jsonResponse(200, { ok: true });
+      if (String(url).includes("/api/contacts")) return jsonResponse(200, { contacts: [] });
+      return jsonResponse(201, { created: true, contact: { id: "ctc_new" } });
+    };
+    const accepted = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Israel-Jerusalem",
+        timeZone: "Asia/Jerusalem",
+        meetingPreference: "In person",
+        formSource: "Aliya Plan",
+        submissionId: "cccccccc-dddd-4eee-8fff-000000000000",
+      },
+      env: { CRM_INGEST_API_KEY: "test-key", CRM_BASE_URL: "https://crm.example" },
+      fetchImpl,
+      sendMail: async () => {},
+    });
+    assert.equal(accepted.status, 200);
+    const formspreeBody = JSON.parse(calls.find((call) => call.url.includes("formspree")).options.body);
+    assert.equal(formspreeBody.meetingPreference, "In person");
+    const interactionBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/interaction")).options.body);
+    assert.match(interactionBody.body, /Meeting preference: In person/);
   });
 });

@@ -6,7 +6,7 @@ import InquiryFormFields from "@/components/InquiryFormFields";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 import { useToast } from "@/hooks/use-toast";
 import { bookingDestination, BOOKING_NOTE, BOOKING_RELATIONSHIP_NOTE, isBookingUrlReady } from "@/lib/booking";
-import { emptyInquiryForm } from "@/lib/inquiryFields";
+import { emptyInquiryForm, resolvedMeetingPreference } from "@/lib/inquiryFields";
 import { trackEvent } from "@/lib/metaPixel";
 import { submitInquiry } from "@/lib/submitInquiry";
 import { getUtm } from "@/lib/utm";
@@ -40,11 +40,12 @@ const Book = () => {
         preferredContactMethod: formData.preferredContactMethod,
         location: formData.location,
         timeZone: formData.timeZone,
+        meetingPreference: resolvedMeetingPreference(formData.location, formData.timeZone, formData.meetingPreference),
         countryState: formData.countryState,
         topic: formData.topic,
         referralSource: formData.referralSource,
         message: formData.message,
-        formSource: "Contact",
+        formSource: "Consultation Request",
         _replyto: formData.email,
         _subject: `New Contact Form Submission - ${formData.topic || "General Inquiry"}`,
         ...getUtm(),
@@ -111,7 +112,7 @@ const Book = () => {
                 <h2 className="font-serif text-2xl font-bold text-primary mb-6">Consultation request</h2>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <UtmHiddenFields />
-                  <InquiryFormFields idPrefix="book" values={formData} onChange={handleInputChange} />
+                  <InquiryFormFields idPrefix="book" values={formData} onChange={handleInputChange} askMeetingPreference />
                   <button
                     type="submit"
                     disabled={isSubmitting}

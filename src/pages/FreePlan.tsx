@@ -251,7 +251,7 @@ const FreePlan = () => {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="fp-location" className="block text-sm font-medium text-black mb-2">Location *</label>
+                    <label htmlFor="fp-location" className="block text-sm font-medium text-black mb-2">Current location *</label>
                     <input id="fp-location" name="location" type="text" required value={form.location} onChange={onChange} placeholder="City, country" className={inputClass} />
                   </div>
                   <div>

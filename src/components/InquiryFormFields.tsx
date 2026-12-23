@@ -3,6 +3,8 @@ import {
   PREFERRED_CONTACT_METHODS,
   REFERRAL_SOURCES,
   timeZoneOptions,
+  visitorMatchesOfficeLocation,
+  MEETING_PREFERENCES,
   type InquiryFormValues,
 } from "@/lib/inquiryFields";
 
@@ -13,9 +15,10 @@ type InquiryFormFieldsProps = {
   idPrefix: string;
   values: InquiryFormValues;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
+  askMeetingPreference?: boolean;
 };
 
-const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProps) => (
+const InquiryFormFields = ({ idPrefix, values, onChange, askMeetingPreference = false }: InquiryFormFieldsProps) => (
   <>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
@@ -91,7 +94,7 @@ const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProp
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <label htmlFor={`${idPrefix}-location`} className="block text-sm font-medium text-black mb-2">
-          Location *
+          Current location *
         </label>
         <input
           id={`${idPrefix}-location`}
@@ -124,6 +127,29 @@ const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProp
         </select>
       </div>
     </div>
+
+    {askMeetingPreference && visitorMatchesOfficeLocation(values.location, values.timeZone) && (
+      <div>
+        <label htmlFor={`${idPrefix}-meeting`} className="block text-sm font-medium text-black mb-2">
+          Meeting preference *
+        </label>
+        <select
+          id={`${idPrefix}-meeting`}
+          name="meetingPreference"
+          required
+          value={values.meetingPreference}
+          onChange={onChange}
+          className={`${inputClass} bg-white`}
+        >
+          <option value="">Select one...</option>
+          {MEETING_PREFERENCES.map((preference) => (
+            <option key={preference} value={preference}>
+              {preference}
+            </option>
+          ))}
+        </select>
+      </div>
+    )}
 
     <div>
       <label htmlFor={`${idPrefix}-country`} className="block text-sm font-medium text-black mb-2">

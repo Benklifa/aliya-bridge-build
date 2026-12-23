@@ -2,6 +2,13 @@
 // the inquiry in the Aliya Financial CRM. The CRM ingest key stays on the
 // server. A CRM failure never changes the visitor-facing Formspree result.
 
+import {
+  DEFAULT_MEETING_PREFERENCE,
+  MEETING_PREFERENCES,
+  resolvedMeetingPreference,
+  visitorMatchesOfficeLocation,
+} from "../shared/officeLocation.js";
+
 const DEFAULT_FORMSPREE_ENDPOINT = "https://formspree.io/f/mjgkwkaz";
 const DEFAULT_CRM_BASE_URL = "https://aliya-financial-crm.vercel.app";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -13,14 +20,22 @@ const FORM_NAMES = {
   Contact: "Contact",
   "Aliya Plan": "Aliya Plan",
   "Portfolio Lending": "Portfolio Lending",
+  "Consultation Request": "Consultation Request",
   "Free BlueView Plan Request": "Free BlueView Plan Request",
 };
+
+const MEETING_PREFERENCE_FORMS = new Set([
+  "Aliya Plan",
+  "Portfolio Lending",
+  "Consultation Request",
+]);
 
 const PREFERRED_CONTACT_METHODS = new Set(["Email", "Phone", "WhatsApp", "Text"]);
 const SHARED_CONTACT_FORMS = new Set([
   "Contact",
   "Aliya Plan",
   "Portfolio Lending",
+  "Consultation Request",
   "Free BlueView Plan Request",
 ]);
 
@@ -31,6 +46,7 @@ const FORMSPREE_FIELDS = [
   "preferredContactMethod",
   "location",
   "timeZone",
+  "meetingPreference",
   "countryState",
   "topic",
   "referralSource",
@@ -80,14 +96,25 @@ export function buildFormspreePayload(body, submissionId) {
   return payload;
 }
 
+function notesWithCurrentLocation(existingNotes, location, timeZone) {
+  const line = `Current location: ${location}${timeZone ? ` (${timeZone})` : ""}`;
+  const kept = String(existingNotes || "")
+    .split("\n")
+    .filter((row) => !/^Current location:/i.test(row.trim()))
+    .join("\n")
+    .trim();
+  return kept ? `${kept}\n${line}` : line;
+}
+
 function inquirySummary(payload, formName) {
   const lines = [
     `Form: ${formName}`,
     payload.topic ? `Topic: ${payload.topic}` : "",
     payload.phone ? `Phone: ${payload.phone}` : "",
     payload.preferredContactMethod ? `Preferred contact method: ${payload.preferredContactMethod}` : "",
-    payload.location ? `Location: ${payload.location}` : "",
+    payload.location ? `Current location: ${payload.location}` : "",
     payload.timeZone ? `Time zone: ${payload.timeZone}` : "",
+    payload.meetingPreference ? `Meeting preference: ${payload.meetingPreference}` : "",
     payload.countryState ? `Country/State: ${payload.countryState}` : "",
     payload.livesNow ? `Lives now: ${payload.livesNow}` : "",
     payload.referralSource ? `Heard about us: ${payload.referralSource}` : "",
@@ -195,7 +222,14 @@ export async function recordInquiryInCrm({
   };
   if (payload.phone) contactBody.phone = payload.phone;
 
-  // Existing contacts keep their pipeline stage, type, owner, lead source, and notes.
+  // The CRM contact record has no dedicated location field. The closest stored
+  // field is notes. New contacts get a Current location line. Existing contacts
+  // keep their other notes, and only that Current location line is replaced.
+  if (payload.location) {
+    contactBody.notes = notesWithCurrentLocation(existing?.notes, payload.location, payload.timeZone);
+  }
+
+  // Existing contacts keep their pipeline stage, type, owner, and lead source.
   // New website inquiries match the firm's imported website leads.
   if (!existing) {
     contactBody.type = "Prospect";
@@ -261,8 +295,9 @@ function inquiryEmailRows(payload, formName) {
     ["Email", payload.email],
     ["Phone", payload.phone],
     ["Preferred contact method", payload.preferredContactMethod],
-    ["Location", payload.location],
+    ["Current location", payload.location],
     ["Time zone", payload.timeZone],
+    ["Meeting preference", payload.meetingPreference],
     ["Country/State", payload.countryState],
     ["Topic", payload.topic],
     ["Heard about us", payload.referralSource],
@@ -342,9 +377,24 @@ function validateSharedContactFields(body, formName) {
   if (!PREFERRED_CONTACT_METHODS.has(preferredContactMethod)) {
     return "Please choose a preferred contact method";
   }
-  if (!location) return "Please provide your location";
+  if (!location) return "Please provide your current location";
   if (!timeZone) return "Please provide your time zone";
+  if (MEETING_PREFERENCE_FORMS.has(formName) && visitorMatchesOfficeLocation(location, timeZone)) {
+    const meetingPreference = trimField(body?.meetingPreference, 40);
+    if (!MEETING_PREFERENCES.includes(meetingPreference)) {
+      return "Please choose a meeting preference";
+    }
+  }
   return null;
+}
+
+function withMeetingPreference(body, formName) {
+  if (!MEETING_PREFERENCE_FORMS.has(formName)) {
+    const { meetingPreference, ...rest } = body || {};
+    return rest;
+  }
+  const meetingPreference = resolvedMeetingPreference(body?.location, body?.timeZone, body?.meetingPreference);
+  return { ...body, meetingPreference: meetingPreference || DEFAULT_MEETING_PREFERENCE };
 }
 
 export async function submitInquiry({
@@ -371,7 +421,7 @@ export async function submitInquiry({
 
   const submissionId = sanitizeSubmissionId(body?.submissionId) || `web-${Date.now()}`;
   const formName = formNameFromPayload(body || {});
-  const payload = buildFormspreePayload({ ...body, name, email }, submissionId);
+  const payload = buildFormspreePayload({ ...withMeetingPreference(body, formName), name, email }, submissionId);
   const formspreeEndpoint = (env.FORMSPREE_ENDPOINT || DEFAULT_FORMSPREE_ENDPOINT).trim();
 
   const formspreeHeaders = {
