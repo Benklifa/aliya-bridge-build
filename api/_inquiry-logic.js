@@ -8,6 +8,7 @@ import {
   resolvedMeetingPreference,
   visitorMatchesOfficeLocation,
 } from "../shared/officeLocation.js";
+import { reserveConsultationSlot } from "./_calendar-logic.js";
 
 const DEFAULT_FORMSPREE_ENDPOINT = "https://formspree.io/f/mjgkwkaz";
 const DEFAULT_CRM_BASE_URL = "https://aliya-financial-crm.vercel.app";
@@ -44,6 +45,8 @@ const FORMSPREE_FIELDS = [
   "timeZone",
   "meetingPreference",
   "preferredTime",
+  "slotStart",
+  "calendarEventId",
   "action",
   "countryState",
   "topic",
@@ -115,6 +118,7 @@ function inquirySummary(payload, formName) {
     payload.timeZone ? `Time zone: ${payload.timeZone}` : "",
     payload.action ? `Action: ${payload.action}` : "",
     payload.preferredTime ? `Preferred time: ${payload.preferredTime}` : "",
+    payload.calendarEventId ? `Calendar event: ${payload.calendarEventId}` : "",
     payload.meetingPreference ? `Meeting preference: ${payload.meetingPreference}` : "",
     payload.countryState ? `Country/State: ${payload.countryState}` : "",
     payload.livesNow ? `Lives now: ${payload.livesNow}` : "",
@@ -302,6 +306,7 @@ function inquiryEmailRows(payload, formName) {
     ["Time zone", payload.timeZone],
     ["Action", payload.action],
     ["Preferred time", payload.preferredTime],
+    ["Calendar event", payload.calendarEventId],
     ["Meeting preference", payload.meetingPreference],
     ["Country/State", payload.countryState],
     ["Topic", payload.topic],
@@ -418,6 +423,7 @@ export async function submitInquiry({
   fetchImpl = fetch,
   sendMail,
   now,
+  calendarClient,
 }) {
   const name = trimField(body?.name, 200);
   const email = trimField(body?.email, 200).toLowerCase();
@@ -435,7 +441,30 @@ export async function submitInquiry({
 
   const submissionId = sanitizeSubmissionId(body?.submissionId) || `web-${Date.now()}`;
   const formName = formNameFromPayload(body || {});
-  const payload = buildFormspreePayload({ ...withMeetingPreference(body), name, email }, submissionId);
+  let bookingBody = withMeetingPreference(body);
+  if (inquiryAction(bookingBody) === "booking") {
+    const reservation = await reserveConsultationSlot({
+      slotStart: trimField(body?.slotStart, 40),
+      visitorTimeZone: trimField(body?.timeZone, 80),
+      name,
+      email,
+      meetingPreference: bookingBody.meetingPreference,
+      now: now ? now() : new Date(),
+      env,
+      fetchImpl,
+      calendarClient,
+    });
+    if (!reservation.ok) {
+      return { status: reservation.status, json: { error: reservation.error } };
+    }
+    bookingBody = {
+      ...bookingBody,
+      slotStart: reservation.slot.start,
+      preferredTime: `${reservation.slot.visitorLabel} (${trimField(body?.timeZone, 80)}); Israel time ${reservation.slot.israelLabel}`,
+      calendarEventId: reservation.eventId,
+    };
+  }
+  const payload = buildFormspreePayload({ ...bookingBody, name, email }, submissionId);
   const formspreeEndpoint = (env.FORMSPREE_ENDPOINT || DEFAULT_FORMSPREE_ENDPOINT).trim();
 
   const formspreeHeaders = {

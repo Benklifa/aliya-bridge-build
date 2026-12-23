@@ -10,7 +10,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test api/_inquiry-logic.test.js"
+    "test": "node --test api/_inquiry-logic.test.js api/_calendar-logic.test.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

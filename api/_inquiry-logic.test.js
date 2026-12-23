@@ -318,7 +318,7 @@ describe("submitInquiry", () => {
         location: "Israel-Jerusalem",
         timeZone: "Asia/Jerusalem",
         meetingPreference: "In person",
-        preferredTime: "Thu, Dec 24, 11:00 AM (Asia/Jerusalem)",
+        slotStart: "2026-12-24T09:00:00.000Z",
         formSource: "Contact",
         action: "booking",
         submissionId: "cccccccc-dddd-4eee-8fff-000000000000",
@@ -327,6 +327,19 @@ describe("submitInquiry", () => {
       fetchImpl,
       sendMail: async (message) => {
         sent.push(message);
+      },
+      calendarClient: {
+        async reserveConsultationSlot() {
+          return {
+            ok: true,
+            eventId: "aliya-test-event",
+            slot: {
+              start: "2026-12-24T09:00:00.000Z",
+              visitorLabel: "Thu, Dec 24, 11:00 AM",
+              israelLabel: "Thu, Dec 24, 11:00 AM",
+            },
+          };
+        },
       },
     });
     assert.equal(accepted.status, 200);
@@ -344,5 +357,59 @@ describe("submitInquiry", () => {
     assert.match(sent[0].text, /WhatsApp: 0525550100/);
     assert.match(sent[0].text, /Current location: Israel-Jerusalem/);
     assert.match(sent[0].text, /Time zone: Asia\/Jerusalem/);
+    assert.match(sent[0].text, /Calendar event: aliya-test-event/);
+  });
+
+  it("does not record a booking when calendar reservation is not connected", async () => {
+    const calls = [];
+    const result = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Brooklyn, NY",
+        timeZone: "America/New_York",
+        slotStart: "2026-12-24T15:00:00.000Z",
+        formSource: "Contact",
+        action: "booking",
+      },
+      env: {},
+      fetchImpl: async (url) => {
+        calls.push(String(url));
+        return jsonResponse(200, { ok: true });
+      },
+    });
+    assert.equal(result.status, 503);
+    assert.equal(calls.length, 0);
+  });
+
+  it("rejects a booking when the chosen slot became busy", async () => {
+    const calls = [];
+    const result = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        location: "Brooklyn, NY",
+        timeZone: "America/New_York",
+        slotStart: "2026-12-24T15:00:00.000Z",
+        formSource: "Contact",
+        action: "booking",
+      },
+      env: {},
+      fetchImpl: async (url) => {
+        calls.push(String(url));
+        return jsonResponse(200, { ok: true });
+      },
+      calendarClient: {
+        async reserveConsultationSlot() {
+          return { ok: false, status: 409, error: "That time is no longer available" };
+        },
+      },
+    });
+    assert.equal(result.status, 409);
+    assert.equal(calls.length, 0);
   });
 });

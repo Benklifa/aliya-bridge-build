@@ -62,6 +62,40 @@ const inquiryDevMiddleware = (env: Record<string, string>): Plugin => {
   };
 };
 
+const availabilityDevMiddleware = (): Plugin => {
+  const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
+    server.middlewares.use("/api/availability", async (req, res) => {
+      res.setHeader("Content-Type", "application/json");
+      if (req.method !== "GET") {
+        res.statusCode = 405;
+        res.end(JSON.stringify({ error: "Method not allowed" }));
+        return;
+      }
+      try {
+        const { listAvailableSlots } = await import("./api/_calendar-logic.js");
+        const url = new URL(req.url || "", "http://localhost");
+        const timeZone = url.searchParams.get("timeZone") || "America/New_York";
+        const result = await listAvailableSlots({ visitorTimeZone: timeZone });
+        res.statusCode = 200;
+        res.end(JSON.stringify(result));
+      } catch (error) {
+        console.error("Availability dev middleware error:", error);
+        res.statusCode = 503;
+        res.end(JSON.stringify({ calendarReady: false, reason: "Calendar availability could not be checked", slots: [] }));
+      }
+    });
+  };
+  return {
+    name: "availability-dev-middleware",
+    configureServer(server) {
+      attach(server);
+    },
+    configurePreviewServer(server) {
+      attach(server);
+    },
+  };
+};
+
 const marketDataDevMiddleware = (): Plugin => ({
   name: "market-data-dev-middleware",
   configureServer(server) {
@@ -114,7 +148,7 @@ export default defineConfig(({ mode }) => {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), metaPixelHtml(metaPixelId)],
+  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

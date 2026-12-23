@@ -1,14 +1,13 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, CheckCircle, Send } from "lucide-react";
 import InquiryFormFields from "@/components/InquiryFormFields";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 import { useToast } from "@/hooks/use-toast";
-import { bookingDestination, isBookingUrlReady } from "@/lib/booking";
 import {
   consultationDayLabel,
-  listConsultationSlots,
   CONSULTATION_TIME_ZONE,
+  type ConsultationSlot,
 } from "@/lib/consultationSlots";
 import {
   emptyInquiryForm,
@@ -47,14 +46,44 @@ const SharedInquiryForm = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedDay, setSelectedDay] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
-  const bookingReady = isBookingUrlReady();
+  const [slots, setSlots] = useState<ConsultationSlot[]>([]);
+  const [calendarReady, setCalendarReady] = useState(false);
+  const [calendarMessage, setCalendarMessage] = useState("");
+  const [loadingSlots, setLoadingSlots] = useState(false);
 
-  const slots = useMemo(
-    () => listConsultationSlots({ visitorTimeZone: formData.timeZone }),
-    [formData.timeZone],
-  );
   const days = useMemo(() => [...new Set(slots.map((slot) => slot.dayKey))], [slots]);
   const daySlots = slots.filter((slot) => slot.dayKey === (selectedDay || days[0]));
+
+  useEffect(() => {
+    if (step !== "calendar") return;
+    let cancelled = false;
+    setLoadingSlots(true);
+    setCalendarMessage("");
+    fetch(`/api/availability?timeZone=${encodeURIComponent(formData.timeZone)}`)
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (cancelled) return;
+        setCalendarReady(Boolean(data.calendarReady));
+        setSlots(Array.isArray(data.slots) ? data.slots : []);
+        if (!data.calendarReady) {
+          setCalendarMessage("Live calendar reservation is not connected yet. A time cannot be reserved until the firm calendar credentials are added.");
+        } else if (!Array.isArray(data.slots) || data.slots.length === 0) {
+          setCalendarMessage("No open consultation times are available right now.");
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setCalendarReady(false);
+        setSlots([]);
+        setCalendarMessage("Calendar availability could not be checked. Please try again.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingSlots(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [step, formData.timeZone]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -89,22 +118,23 @@ const SharedInquiryForm = ({
     setIsSubmitting(true);
     try {
       const response = await submitInquiry(payloadBase(action, extra));
-      if (!response.ok) throw new Error("Form submission failed");
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(typeof data.error === "string" ? data.error : "Form submission failed");
+      }
       trackEvent(action === "booking" ? "Schedule" : "Lead", { content_name: formSource });
       setStep("done");
       setFormData(emptyInquiryForm({ topic: defaultTopic }));
       toast({
-        title: action === "booking" ? "Consultation request sent" : "Message sent",
-        description: "We'll get back to you within 24 hours.",
+        title: action === "booking" ? "Consultation reserved" : "Message sent",
+        description: action === "booking" ? "Your consultation time is reserved." : "We'll get back to you within 24 hours.",
       });
-      if (action === "booking" && bookingReady) {
-        const destination = bookingDestination(window.location.search);
-        if (destination) window.location.assign(destination);
-      }
-    } catch {
+    } catch (error) {
       toast({
         title: "Error",
-        description: "There was a problem sending your request. Please try again.",
+        description: error instanceof Error && error.message !== "Form submission failed"
+          ? error.message
+          : "There was a problem sending your request. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -143,17 +173,18 @@ const SharedInquiryForm = ({
   };
 
   const confirmPreferredTime = async () => {
-    const slot = slots.find((item) => item.start.toISOString() === selectedSlot);
-    if (!slot) {
+    const slot = slots.find((item) => item.start === selectedSlot);
+    if (!calendarReady || !slot) {
       toast({
         title: "Choose a time",
-        description: "Please pick a day and time.",
+        description: calendarReady ? "Please pick a day and time." : "Calendar reservation is not connected yet.",
         variant: "destructive",
       });
       return;
     }
     await send("booking", {
       meetingPreference: resolvedMeetingPreference(formData.location, formData.timeZone, formData.meetingPreference),
+      slotStart: slot.start,
       preferredTime: `${slot.visitorLabel} (${formData.timeZone}); Israel time ${slot.israelLabel}`,
     });
   };
@@ -219,9 +250,10 @@ const SharedInquiryForm = ({
         <p className="text-sm text-primary/80">
           Consultations are offered Sunday through Thursday, 10:00 AM to 9:00 PM Israel time, with at least 30 minutes between meetings. Times below are shown in your time zone ({formData.timeZone}).
         </p>
-        {!bookingReady && (
+        {loadingSlots && <p className="text-sm text-primary/80">Checking available times...</p>}
+        {calendarMessage && (
           <p className="text-sm text-primary bg-[hsl(37.5_26.7%_94.1%)] border border-gold-500/40 rounded-md p-3">
-            Live calendar booking is not connected yet. Choosing a time sends a preferred-time request. It does not reserve the slot, and busy times on the firm calendars are not checked on this page yet.
+            {calendarMessage}
           </p>
         )}
         <div className="flex flex-wrap gap-2">
@@ -243,7 +275,7 @@ const SharedInquiryForm = ({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {daySlots.map((slot) => {
-            const value = slot.start.toISOString();
+            const value = slot.start;
             return (
               <button
                 key={value}
@@ -271,11 +303,11 @@ const SharedInquiryForm = ({
           </button>
           <button
             type="button"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !calendarReady}
             onClick={confirmPreferredTime}
             className="btn-gold px-4 py-3 rounded-md font-semibold disabled:opacity-50"
           >
-            {isSubmitting ? "Sending..." : "Send this preferred time"}
+            {isSubmitting ? "Reserving..." : "Reserve this time"}
           </button>
         </div>
       </div>
