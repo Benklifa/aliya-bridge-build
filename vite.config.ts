@@ -22,6 +22,7 @@ const inquiryDevMiddleware = (env: Record<string, string>): Plugin => {
     if (env.CRM_INGEST_API_KEY) process.env.CRM_INGEST_API_KEY = env.CRM_INGEST_API_KEY;
     if (env.CRM_BASE_URL) process.env.CRM_BASE_URL = env.CRM_BASE_URL;
     if (env.FORMSPREE_ENDPOINT) process.env.FORMSPREE_ENDPOINT = env.FORMSPREE_ENDPOINT;
+    if (env.BOOKING_MANAGE_SECRET) process.env.BOOKING_MANAGE_SECRET = env.BOOKING_MANAGE_SECRET;
   };
   const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
     applyEnv();
@@ -96,8 +97,12 @@ const signatureBookingDevMiddleware = (): Plugin => {
   };
 };
 
-const appointmentDevMiddleware = (): Plugin => {
+const appointmentDevMiddleware = (env: Record<string, string>): Plugin => {
+  const applyEnv = () => {
+    if (env.BOOKING_MANAGE_SECRET) process.env.BOOKING_MANAGE_SECRET = env.BOOKING_MANAGE_SECRET;
+  };
   const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
+    applyEnv();
     server.middlewares.use("/api/appointment-ics", async (req, res) => {
       if (req.method !== "GET") {
         res.statusCode = 405;
@@ -248,7 +253,7 @@ export default defineConfig(({ mode }) => {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), signatureBookingDevMiddleware(), appointmentDevMiddleware(), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
+  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), signatureBookingDevMiddleware(), appointmentDevMiddleware(env), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
