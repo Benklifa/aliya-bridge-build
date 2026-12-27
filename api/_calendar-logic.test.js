@@ -42,14 +42,15 @@ describe("consultation availability", () => {
     assert.equal(calendarCredentialsStatus({}).ready, false);
   });
 
-  it("returns no reservable slots when calendar credentials are missing", async () => {
+  it("still lists offered slots when calendar credentials are missing", async () => {
     const result = await listAvailableSlots({
       visitorTimeZone: "America/New_York",
       now: new Date("2026-12-23T12:00:00.000Z"),
       env: {},
     });
     assert.equal(result.calendarReady, false);
-    assert.deepEqual(result.slots, []);
+    assert.ok(result.slots.length > 0);
+    assert.match(result.slots[0].visitorLabel, /AM|PM/);
   });
 
   it("does not fall back to a default time zone when none is entered", async () => {

@@ -200,7 +200,7 @@ export async function listAvailableSlots({
       calendarReady: false,
       zoomReady: zoomStatus.ready,
       reason: status.reason,
-      slots: [],
+      slots: offered,
     };
   }
   if (offered.length === 0) {

@@ -22,6 +22,7 @@ const SignatureBook = () => {
   const [inPersonPreference, setInPersonPreference] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const topicWords = topic.trim() ? topic.trim().split(/\s+/).filter(Boolean).length : 0;
   const [done, setDone] = useState(false);
   const [zoomJoinUrl, setZoomJoinUrl] = useState("");
 
@@ -188,6 +189,9 @@ const SignatureBook = () => {
                     onChange={(e) => setTopic(e.target.value)}
                     className={inputClass}
                   />
+                  {topicWords > 5 && (
+                    <p className="text-sm text-red-700 mt-2">Please enter a meeting topic of 1 to 5 words.</p>
+                  )}
                 </div>
                 <ConsultationPicker timeZone={timeZone} selectedSlot={slotStart} onSelectSlot={setSlotStart} />
                 <InPersonPreference
