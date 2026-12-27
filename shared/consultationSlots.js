@@ -77,9 +77,9 @@ function dayKeyInZone(date, timeZone) {
 
 export function consultationDayLabel(dayKey, timeZone) {
   const [year, month, day] = dayKey.split("-").map(Number);
-  const noon = zonedLocalToUtc(year, month, day, 12, 0, CONSULTATION_TIME_ZONE);
+  const noon = zonedLocalToUtc(year, month, day, 12, 0, timeZone || CONSULTATION_TIME_ZONE);
   return new Intl.DateTimeFormat("en-US", {
-    timeZone,
+    timeZone: timeZone || CONSULTATION_TIME_ZONE,
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -108,11 +108,13 @@ export function listConsultationSlots({
       const minute = minutes % 60;
       const start = zonedLocalToUtc(day.year, day.month, day.day, hour, minute, CONSULTATION_TIME_ZONE);
       if (start.getTime() <= now.getTime()) continue;
+      const displayZone = visitorTimeZone || CONSULTATION_TIME_ZONE;
       slots.push({
         start: start.toISOString(),
         israelLabel: formatSlot(start, CONSULTATION_TIME_ZONE),
-        visitorLabel: formatSlot(start, visitorTimeZone || CONSULTATION_TIME_ZONE),
-        dayKey: dayKeyInZone(start, CONSULTATION_TIME_ZONE),
+        visitorLabel: formatSlot(start, displayZone),
+        dayKey: dayKeyInZone(start, displayZone),
+        israelDayKey: dayKeyInZone(start, CONSULTATION_TIME_ZONE),
       });
     }
   }

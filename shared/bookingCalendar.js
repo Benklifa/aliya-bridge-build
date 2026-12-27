@@ -1,5 +1,5 @@
-// Draft calendar owner for new consultation events. This is not a published
-// decision. michael@ was proposed earlier, with lisa@ as a co-host.
+// Website consultation events stay on the existing draft owner calendar.
+// Signature bookings go to the host named in the link.
 export const BOOKING_CALENDAR_OWNER = "michael@aliyafinancial.com";
 export const BOOKING_COHOST = "lisa@aliyafinancial.com";
 export const BUSY_CALENDARS = [

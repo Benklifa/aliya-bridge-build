@@ -62,6 +62,40 @@ const inquiryDevMiddleware = (env: Record<string, string>): Plugin => {
   };
 };
 
+const signatureBookingDevMiddleware = (): Plugin => {
+  const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
+    server.middlewares.use("/api/signature-booking", async (req, res) => {
+      res.setHeader("Content-Type", "application/json");
+      if (req.method !== "POST") {
+        res.statusCode = 405;
+        res.end(JSON.stringify({ error: "Method not allowed" }));
+        return;
+      }
+      try {
+        const { parseJsonBody } = await import("./api/_inquiry-logic.js");
+        const { submitSignatureBooking } = await import("./api/_signature-logic.js");
+        const raw = await readRequestBody(req);
+        const result = await submitSignatureBooking({ body: parseJsonBody(raw) });
+        res.statusCode = result.status;
+        res.end(JSON.stringify(result.json));
+      } catch (error) {
+        console.error("Signature booking dev middleware error:", error);
+        res.statusCode = 400;
+        res.end(JSON.stringify({ error: "Invalid request body" }));
+      }
+    });
+  };
+  return {
+    name: "signature-booking-dev-middleware",
+    configureServer(server) {
+      attach(server);
+    },
+    configurePreviewServer(server) {
+      attach(server);
+    },
+  };
+};
+
 const availabilityDevMiddleware = (): Plugin => {
   const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
     server.middlewares.use("/api/availability", async (req, res) => {
@@ -74,7 +108,7 @@ const availabilityDevMiddleware = (): Plugin => {
       try {
         const { listAvailableSlots } = await import("./api/_calendar-logic.js");
         const url = new URL(req.url || "", "http://localhost");
-        const timeZone = url.searchParams.get("timeZone") || "America/New_York";
+        const timeZone = url.searchParams.get("timeZone") || "";
         const result = await listAvailableSlots({ visitorTimeZone: timeZone });
         res.statusCode = 200;
         res.end(JSON.stringify(result));
@@ -148,7 +182,7 @@ export default defineConfig(({ mode }) => {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
+  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), signatureBookingDevMiddleware(), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

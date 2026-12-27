@@ -1,5 +1,5 @@
 import Layout from "@/components/Layout";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import SharedInquiryForm from "@/components/SharedInquiryForm";
 
 const Contact = () => {
@@ -13,7 +13,7 @@ const Contact = () => {
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              Send an inquiry, or pick a time for a free consultation.
+              Send an inquiry, or fill out the form and pick a date and time for a free consultation.
             </p>
             <p className="text-sm text-white/70 italic mt-4">
               Information provided will be used only to respond to your inquiry. Submission does not establish an advisory relationship.
@@ -24,7 +24,7 @@ const Contact = () => {
 
       <div className="pt-10 pb-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="max-w-3xl mx-auto space-y-12">
             <div className="cta-panel shadow-lg p-8">
               <SharedInquiryForm idPrefix="contact" formSource="Contact" heading="Get in Touch" />
             </div>
@@ -59,13 +59,6 @@ const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start space-x-4">
-                    <MapPin size={24} className="text-gold-600 mt-1" />
-                    <div>
-                      <h4 className="font-semibold text-primary mb-2">Location</h4>
-                      <p className="text-primary">Highland Park, NJ (USA)</p>
-                    </div>
-                  </div>
                 </div>
               </div>
 

@@ -1,11 +1,10 @@
+import { listSupportedTimeZones } from "../../shared/timeZones.js";
 import {
-  MEETING_PREFERENCES,
-  OFFICE_LOCATION,
-  resolvedMeetingPreference,
-  visitorMatchesOfficeLocation,
-} from "../../shared/officeLocation.js";
+  IN_PERSON_QUESTION,
+  IN_PERSON_YES_MESSAGE,
+} from "../../shared/meetingRequest.js";
 
-export { MEETING_PREFERENCES, OFFICE_LOCATION, resolvedMeetingPreference, visitorMatchesOfficeLocation };
+export { IN_PERSON_QUESTION, IN_PERSON_YES_MESSAGE };
 
 export const PREFERRED_CONTACT_METHODS = ["Email", "Phone", "WhatsApp", "Text"] as const;
 
@@ -36,27 +35,8 @@ export const REFERRAL_SOURCES = [
   "Other",
 ];
 
-const COMMON_TIME_ZONES = [
-  "America/New_York",
-  "America/Chicago",
-  "America/Denver",
-  "America/Los_Angeles",
-  "America/Phoenix",
-  "Asia/Jerusalem",
-  "Europe/London",
-  "UTC",
-];
-
-export function detectedTimeZone() {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York";
-  } catch {
-    return "America/New_York";
-  }
-}
-
-export function timeZoneOptions(detected = detectedTimeZone()) {
-  return [detected, ...COMMON_TIME_ZONES.filter((zone) => zone !== detected)];
+export function timeZoneOptions() {
+  return listSupportedTimeZones();
 }
 
 export type InquiryFormValues = {
@@ -67,11 +47,11 @@ export type InquiryFormValues = {
   preferredContactMethod: string;
   location: string;
   timeZone: string;
-  meetingPreference: string;
-  countryState: string;
+  inPersonPreference: string;
   topic: string;
   referralSource: string;
   message: string;
+  slotStart: string;
 };
 
 export const emptyInquiryForm = (defaults: Partial<InquiryFormValues> = {}): InquiryFormValues => ({
@@ -81,13 +61,13 @@ export const emptyInquiryForm = (defaults: Partial<InquiryFormValues> = {}): Inq
   whatsapp: "",
   preferredContactMethod: "",
   location: "",
-  timeZone: detectedTimeZone(),
-  meetingPreference: "",
-  countryState: "",
+  timeZone: "",
+  inPersonPreference: "",
   topic: "",
   referralSource: "",
   message: "",
+  slotStart: "",
   ...defaults,
 });
 
-export const PICK_TIME_LABEL = "Pick a time for your free consultation";
+export const PICK_TIME_LABEL = "Reserve this consultation time";

@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const timeZone = typeof req.query?.timeZone === "string" ? req.query.timeZone : "America/New_York";
+    const timeZone = typeof req.query?.timeZone === "string" ? req.query.timeZone.trim() : "";
     const result = await listAvailableSlots({ visitorTimeZone: timeZone });
     return res.status(200).json(result);
   } catch (error) {

@@ -25,6 +25,19 @@ describe("consultation availability", () => {
     assert.equal(slots.some((slot) => /Fri|Sat/.test(slot.israelLabel)), false);
   });
 
+  it("shows Israel availability slots in the entered New York time zone", () => {
+    const slots = listConsultationSlots({
+      visitorTimeZone: "America/New_York",
+      now: new Date("2026-12-23T12:00:00.000Z"),
+      days: 3,
+    });
+    const morning = slots.find((slot) => slot.start === "2026-12-24T08:00:00.000Z");
+    assert.ok(morning);
+    assert.match(morning.israelLabel, /10:00 AM/);
+    assert.match(morning.visitorLabel, /3:00 AM/);
+    assert.equal(morning.dayKey, "2026-12-24");
+  });
+
   it("reports that calendar credentials are missing", () => {
     assert.equal(calendarCredentialsStatus({}).ready, false);
   });
@@ -39,6 +52,17 @@ describe("consultation availability", () => {
     assert.deepEqual(result.slots, []);
   });
 
+  it("does not fall back to a default time zone when none is entered", async () => {
+    const result = await listAvailableSlots({
+      visitorTimeZone: "",
+      now: new Date("2026-12-23T12:00:00.000Z"),
+      env: {},
+    });
+    assert.equal(result.calendarReady, false);
+    assert.deepEqual(result.slots, []);
+    assert.match(result.reason, /time zone/i);
+  });
+
   it("refuses to reserve a slot when calendar credentials are missing", async () => {
     const result = await reserveConsultationSlot({
       slotStart: "2026-12-24T09:00:00.000Z",
@@ -50,5 +74,23 @@ describe("consultation availability", () => {
     });
     assert.equal(result.ok, false);
     assert.equal(result.status, 503);
+  });
+
+  it("refuses to reserve a slot when Zoom credentials are missing", async () => {
+    const result = await reserveConsultationSlot({
+      slotStart: "2026-12-24T08:00:00.000Z",
+      visitorTimeZone: "America/New_York",
+      name: "Test Visitor",
+      email: "visitor@example.com",
+      now: new Date("2026-12-23T12:00:00.000Z"),
+      env: {
+        GOOGLE_CALENDAR_CLIENT_ID: "id",
+        GOOGLE_CALENDAR_CLIENT_SECRET: "secret",
+        GOOGLE_CALENDAR_REFRESH_TOKEN: "refresh",
+      },
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.status, 503);
+    assert.match(result.error, /Zoom/);
   });
 });

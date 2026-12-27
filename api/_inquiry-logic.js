@@ -2,12 +2,8 @@
 // the inquiry in the Aliya Financial CRM. The CRM ingest key stays on the
 // server. A CRM failure never changes the visitor-facing Formspree result.
 
-import {
-  DEFAULT_MEETING_PREFERENCE,
-  MEETING_PREFERENCES,
-  resolvedMeetingPreference,
-  visitorMatchesOfficeLocation,
-} from "../shared/officeLocation.js";
+import { parseInPersonPreference } from "../shared/meetingRequest.js";
+import { isValidTimeZone } from "../shared/timeZones.js";
 import { reserveConsultationSlot } from "./_calendar-logic.js";
 
 const DEFAULT_FORMSPREE_ENDPOINT = "https://formspree.io/f/mjgkwkaz";
@@ -44,9 +40,11 @@ const FORMSPREE_FIELDS = [
   "location",
   "timeZone",
   "meetingPreference",
+  "inPersonPreference",
   "preferredTime",
   "slotStart",
   "calendarEventId",
+  "zoomJoinUrl",
   "action",
   "countryState",
   "topic",
@@ -119,7 +117,9 @@ function inquirySummary(payload, formName) {
     payload.action ? `Action: ${payload.action}` : "",
     payload.preferredTime ? `Preferred time: ${payload.preferredTime}` : "",
     payload.calendarEventId ? `Calendar event: ${payload.calendarEventId}` : "",
+    payload.inPersonPreference ? `In-person requested: ${payload.inPersonPreference}` : "",
     payload.meetingPreference ? `Meeting preference: ${payload.meetingPreference}` : "",
+    payload.zoomJoinUrl ? `Zoom: ${payload.zoomJoinUrl}` : "",
     payload.countryState ? `Country/State: ${payload.countryState}` : "",
     payload.livesNow ? `Lives now: ${payload.livesNow}` : "",
     payload.referralSource ? `Heard about us: ${payload.referralSource}` : "",
@@ -307,7 +307,9 @@ function inquiryEmailRows(payload, formName) {
     ["Action", payload.action],
     ["Preferred time", payload.preferredTime],
     ["Calendar event", payload.calendarEventId],
+    ["In-person requested", payload.inPersonPreference],
     ["Meeting preference", payload.meetingPreference],
+    ["Zoom", payload.zoomJoinUrl],
     ["Country/State", payload.countryState],
     ["Topic", payload.topic],
     ["Heard about us", payload.referralSource],
@@ -394,25 +396,24 @@ function validateSharedContactFields(body, formName) {
   }
   if (!location) return "Please provide your current location";
   if (!timeZone) return "Please provide your time zone";
-  if (inquiryAction(body) === "booking" && visitorMatchesOfficeLocation(location, timeZone)) {
-    const meetingPreference = trimField(body?.meetingPreference, 40);
-    if (!MEETING_PREFERENCES.includes(meetingPreference)) {
-      return "Please choose a meeting preference";
-    }
+  if (!isValidTimeZone(timeZone)) return "Please choose the time zone for the meeting";
+  if (inquiryAction(body) === "booking" && !parseInPersonPreference(body?.inPersonPreference)) {
+    return "Please say whether you would prefer an in-person meeting if possible";
   }
   return null;
 }
 
 function withMeetingPreference(body) {
   if (inquiryAction(body) !== "booking") {
-    const { meetingPreference, preferredTime, ...rest } = body || {};
+    const { meetingPreference, preferredTime, inPersonPreference, ...rest } = body || {};
     return { ...rest, action: "inquiry" };
   }
-  const meetingPreference = resolvedMeetingPreference(body?.location, body?.timeZone, body?.meetingPreference);
+  const inPersonPreference = parseInPersonPreference(body?.inPersonPreference);
   return {
     ...body,
     action: "booking",
-    meetingPreference: meetingPreference || DEFAULT_MEETING_PREFERENCE,
+    inPersonPreference,
+    meetingPreference: inPersonPreference === "yes" ? "In-person requested" : "Zoom",
   };
 }
 
@@ -424,6 +425,7 @@ export async function submitInquiry({
   sendMail,
   now,
   calendarClient,
+  zoomClient,
 }) {
   const name = trimField(body?.name, 200);
   const email = trimField(body?.email, 200).toLowerCase();
@@ -449,10 +451,13 @@ export async function submitInquiry({
       name,
       email,
       meetingPreference: bookingBody.meetingPreference,
+      inPersonPreference: bookingBody.inPersonPreference,
+      topic: trimField(body?.topic, 200),
       now: now ? now() : new Date(),
       env,
       fetchImpl,
       calendarClient,
+      zoomClient,
     });
     if (!reservation.ok) {
       return { status: reservation.status, json: { error: reservation.error } };
@@ -462,6 +467,7 @@ export async function submitInquiry({
       slotStart: reservation.slot.start,
       preferredTime: `${reservation.slot.visitorLabel} (${trimField(body?.timeZone, 80)}); Israel time ${reservation.slot.israelLabel}`,
       calendarEventId: reservation.eventId,
+      zoomJoinUrl: reservation.zoomJoinUrl || "",
     };
   }
   const payload = buildFormspreePayload({ ...bookingBody, name, email }, submissionId);
@@ -510,7 +516,14 @@ export async function submitInquiry({
     console.error("Lisa inquiry email failed:", error);
   }
 
-  return { status: 200, json: { ok: true } };
+  return {
+    status: 200,
+    json: {
+      ok: true,
+      zoomJoinUrl: bookingBody.zoomJoinUrl || "",
+      inPersonPreference: bookingBody.inPersonPreference || "",
+    },
+  };
 }
 
 export function parseJsonBody(raw) {

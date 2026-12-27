@@ -121,7 +121,7 @@ const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProp
       </div>
       <div>
         <label htmlFor={`${idPrefix}-timezone`} className="block text-sm font-medium text-black mb-2">
-          Time zone *
+          Time zone for the meeting *
         </label>
         <select
           id={`${idPrefix}-timezone`}
@@ -131,28 +131,14 @@ const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProp
           onChange={onChange}
           className={`${inputClass} bg-white`}
         >
-          {timeZoneOptions(values.timeZone).map((zone) => (
+          <option value="">Select a time zone...</option>
+          {timeZoneOptions().map((zone) => (
             <option key={zone} value={zone}>
               {zone}
             </option>
           ))}
         </select>
       </div>
-    </div>
-
-    <div>
-      <label htmlFor={`${idPrefix}-country`} className="block text-sm font-medium text-black mb-2">
-        Country/State
-      </label>
-      <input
-        id={`${idPrefix}-country`}
-        name="countryState"
-        type="text"
-        value={values.countryState}
-        onChange={onChange}
-        placeholder="e.g., New York, USA"
-        className={inputClass}
-      />
     </div>
 
     <div>

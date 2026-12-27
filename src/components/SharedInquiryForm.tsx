@@ -1,21 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, CheckCircle, Send } from "lucide-react";
+import ConsultationPicker from "@/components/ConsultationPicker";
+import InPersonPreference from "@/components/InPersonPreference";
 import InquiryFormFields from "@/components/InquiryFormFields";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 import { useToast } from "@/hooks/use-toast";
-import {
-  consultationDayLabel,
-  CONSULTATION_TIME_ZONE,
-  type ConsultationSlot,
-} from "@/lib/consultationSlots";
-import {
-  emptyInquiryForm,
-  MEETING_PREFERENCES,
-  PICK_TIME_LABEL,
-  resolvedMeetingPreference,
-  visitorMatchesOfficeLocation,
-} from "@/lib/inquiryFields";
+import { emptyInquiryForm, PICK_TIME_LABEL } from "@/lib/inquiryFields";
 import { trackEvent } from "@/lib/metaPixel";
 import { submitInquiry } from "@/lib/submitInquiry";
 import { getUtm } from "@/lib/utm";
@@ -29,8 +20,6 @@ type SharedInquiryFormProps = {
   consentNote?: string;
 };
 
-type Step = "form" | "meeting" | "calendar" | "done";
-
 const SharedInquiryForm = ({
   idPrefix,
   formSource,
@@ -42,52 +31,18 @@ const SharedInquiryForm = ({
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const [formData, setFormData] = useState(() => emptyInquiryForm({ topic: defaultTopic }));
-  const [step, setStep] = useState<Step>("form");
+  const [done, setDone] = useState(false);
+  const [doneBooking, setDoneBooking] = useState(false);
+  const [zoomJoinUrl, setZoomJoinUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selectedDay, setSelectedDay] = useState("");
-  const [selectedSlot, setSelectedSlot] = useState("");
-  const [slots, setSlots] = useState<ConsultationSlot[]>([]);
-  const [calendarReady, setCalendarReady] = useState(false);
-  const [calendarMessage, setCalendarMessage] = useState("");
-  const [loadingSlots, setLoadingSlots] = useState(false);
-
-  const days = useMemo(() => [...new Set(slots.map((slot) => slot.dayKey))], [slots]);
-  const daySlots = slots.filter((slot) => slot.dayKey === (selectedDay || days[0]));
-
-  useEffect(() => {
-    if (step !== "calendar") return;
-    let cancelled = false;
-    setLoadingSlots(true);
-    setCalendarMessage("");
-    fetch(`/api/availability?timeZone=${encodeURIComponent(formData.timeZone)}`)
-      .then(async (response) => {
-        const data = await response.json().catch(() => ({}));
-        if (cancelled) return;
-        setCalendarReady(Boolean(data.calendarReady));
-        setSlots(Array.isArray(data.slots) ? data.slots : []);
-        if (!data.calendarReady) {
-          setCalendarMessage("Live calendar reservation is not connected yet. A time cannot be reserved until the firm calendar credentials are added.");
-        } else if (!Array.isArray(data.slots) || data.slots.length === 0) {
-          setCalendarMessage("No open consultation times are available right now.");
-        }
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setCalendarReady(false);
-        setSlots([]);
-        setCalendarMessage("Calendar availability could not be checked. Please try again.");
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingSlots(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [step, formData.timeZone]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "timeZone" ? { slotStart: "" } : {}),
+    }));
   };
 
   const payloadBase = (action: "inquiry" | "booking", extra: Record<string, string> = {}) => ({
@@ -98,7 +53,6 @@ const SharedInquiryForm = ({
     preferredContactMethod: formData.preferredContactMethod,
     location: formData.location,
     timeZone: formData.timeZone,
-    countryState: formData.countryState,
     topic: formData.topic,
     referralSource: formData.referralSource,
     message: formData.message,
@@ -118,12 +72,14 @@ const SharedInquiryForm = ({
     setIsSubmitting(true);
     try {
       const response = await submitInquiry(payloadBase(action, extra));
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
         throw new Error(typeof data.error === "string" ? data.error : "Form submission failed");
       }
       trackEvent(action === "booking" ? "Schedule" : "Lead", { content_name: formSource });
-      setStep("done");
+      setDone(true);
+      setDoneBooking(action === "booking");
+      setZoomJoinUrl(typeof data.zoomJoinUrl === "string" ? data.zoomJoinUrl : "");
       setFormData(emptyInquiryForm({ topic: defaultTopic }));
       toast({
         title: action === "booking" ? "Consultation reserved" : "Message sent",
@@ -147,169 +103,59 @@ const SharedInquiryForm = ({
     await send("inquiry");
   };
 
-  const startBookingPath = () => {
+  const reserveConsultation = async () => {
     if (!formRef.current?.reportValidity()) return;
-    if (visitorMatchesOfficeLocation(formData.location, formData.timeZone)) {
-      setStep("meeting");
-      return;
-    }
-    setSelectedDay("");
-    setSelectedSlot("");
-    setStep("calendar");
-  };
-
-  const continueFromMeeting = () => {
-    if (!formData.meetingPreference) {
+    if (!formData.slotStart) {
       toast({
-        title: "Meeting preference needed",
-        description: "Please choose In person or Zoom.",
+        title: "Choose a time",
+        description: "Please pick a date and time on the calendar.",
         variant: "destructive",
       });
       return;
     }
-    setSelectedDay("");
-    setSelectedSlot("");
-    setStep("calendar");
-  };
-
-  const confirmPreferredTime = async () => {
-    const slot = slots.find((item) => item.start === selectedSlot);
-    if (!calendarReady || !slot) {
+    if (!formData.inPersonPreference) {
       toast({
-        title: "Choose a time",
-        description: calendarReady ? "Please pick a day and time." : "Calendar reservation is not connected yet.",
+        title: "In-person preference needed",
+        description: "Please say whether you would prefer an in-person meeting if possible.",
         variant: "destructive",
       });
       return;
     }
     await send("booking", {
-      meetingPreference: resolvedMeetingPreference(formData.location, formData.timeZone, formData.meetingPreference),
-      slotStart: slot.start,
-      preferredTime: `${slot.visitorLabel} (${formData.timeZone}); Israel time ${slot.israelLabel}`,
+      inPersonPreference: formData.inPersonPreference,
+      slotStart: formData.slotStart,
     });
   };
 
-  if (step === "done") {
+  if (done) {
     return (
       <div className="text-center">
         <CheckCircle size={48} className="text-teal mx-auto mb-4" />
         <h2 className="font-serif text-2xl font-bold text-primary mb-2">Thank you</h2>
-        <p className="text-primary/80 mb-6">
-          Your request has been received. We will be in touch shortly.
+        <p className="text-primary/80 mb-4">
+          {doneBooking
+            ? "Your consultation time is reserved. A Zoom link will be included with the meeting details."
+            : "Your request has been received. We will be in touch shortly."}
         </p>
+        {doneBooking && zoomJoinUrl && (
+          <p className="text-sm text-primary mb-6">
+            Zoom:{" "}
+            <a href={zoomJoinUrl} className="underline underline-offset-2">
+              {zoomJoinUrl}
+            </a>
+          </p>
+        )}
         <button
           type="button"
-          onClick={() => setStep("form")}
+          onClick={() => {
+            setDone(false);
+            setDoneBooking(false);
+            setZoomJoinUrl("");
+          }}
           className="btn-gold px-6 py-3 rounded-md font-semibold"
         >
           Send another message
         </button>
-      </div>
-    );
-  }
-
-  if (step === "meeting") {
-    return (
-      <div className="space-y-6">
-        <h2 className="font-serif text-2xl font-bold text-primary">Meeting preference</h2>
-        <p className="text-sm text-primary/80">
-          Your current location matches our office, so please choose how you would like to meet.
-        </p>
-        <select
-          id={`${idPrefix}-meeting`}
-          name="meetingPreference"
-          required
-          value={formData.meetingPreference}
-          onChange={handleInputChange}
-          className="w-full px-4 py-3 border border-input rounded-md bg-white focus:ring-2 focus:ring-accent focus:border-accent"
-        >
-          <option value="">Select one...</option>
-          {MEETING_PREFERENCES.map((preference) => (
-            <option key={preference} value={preference}>
-              {preference}
-            </option>
-          ))}
-        </select>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button type="button" onClick={() => setStep("form")} className="btn-primary px-4 py-3 rounded-md">
-            Back
-          </button>
-          <button type="button" onClick={continueFromMeeting} className="btn-gold px-4 py-3 rounded-md font-semibold">
-            Continue to calendar
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (step === "calendar") {
-    const activeDay = selectedDay || days[0] || "";
-    return (
-      <div className="space-y-5">
-        <h2 className="font-serif text-2xl font-bold text-primary">Choose a day and time</h2>
-        <p className="text-sm text-primary/80">
-          Consultations are offered Sunday through Thursday, 10:00 AM to 9:00 PM Israel time, with at least 30 minutes between meetings. Times below are shown in your time zone ({formData.timeZone}).
-        </p>
-        {loadingSlots && <p className="text-sm text-primary/80">Checking available times...</p>}
-        {calendarMessage && (
-          <p className="text-sm text-primary bg-[hsl(37.5_26.7%_94.1%)] border border-gold-500/40 rounded-md p-3">
-            {calendarMessage}
-          </p>
-        )}
-        <div className="flex flex-wrap gap-2">
-          {days.map((day) => (
-            <button
-              key={day}
-              type="button"
-              onClick={() => {
-                setSelectedDay(day);
-                setSelectedSlot("");
-              }}
-              className={`px-3 py-2 rounded-md text-sm border ${
-                activeDay === day ? "bg-primary text-white border-primary" : "bg-white text-primary border-input"
-              }`}
-            >
-              {consultationDayLabel(day, formData.timeZone)}
-            </button>
-          ))}
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {daySlots.map((slot) => {
-            const value = slot.start;
-            return (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setSelectedSlot(value)}
-                className={`px-3 py-2 rounded-md text-sm border text-left ${
-                  selectedSlot === value ? "bg-gold-500 text-primary border-gold-500" : "bg-white text-primary border-input"
-                }`}
-              >
-                <span className="block font-medium">{slot.visitorLabel}</span>
-                {formData.timeZone !== CONSULTATION_TIME_ZONE && (
-                  <span className="block text-xs opacity-80">Israel time: {slot.israelLabel}</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            type="button"
-            onClick={() => setStep(visitorMatchesOfficeLocation(formData.location, formData.timeZone) ? "meeting" : "form")}
-            className="btn-primary px-4 py-3 rounded-md"
-          >
-            Back
-          </button>
-          <button
-            type="button"
-            disabled={isSubmitting || !calendarReady}
-            onClick={confirmPreferredTime}
-            className="btn-gold px-4 py-3 rounded-md font-semibold disabled:opacity-50"
-          >
-            {isSubmitting ? "Reserving..." : "Reserve this time"}
-          </button>
-        </div>
       </div>
     );
   }
@@ -321,6 +167,16 @@ const SharedInquiryForm = ({
       <form ref={formRef} onSubmit={handleInquirySubmit} className="space-y-6">
         <UtmHiddenFields />
         <InquiryFormFields idPrefix={idPrefix} values={formData} onChange={handleInputChange} />
+        <ConsultationPicker
+          timeZone={formData.timeZone}
+          selectedSlot={formData.slotStart}
+          onSelectSlot={(slotStart) => setFormData((prev) => ({ ...prev, slotStart }))}
+        />
+        <InPersonPreference
+          idPrefix={idPrefix}
+          value={formData.inPersonPreference}
+          onChange={(inPersonPreference) => setFormData((prev) => ({ ...prev, inPersonPreference }))}
+        />
         <p className="text-xs text-muted-foreground leading-snug">
           By submitting this form, you agree that Aliya Financial may contact you by email, phone, or text about your inquiry. Message and data rates may apply. Reply STOP to opt out of texts. See our{" "}
           <Link to="/privacy#website" className="underline hover:text-accent">Privacy Policy</Link>. Submitting this form does not establish an advisory relationship.
@@ -343,7 +199,7 @@ const SharedInquiryForm = ({
         <button
           type="button"
           disabled={isSubmitting}
-          onClick={startBookingPath}
+          onClick={reserveConsultation}
           className="w-full btn-gold flex items-center justify-center space-x-2 disabled:opacity-50 px-4 py-3 rounded-md font-semibold"
         >
           <Calendar size={20} />

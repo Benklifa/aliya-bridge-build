@@ -15,6 +15,8 @@ import {
   slotConflictsWithBusy,
   slotWindow,
 } from "../shared/consultationSlots.js";
+import { isValidTimeZone } from "../shared/timeZones.js";
+import { createZoomMeeting, deleteZoomMeeting, zoomCredentialsStatus } from "./_zoom-logic.js";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const CALENDAR_SCOPE = "https://www.googleapis.com/auth/calendar";
@@ -179,20 +181,30 @@ export async function listAvailableSlots({
   fetchImpl = fetch,
   calendarClient,
 }) {
+  if (!isValidTimeZone(visitorTimeZone)) {
+    return {
+      calendarReady: false,
+      zoomReady: false,
+      reason: "Please choose the time zone for the meeting",
+      slots: [],
+    };
+  }
   const offered = listConsultationSlots({ visitorTimeZone, now });
   if (calendarClient?.listAvailableSlots) {
     return calendarClient.listAvailableSlots({ visitorTimeZone, now, offered });
   }
   const status = calendarCredentialsStatus(env);
+  const zoomStatus = zoomCredentialsStatus(env);
   if (!status.ready) {
     return {
       calendarReady: false,
+      zoomReady: zoomStatus.ready,
       reason: status.reason,
       slots: [],
     };
   }
   if (offered.length === 0) {
-    return { calendarReady: true, slots: [] };
+    return { calendarReady: true, zoomReady: zoomStatus.ready, slots: [] };
   }
   const busy = await fetchBusyIntervals({
     timeMin: slotWindow(offered[0].start).busyFrom.toISOString(),
@@ -202,6 +214,7 @@ export async function listAvailableSlots({
   });
   return {
     calendarReady: true,
+    zoomReady: zoomStatus.ready,
     slots: offered.filter((slot) => !slotConflictsWithBusy(slot.start, busy)),
   };
 }
@@ -216,10 +229,16 @@ export async function reserveConsultationSlot({
   name,
   email,
   meetingPreference,
+  inPersonPreference,
+  topic,
+  calendarOwner = BOOKING_CALENDAR_OWNER,
+  cohost = BOOKING_COHOST,
+  summary,
   now = new Date(),
   env = process.env,
   fetchImpl = fetch,
   calendarClient,
+  zoomClient,
 }) {
   if (calendarClient?.reserveConsultationSlot) {
     return calendarClient.reserveConsultationSlot({
@@ -228,6 +247,11 @@ export async function reserveConsultationSlot({
       name,
       email,
       meetingPreference,
+      inPersonPreference,
+      topic,
+      calendarOwner,
+      cohost,
+      summary,
       now,
     });
   }
@@ -235,6 +259,13 @@ export async function reserveConsultationSlot({
   const status = calendarCredentialsStatus(env);
   if (!status.ready) {
     return { ok: false, status: 503, error: "Calendar reservation is not connected yet" };
+  }
+  const zoomStatus = zoomCredentialsStatus(env);
+  if (!zoomStatus.ready && !zoomClient) {
+    return { ok: false, status: 503, error: "Zoom meeting creation is not connected yet" };
+  }
+  if (!isValidTimeZone(visitorTimeZone)) {
+    return { ok: false, status: 400, error: "Please choose the time zone for the meeting" };
   }
 
   const slot = findOfferedSlot(slotStart, { visitorTimeZone, now });
@@ -253,37 +284,55 @@ export async function reserveConsultationSlot({
     return { ok: false, status: 409, error: "That time is no longer available" };
   }
 
+  const zoom = await createZoomMeeting({
+    topic: summary || topic || "Aliya Financial meeting",
+    startIso: window.start.toISOString(),
+    durationMinutes: CONSULTATION_DURATION_MINUTES,
+    hostUser: calendarOwner,
+    env,
+    fetchImpl,
+    zoomClient,
+  });
+  if (!zoom.ok) {
+    return { ok: false, status: zoom.status, error: zoom.error };
+  }
+
   const token = await getCalendarAccessToken(env, fetchImpl);
   const end = new Date(window.start.getTime() + CONSULTATION_DURATION_MINUTES * 60 * 1000);
+  const attendees = [{ email }];
+  if (cohost && cohost !== calendarOwner) attendees.push({ email: cohost });
   const { response, data } = await calendarFetch(
     fetchImpl,
     token,
-    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(BOOKING_CALENDAR_OWNER)}/events?sendUpdates=all`,
+    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarOwner)}/events?sendUpdates=all`,
     {
       method: "POST",
       body: JSON.stringify({
         id: eventIdForSlot(slot.start),
-        summary: "Free consultation with Aliya Financial",
+        summary: summary || "Free consultation with Aliya Financial",
+        location: zoom.joinUrl,
         description: [
           `Visitor: ${name}`,
           `Email: ${email}`,
+          topic ? `Topic: ${topic}` : "",
+          inPersonPreference ? `In-person requested: ${inPersonPreference}` : "",
           meetingPreference ? `Meeting preference: ${meetingPreference}` : "",
           `Visitor time zone: ${visitorTimeZone}`,
+          `Zoom: ${zoom.joinUrl}`,
         ].filter(Boolean).join("\n"),
         start: { dateTime: window.start.toISOString(), timeZone: CONSULTATION_TIME_ZONE },
         end: { dateTime: end.toISOString(), timeZone: CONSULTATION_TIME_ZONE },
-        attendees: [
-          { email },
-          { email: BOOKING_COHOST },
-        ],
+        attendees,
       }),
     },
   );
 
   if (response.status === 409) {
+    await deleteZoomMeeting({ meetingId: zoom.meetingId, env, fetchImpl, zoomClient });
     return { ok: false, status: 409, error: "That time is no longer available" };
   }
   if (!response.ok) {
+    await deleteZoomMeeting({ meetingId: zoom.meetingId, env, fetchImpl, zoomClient });
     return { ok: false, status: 502, error: "Could not reserve that consultation time" };
   }
 
@@ -291,6 +340,8 @@ export async function reserveConsultationSlot({
     ok: true,
     eventId: data.id || eventIdForSlot(slot.start),
     htmlLink: data.htmlLink || "",
+    zoomJoinUrl: zoom.joinUrl,
+    zoomMeetingId: zoom.meetingId,
     slot,
   };
 }

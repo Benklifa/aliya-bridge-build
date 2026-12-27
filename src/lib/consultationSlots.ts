@@ -9,4 +9,5 @@ export type ConsultationSlot = {
   israelLabel: string;
   visitorLabel: string;
   dayKey: string;
+  israelDayKey?: string;
 };

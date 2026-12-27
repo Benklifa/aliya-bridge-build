@@ -25,7 +25,7 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
   "/": DEFAULT_META,
   "/about": {
     title: t("About Us"),
-    description: "About Aliya Financial LLC, a cross-border investment adviser registered in New Jersey and based in Highland Park, NJ.",
+    description: "About Aliya Financial LLC, a cross-border investment adviser registered in New Jersey.",
   },
   "/services": {
     title: t("Services"),
@@ -46,6 +46,14 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
   "/book": {
     title: t("Book a Free Consultation"),
     description: "Send an inquiry or pick a time for a free consultation with Aliya Financial.",
+  },
+  "/meet/lisa": {
+    title: t("Schedule a Meeting with Lisa"),
+    description: "Pick a date and time for a meeting with Lisa at Aliya Financial.",
+  },
+  "/meet/michael": {
+    title: t("Schedule a Meeting with Michael"),
+    description: "Pick a date and time for a meeting with Michael at Aliya Financial.",
   },
   "/events": {
     title: t("Events"),

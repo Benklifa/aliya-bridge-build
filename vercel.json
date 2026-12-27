@@ -35,6 +35,14 @@
       "destination": "/book/index.html"
     },
     {
+      "source": "/meet/lisa",
+      "destination": "/meet/lisa/index.html"
+    },
+    {
+      "source": "/meet/michael",
+      "destination": "/meet/michael/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

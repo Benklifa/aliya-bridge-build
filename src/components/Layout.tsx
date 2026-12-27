@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Mail, MapPin, Menu, X, Phone } from "lucide-react";
+import { Mail, Menu, X, Phone } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import AliyaBuddy from "./AliyaBuddy";
 
@@ -248,17 +248,6 @@ const Footer = () => {
                 <Phone size={14} className="sm:w-4 sm:h-4 flex-shrink-0" />
                 <span>Israel: +972 53-238-7207</span>
               </a>
-            </div>
-          </div>
-
-          {/* Location */}
-          <div className="space-y-1.5 sm:space-y-2">
-            <h3 className="font-serif font-semibold text-base sm:text-lg text-primary">Location</h3>
-            <div className="space-y-1 text-xs sm:text-sm text-muted-foreground">
-              <div className="flex items-start space-x-2">
-                <MapPin size={14} className="sm:w-4 sm:h-4 mt-0.5 flex-shrink-0" />
-                <span>Highland Park, NJ (USA)</span>
-              </div>
             </div>
           </div>
 

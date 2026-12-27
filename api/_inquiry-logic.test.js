@@ -54,7 +54,7 @@ describe("submitInquiry", () => {
     });
 
     assert.equal(result.status, 200);
-    assert.deepEqual(result.json, { ok: true });
+    assert.equal(result.json.ok, true);
 
     const formspree = calls.find((call) => call.url.includes("formspree"));
     assert.ok(formspree);
@@ -102,7 +102,7 @@ describe("submitInquiry", () => {
     });
 
     assert.equal(result.status, 200);
-    assert.deepEqual(result.json, { ok: true });
+    assert.equal(result.json.ok, true);
   });
 
   it("does not write to the CRM when Formspree fails", async () => {
@@ -121,7 +121,6 @@ describe("submitInquiry", () => {
         preferredContactMethod: "WhatsApp",
         location: "Jerusalem, Israel",
         timeZone: "Asia/Jerusalem",
-        meetingPreference: "Zoom",
         formSource: "Aliya Plan",
       },
       env: { CRM_INGEST_API_KEY: "test-key" },
@@ -283,15 +282,15 @@ describe("submitInquiry", () => {
     assert.equal(result.status, 200);
   });
 
-  it("requires a meeting preference on the booking path when the visitor is in Jerusalem", async () => {
+  it("requires an in-person yes or no on the booking path", async () => {
     const missing = await submitInquiry({
       body: {
         name: "Test Visitor",
         email: "visitor@example.com",
         phone: "5165550100",
         preferredContactMethod: "Email",
-        location: "Jerusalem, Israel",
-        timeZone: "Asia/Jerusalem",
+        location: "New York, USA",
+        timeZone: "America/New_York",
         formSource: "Contact",
         action: "booking",
       },
@@ -315,9 +314,9 @@ describe("submitInquiry", () => {
         phone: "5165550100",
         whatsapp: "0525550100",
         preferredContactMethod: "WhatsApp",
-        location: "Israel-Jerusalem",
-        timeZone: "Asia/Jerusalem",
-        meetingPreference: "In person",
+        location: "New York, USA",
+        timeZone: "America/New_York",
+        inPersonPreference: "yes",
         slotStart: "2026-12-24T09:00:00.000Z",
         formSource: "Contact",
         action: "booking",
@@ -333,9 +332,10 @@ describe("submitInquiry", () => {
           return {
             ok: true,
             eventId: "aliya-test-event",
+            zoomJoinUrl: "https://zoom.example/j/123",
             slot: {
               start: "2026-12-24T09:00:00.000Z",
-              visitorLabel: "Thu, Dec 24, 11:00 AM",
+              visitorLabel: "Thu, Dec 24, 4:00 AM",
               israelLabel: "Thu, Dec 24, 11:00 AM",
             },
           };
@@ -343,20 +343,22 @@ describe("submitInquiry", () => {
       },
     });
     assert.equal(accepted.status, 200);
+    assert.equal(accepted.json.zoomJoinUrl, "https://zoom.example/j/123");
     const formspreeBody = JSON.parse(calls.find((call) => call.url.includes("formspree")).options.body);
-    assert.equal(formspreeBody.meetingPreference, "In person");
+    assert.equal(formspreeBody.inPersonPreference, "yes");
     assert.equal(formspreeBody.whatsapp, "0525550100");
     assert.equal(formspreeBody.action, "booking");
     const contactBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/contact")).options.body);
     assert.equal(contactBody.whatsapp, "0525550100");
-    assert.match(contactBody.notes, /Current location: Israel-Jerusalem \(Asia\/Jerusalem\)/);
+    assert.match(contactBody.notes, /Current location: New York, USA \(America\/New_York\)/);
     const interactionBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/interaction")).options.body);
-    assert.match(interactionBody.body, /Meeting preference: In person/);
+    assert.match(interactionBody.body, /In-person requested: yes/);
     assert.match(interactionBody.body, /WhatsApp: 0525550100/);
-    assert.match(interactionBody.body, /Preferred time: Thu, Dec 24, 11:00 AM/);
+    assert.match(interactionBody.body, /Preferred time: Thu, Dec 24, 4:00 AM/);
+    assert.match(interactionBody.body, /Zoom: https:\/\/zoom.example\/j\/123/);
     assert.match(sent[0].text, /WhatsApp: 0525550100/);
-    assert.match(sent[0].text, /Current location: Israel-Jerusalem/);
-    assert.match(sent[0].text, /Time zone: Asia\/Jerusalem/);
+    assert.match(sent[0].text, /Current location: New York, USA/);
+    assert.match(sent[0].text, /Time zone: America\/New_York/);
     assert.match(sent[0].text, /Calendar event: aliya-test-event/);
   });
 
@@ -370,6 +372,7 @@ describe("submitInquiry", () => {
         preferredContactMethod: "Email",
         location: "Brooklyn, NY",
         timeZone: "America/New_York",
+        inPersonPreference: "no",
         slotStart: "2026-12-24T15:00:00.000Z",
         formSource: "Contact",
         action: "booking",
@@ -394,6 +397,7 @@ describe("submitInquiry", () => {
         preferredContactMethod: "Email",
         location: "Brooklyn, NY",
         timeZone: "America/New_York",
+        inPersonPreference: "no",
         slotStart: "2026-12-24T15:00:00.000Z",
         formSource: "Contact",
         action: "booking",

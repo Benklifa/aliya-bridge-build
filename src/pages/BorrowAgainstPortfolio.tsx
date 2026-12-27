@@ -233,7 +233,7 @@ const BorrowAgainstPortfolio = () => {
       {/* 6. CTA form */}
       <div id="consultation" className="py-10 bg-primary scroll-mt-24">
         <div className="container mx-auto px-4">
-          <div className="max-w-xl mx-auto cta-panel shadow-lg p-8">
+          <div className="max-w-3xl mx-auto cta-panel shadow-lg p-8">
             <SharedInquiryForm
               idPrefix="portfolio"
               formSource={FORM_SOURCE}
