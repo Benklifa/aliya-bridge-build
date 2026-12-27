@@ -15,7 +15,7 @@ const ConsultationCta = () => (
     >
       <span className="inline-flex items-center gap-2 font-serif font-bold text-base">
         <Calendar size={18} />
-        Request a free consultation
+        Book a free consultation
       </span>
       <span className="text-xs font-medium">
         No products. No pressure. Ask us anything.
