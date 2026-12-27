@@ -96,6 +96,72 @@ const signatureBookingDevMiddleware = (): Plugin => {
   };
 };
 
+const appointmentDevMiddleware = (): Plugin => {
+  const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
+    server.middlewares.use("/api/appointment-ics", async (req, res) => {
+      if (req.method !== "GET") {
+        res.statusCode = 405;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ error: "Method not allowed" }));
+        return;
+      }
+      try {
+        const { getAppointmentIcs } = await import("./api/_appointment-logic.js");
+        const url = new URL(req.url || "", "http://localhost");
+        const result = await getAppointmentIcs({ token: url.searchParams.get("token") || "" });
+        res.statusCode = result.status;
+        res.setHeader("Content-Type", result.contentType);
+        if (result.filename) res.setHeader("Content-Disposition", `attachment; filename="${result.filename}"`);
+        res.end(result.body);
+      } catch (error) {
+        console.error("Appointment ICS dev middleware error:", error);
+        res.statusCode = 400;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ error: "Invalid request" }));
+      }
+    });
+    server.middlewares.use("/api/appointment", async (req, res) => {
+      res.setHeader("Content-Type", "application/json");
+      try {
+        const { getAppointment, changeAppointment, cancelAppointment } = await import("./api/_appointment-logic.js");
+        if (req.method === "GET") {
+          const url = new URL(req.url || "", "http://localhost");
+          const result = await getAppointment({ token: url.searchParams.get("token") || "" });
+          res.statusCode = result.status;
+          res.end(JSON.stringify(result.json));
+          return;
+        }
+        if (req.method === "POST") {
+          const { parseJsonBody } = await import("./api/_inquiry-logic.js");
+          const raw = await readRequestBody(req);
+          const body = parseJsonBody(raw);
+          const result = body?.action === "cancel"
+            ? await cancelAppointment({ body })
+            : await changeAppointment({ body });
+          res.statusCode = result.status;
+          res.end(JSON.stringify(result.json));
+          return;
+        }
+        res.statusCode = 405;
+        res.end(JSON.stringify({ error: "Method not allowed" }));
+      } catch (error) {
+        console.error("Appointment dev middleware error:", error);
+        res.statusCode = 400;
+        res.end(JSON.stringify({ error: "Invalid request" }));
+      }
+    });
+  };
+  return {
+    name: "appointment-dev-middleware",
+    configureServer(server) {
+      attach(server);
+    },
+    configurePreviewServer(server) {
+      attach(server);
+    },
+  };
+};
+
 const availabilityDevMiddleware = (): Plugin => {
   const attach = (server: { middlewares: { use: (path: string, handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>) => void } }) => {
     server.middlewares.use("/api/availability", async (req, res) => {
@@ -182,7 +248,7 @@ export default defineConfig(({ mode }) => {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), signatureBookingDevMiddleware(), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
+  plugins: [react(), marketDataDevMiddleware(), inquiryDevMiddleware(env), signatureBookingDevMiddleware(), appointmentDevMiddleware(), availabilityDevMiddleware(), metaPixelHtml(metaPixelId)],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

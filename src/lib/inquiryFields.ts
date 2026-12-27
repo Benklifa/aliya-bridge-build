@@ -8,7 +8,10 @@ export { IN_PERSON_QUESTION, IN_PERSON_YES_MESSAGE };
 
 export const PREFERRED_CONTACT_METHODS = ["Email", "Phone", "WhatsApp", "Text"] as const;
 
+export const FREE_PLAN_BOOKING_TOPIC = "Free Financial Plan";
+
 export const CONTACT_TOPICS = [
+  "Free Financial Plan",
   "Free BlueView Plan Request",
   "Event Registration",
   "Advice for Your Whole Financial Picture",

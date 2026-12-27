@@ -41,11 +41,15 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
   },
   "/contact": {
     title: t("Contact Us"),
-    description: "Contact Aliya Financial by email or phone, send an inquiry, or pick a time for a free consultation.",
+    description: "Contact Aliya Financial by email or phone, or send an inquiry.",
   },
   "/book": {
     title: t("Book a Free Consultation"),
-    description: "Send an inquiry or pick a time for a free consultation with Aliya Financial.",
+    description: "Pick a date and time for a free consultation with Aliya Financial.",
+  },
+  "/inquiry/confirmation": {
+    title: t("Inquiry Received"),
+    description: "Your inquiry to Aliya Financial has been received.",
   },
   "/meet/lisa": {
     title: t("Schedule a Meeting with Lisa"),

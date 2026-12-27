@@ -13,9 +13,10 @@ type InquiryFormFieldsProps = {
   idPrefix: string;
   values: InquiryFormValues;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
+  topicAsText?: boolean;
 };
 
-const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProps) => (
+const InquiryFormFields = ({ idPrefix, values, onChange, topicAsText = false }: InquiryFormFieldsProps) => (
   <>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
@@ -145,20 +146,31 @@ const InquiryFormFields = ({ idPrefix, values, onChange }: InquiryFormFieldsProp
       <label htmlFor={`${idPrefix}-topic`} className="block text-sm font-medium text-black mb-2">
         Topic of Interest
       </label>
-      <select
-        id={`${idPrefix}-topic`}
-        name="topic"
-        value={values.topic}
-        onChange={onChange}
-        className={`${inputClass} bg-white`}
-      >
-        <option value="">Select a topic...</option>
-        {CONTACT_TOPICS.map((topic) => (
-          <option key={topic} value={topic}>
-            {topic}
-          </option>
-        ))}
-      </select>
+      {topicAsText ? (
+        <input
+          id={`${idPrefix}-topic`}
+          name="topic"
+          type="text"
+          value={values.topic}
+          onChange={onChange}
+          className={inputClass}
+        />
+      ) : (
+        <select
+          id={`${idPrefix}-topic`}
+          name="topic"
+          value={values.topic}
+          onChange={onChange}
+          className={`${inputClass} bg-white`}
+        >
+          <option value="">Select a topic...</option>
+          {CONTACT_TOPICS.map((topic) => (
+            <option key={topic} value={topic}>
+              {topic}
+            </option>
+          ))}
+        </select>
+      )}
     </div>
 
     <div>

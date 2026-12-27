@@ -13,7 +13,7 @@ const Contact = () => {
             </h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              Send an inquiry, or fill out the form and pick a date and time for a free consultation.
+              Send an inquiry and we will get back to you.
             </p>
             <p className="text-sm text-white/70 italic mt-4">
               Information provided will be used only to respond to your inquiry. Submission does not establish an advisory relationship.

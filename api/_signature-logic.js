@@ -2,6 +2,8 @@
 // Lisa's link writes to lisa@. Michael's link writes to michael@.
 
 import { reserveConsultationSlot } from "./_calendar-logic.js";
+import { appointmentManageSecret } from "../shared/appointmentToken.js";
+import { issueManageToken } from "./_appointment-logic.js";
 import {
   normalizeMeetingTopic,
   parseInPersonPreference,
@@ -85,6 +87,24 @@ export async function submitSignatureBooking({
       zoomJoinUrl: reservation.zoomJoinUrl || "",
       slotStart: reservation.slot.start,
       preferredTime: `${reservation.slot.visitorLabel} (${timeZone})`,
+      timeZone,
+      manageToken: appointmentManageSecret(env) ? issueManageToken({
+        eventId: reservation.eventId,
+        calendarOwner: host.calendarId,
+        cohost: "",
+        slotStart: reservation.slot.start,
+        visitorLabel: reservation.slot.visitorLabel,
+        timeZone,
+        name,
+        email,
+        topic: topicResult.topic,
+        summary: `${topicResult.topic} with ${host.displayName}`,
+        inPersonPreference,
+        zoomJoinUrl: reservation.zoomJoinUrl || "",
+        zoomMeetingId: reservation.zoomMeetingId || "",
+        host: host.id,
+        cancelled: false,
+      }, env) : "",
     },
   };
 }

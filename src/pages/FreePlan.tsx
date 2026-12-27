@@ -103,7 +103,7 @@ const FreePlan = () => {
               formSource={FORM_SOURCE}
               defaultTopic="Free BlueView Plan Request"
               heading="Tell us how to reach you"
-              intro="Request your free BlueView plan, send an inquiry, or pick a time for a free consultation."
+              intro="Request your free BlueView plan or send an inquiry."
             />
             <p className="text-xs text-muted-foreground text-center leading-snug [text-wrap:balance] mt-4">
               A limited-time offer, December 17 through December 31, 2026.{" \u00A0"}No obligation to open an advisory account with us or to buy anything.{" \u00A0"}Your plan is prepared by Michael Benklifa, an investment adviser representative of Aliya Financial LLC.

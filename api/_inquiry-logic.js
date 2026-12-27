@@ -4,7 +4,10 @@
 
 import { parseInPersonPreference } from "../shared/meetingRequest.js";
 import { isValidTimeZone } from "../shared/timeZones.js";
+import { appointmentManageSecret } from "../shared/appointmentToken.js";
 import { reserveConsultationSlot } from "./_calendar-logic.js";
+import { issueManageToken } from "./_appointment-logic.js";
+import { BOOKING_CALENDAR_OWNER, BOOKING_COHOST } from "../shared/bookingCalendar.js";
 
 const DEFAULT_FORMSPREE_ENDPOINT = "https://formspree.io/f/mjgkwkaz";
 const DEFAULT_CRM_BASE_URL = "https://aliya-financial-crm.vercel.app";
@@ -444,6 +447,7 @@ export async function submitInquiry({
   const submissionId = sanitizeSubmissionId(body?.submissionId) || `web-${Date.now()}`;
   const formName = formNameFromPayload(body || {});
   let bookingBody = withMeetingPreference(body);
+  let manageToken = "";
   if (inquiryAction(bookingBody) === "booking") {
     const reservation = await reserveConsultationSlot({
       slotStart: trimField(body?.slotStart, 40),
@@ -469,6 +473,23 @@ export async function submitInquiry({
       calendarEventId: reservation.eventId,
       zoomJoinUrl: reservation.zoomJoinUrl || "",
     };
+    manageToken = appointmentManageSecret(env) ? issueManageToken({
+      eventId: reservation.eventId,
+      calendarOwner: BOOKING_CALENDAR_OWNER,
+      cohost: BOOKING_COHOST,
+      slotStart: reservation.slot.start,
+      visitorLabel: reservation.slot.visitorLabel,
+      timeZone: trimField(body?.timeZone, 80),
+      name,
+      email,
+      topic: trimField(body?.topic, 200),
+      summary: "Free consultation with Aliya Financial",
+      inPersonPreference: bookingBody.inPersonPreference,
+      zoomJoinUrl: reservation.zoomJoinUrl || "",
+      zoomMeetingId: reservation.zoomMeetingId || "",
+      host: "",
+      cancelled: false,
+    }, env) : "";
   }
   const payload = buildFormspreePayload({ ...bookingBody, name, email }, submissionId);
   const formspreeEndpoint = (env.FORMSPREE_ENDPOINT || DEFAULT_FORMSPREE_ENDPOINT).trim();
@@ -522,6 +543,9 @@ export async function submitInquiry({
       ok: true,
       zoomJoinUrl: bookingBody.zoomJoinUrl || "",
       inPersonPreference: bookingBody.inPersonPreference || "",
+      manageToken,
+      slotStart: bookingBody.slotStart || "",
+      timeZone: trimField(body?.timeZone, 80),
     },
   };
 }

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
-import { CheckCircle } from "lucide-react";
+import { useNavigate, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import ConsultationPicker from "@/components/ConsultationPicker";
 import InPersonPreference from "@/components/InPersonPreference";
@@ -12,6 +11,7 @@ const inputClass =
 
 const SignatureBook = () => {
   const { host: hostParam } = useParams();
+  const navigate = useNavigate();
   const host = signatureHost(hostParam);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -23,8 +23,6 @@ const SignatureBook = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const topicWords = topic.trim() ? topic.trim().split(/\s+/).filter(Boolean).length : 0;
-  const [done, setDone] = useState(false);
-  const [zoomJoinUrl, setZoomJoinUrl] = useState("");
 
   if (!host) {
     return (
@@ -72,8 +70,11 @@ const SignatureBook = () => {
       if (!response.ok) {
         throw new Error(typeof data.error === "string" ? data.error : "Could not reserve that time");
       }
-      setZoomJoinUrl(typeof data.zoomJoinUrl === "string" ? data.zoomJoinUrl : "");
-      setDone(true);
+      const token = typeof data.manageToken === "string" ? data.manageToken : "";
+      if (!token) {
+        throw new Error("The appointment was reserved, but the confirmation link could not be created.");
+      }
+      navigate(`/appointment/${encodeURIComponent(token)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not reserve that time");
     } finally {
@@ -98,22 +99,7 @@ const SignatureBook = () => {
       <div className="pt-10 pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto cta-panel shadow-lg p-8">
-            {done ? (
-              <div className="text-center">
-                <CheckCircle size={48} className="text-teal mx-auto mb-4" />
-                <h2 className="font-serif text-2xl font-bold text-primary mb-2">Meeting reserved</h2>
-                <p className="text-primary/80 mb-4">Your meeting time is reserved. A Zoom link is included with the meeting details.</p>
-                {zoomJoinUrl && (
-                  <p className="text-sm text-primary">
-                    Zoom:{" "}
-                    <a href={zoomJoinUrl} className="underline underline-offset-2">
-                      {zoomJoinUrl}
-                    </a>
-                  </p>
-                )}
-              </div>
-            ) : (
-              <form onSubmit={submit} className="space-y-6">
+            <form onSubmit={submit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="signature-name" className="block text-sm font-medium text-black mb-2">
@@ -208,7 +194,6 @@ const SignatureBook = () => {
                   {isSubmitting ? "Reserving..." : "Reserve this time"}
                 </button>
               </form>
-            )}
           </div>
         </div>
       </div>

@@ -1,10 +1,15 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Mail, Phone } from "lucide-react";
 import Layout from "@/components/Layout";
 import SharedInquiryForm from "@/components/SharedInquiryForm";
 import { BOOKING_RELATIONSHIP_NOTE } from "@/lib/booking";
+import { FREE_PLAN_BOOKING_TOPIC } from "@/lib/inquiryFields";
 
 const Book = () => {
+  const [searchParams] = useSearchParams();
+  const requestedTopic = searchParams.get("topic") || "";
+  const defaultTopic = requestedTopic === FREE_PLAN_BOOKING_TOPIC ? FREE_PLAN_BOOKING_TOPIC : "";
+
   return (
     <Layout>
       <div className="bg-primary pt-6 pb-10">
@@ -13,7 +18,7 @@ const Book = () => {
             <h1 className="fs-h1 font-serif font-bold text-white mb-2">Request a free consultation</h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              Send an inquiry, or fill out the form and pick a date and time for a free consultation.
+              Fill out the form and pick a date and time for a free consultation.
             </p>
             <p className="text-sm text-white/70 italic mt-4">{BOOKING_RELATIONSHIP_NOTE}</p>
           </div>
@@ -26,7 +31,9 @@ const Book = () => {
             <SharedInquiryForm
               idPrefix="book"
               formSource="Consultation Request"
-              heading="Get in touch"
+              heading="Book an appointment"
+              mode="booking"
+              defaultTopic={defaultTopic}
             />
           </div>
 

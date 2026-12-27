@@ -345,3 +345,36 @@ export async function reserveConsultationSlot({
     slot,
   };
 }
+
+export async function cancelCalendarEvent({
+  calendarOwner,
+  eventId,
+  env = process.env,
+  fetchImpl = fetch,
+  calendarClient,
+}) {
+  if (calendarClient?.cancelCalendarEvent) {
+    return calendarClient.cancelCalendarEvent({ calendarOwner, eventId });
+  }
+  const status = calendarCredentialsStatus(env);
+  if (!status.ready) {
+    return { ok: false, status: 503, error: "Live calendar change or cancel cannot complete until calendar credentials are connected" };
+  }
+  if (!calendarOwner || !eventId) {
+    return { ok: false, status: 400, error: "This appointment cannot be changed" };
+  }
+  const token = await getCalendarAccessToken(env, fetchImpl);
+  const { response } = await calendarFetch(
+    fetchImpl,
+    token,
+    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarOwner)}/events/${encodeURIComponent(eventId)}?sendUpdates=all`,
+    { method: "DELETE" },
+  );
+  if (response.status === 404 || response.status === 410) {
+    return { ok: true, alreadyGone: true };
+  }
+  if (!response.ok && response.status !== 204) {
+    return { ok: false, status: 502, error: "Could not cancel that appointment" };
+  }
+  return { ok: true };
+}
