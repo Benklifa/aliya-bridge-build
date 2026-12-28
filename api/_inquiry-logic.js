@@ -555,7 +555,7 @@ export async function submitInquiry({
       ? buildBookingConfirmationEmail({
           name,
           whenLabel: bookingBody.preferredTime,
-          timeZone: bookingTimeZone,
+          timeZone: "",
           zoomJoinUrl: bookingBody.zoomJoinUrl || "",
           manageUrl: `${publicSiteUrl(headers, env)}/appointment/${encodeURIComponent(manageToken)}`,
         })

@@ -108,7 +108,7 @@ export async function submitSignatureBooking({
     const confirmation = buildBookingConfirmationEmail({
       name,
       whenLabel: `${reservation.slot.visitorLabel} (${timeZone})`,
-      timeZone,
+      timeZone: "",
       zoomJoinUrl: reservation.zoomJoinUrl || "",
       manageUrl: `${publicSiteUrl(headers, env)}/appointment/${encodeURIComponent(manageToken)}`,
     });
