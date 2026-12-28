@@ -3,8 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import ConsultationPicker from "@/components/ConsultationPicker";
 import InPersonPreference from "@/components/InPersonPreference";
-import { timeZoneOptions } from "@/lib/inquiryFields";
 import { signatureHost } from "../../shared/meetingRequest.js";
+import { timeZoneFromLocationField } from "../../shared/locationTimeZone.js";
 
 const inputClass =
   "w-full px-4 py-3 border border-input rounded-md focus:ring-2 focus:ring-accent focus:border-accent";
@@ -16,13 +16,13 @@ const SignatureBook = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [location, setLocation] = useState("");
-  const [timeZone, setTimeZone] = useState("");
   const [topic, setTopic] = useState("");
   const [slotStart, setSlotStart] = useState("");
   const [inPersonPreference, setInPersonPreference] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const topicWords = topic.trim() ? topic.trim().split(/\s+/).filter(Boolean).length : 0;
+  const timeZone = timeZoneFromLocationField(location);
 
   if (!host) {
     return (
@@ -40,6 +40,10 @@ const SignatureBook = () => {
     const words = topic.trim().split(/\s+/).filter(Boolean);
     if (words.length < 1 || words.length > 5) {
       setError("Please enter a meeting topic of 1 to 5 words.");
+      return;
+    }
+    if (!timeZone) {
+      setError("Please include the time zone, for example America/New_York.");
       return;
     }
     if (!slotStart) {
@@ -100,100 +104,79 @@ const SignatureBook = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto cta-panel shadow-lg p-8">
             <form onSubmit={submit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="signature-name" className="block text-sm font-medium text-black mb-2">
-                      Name *
-                    </label>
-                    <input
-                      id="signature-name"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="signature-email" className="block text-sm font-medium text-black mb-2">
-                      Email *
-                    </label>
-                    <input
-                      id="signature-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className={inputClass}
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="signature-location" className="block text-sm font-medium text-black mb-2">
-                      Location *
-                    </label>
-                    <input
-                      id="signature-location"
-                      required
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                      placeholder="City, country"
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="signature-timezone" className="block text-sm font-medium text-black mb-2">
-                      Time zone *
-                    </label>
-                    <select
-                      id="signature-timezone"
-                      required
-                      value={timeZone}
-                      onChange={(e) => {
-                        setTimeZone(e.target.value);
-                        setSlotStart("");
-                      }}
-                      className={`${inputClass} bg-white`}
-                    >
-                      <option value="">Select a time zone...</option>
-                      {timeZoneOptions().map((zone) => (
-                        <option key={zone} value={zone}>
-                          {zone}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="signature-topic" className="block text-sm font-medium text-black mb-2">
-                    Topic *
+                  <label htmlFor="signature-name" className="block text-sm font-medium text-black mb-2">
+                    Name *
                   </label>
                   <input
-                    id="signature-topic"
+                    id="signature-name"
                     required
-                    value={topic}
-                    onChange={(e) => setTopic(e.target.value)}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className={inputClass}
                   />
-                  {topicWords > 5 && (
-                    <p className="text-sm text-red-700 mt-2">Please enter a meeting topic of 1 to 5 words.</p>
-                  )}
                 </div>
-                <ConsultationPicker timeZone={timeZone} selectedSlot={slotStart} onSelectSlot={setSlotStart} />
-                <InPersonPreference
-                  idPrefix="signature"
-                  value={inPersonPreference}
-                  onChange={setInPersonPreference}
+                <div>
+                  <label htmlFor="signature-email" className="block text-sm font-medium text-black mb-2">
+                    Email *
+                  </label>
+                  <input
+                    id="signature-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="signature-location" className="block text-sm font-medium text-black mb-2">
+                  location (time zone) *
+                </label>
+                <input
+                  id="signature-location"
+                  required
+                  value={location}
+                  onChange={(e) => {
+                    setLocation(e.target.value);
+                    setSlotStart("");
+                  }}
+                  placeholder="New York (America/New_York)"
+                  className={inputClass}
                 />
-                {error && <p className="text-sm text-red-700">{error}</p>}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full btn-gold px-4 py-3 rounded-md font-semibold disabled:opacity-50"
-                >
-                  {isSubmitting ? "Booking..." : "Book appointment"}
-                </button>
-              </form>
+              </div>
+              <div>
+                <label htmlFor="signature-topic" className="block text-sm font-medium text-black mb-2">
+                  Topic *
+                </label>
+                <input
+                  id="signature-topic"
+                  required
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  className={inputClass}
+                />
+                {topicWords > 5 && (
+                  <p className="text-sm text-red-700 mt-2">Please enter a meeting topic of 1 to 5 words.</p>
+                )}
+              </div>
+              <ConsultationPicker timeZone={timeZone} selectedSlot={slotStart} onSelectSlot={setSlotStart} />
+              <InPersonPreference
+                idPrefix="signature"
+                value={inPersonPreference}
+                onChange={setInPersonPreference}
+              />
+              {error && <p className="text-sm text-red-700">{error}</p>}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full btn-gold px-4 py-3 rounded-md font-semibold disabled:opacity-50"
+              >
+                {isSubmitting ? "Booking..." : "Book appointment"}
+              </button>
+            </form>
           </div>
         </div>
       </div>

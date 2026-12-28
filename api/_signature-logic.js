@@ -10,6 +10,12 @@ import {
   signatureHost,
 } from "../shared/meetingRequest.js";
 import { isValidTimeZone } from "../shared/timeZones.js";
+import { timeZoneFromLocationField } from "../shared/locationTimeZone.js";
+import {
+  buildBookingConfirmationEmail,
+  publicSiteUrl,
+  sendVisitorConfirmation,
+} from "./_confirmation-email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -25,6 +31,8 @@ export async function submitSignatureBooking({
   now,
   calendarClient,
   zoomClient,
+  sendMail,
+  headers = {},
 }) {
   const host = signatureHost(body?.host);
   if (!host) {
@@ -34,7 +42,7 @@ export async function submitSignatureBooking({
   const name = trimField(body?.name, 200);
   const email = trimField(body?.email, 200).toLowerCase();
   const location = trimField(body?.location, 200);
-  const timeZone = trimField(body?.timeZone, 80);
+  const timeZone = timeZoneFromLocationField(location) || trimField(body?.timeZone, 80);
   const inPersonPreference = parseInPersonPreference(body?.inPersonPreference);
   const topicResult = normalizeMeetingTopic(body?.topic);
 
@@ -45,10 +53,10 @@ export async function submitSignatureBooking({
     return { status: 400, json: { error: "Please provide a valid email address" } };
   }
   if (!location) {
-    return { status: 400, json: { error: "Please provide your current location" } };
+    return { status: 400, json: { error: "Please provide your location (time zone)" } };
   }
   if (!isValidTimeZone(timeZone)) {
-    return { status: 400, json: { error: "Please choose the time zone for the meeting" } };
+    return { status: 400, json: { error: "Please include the time zone, for example America/New_York" } };
   }
   if (!topicResult.ok) {
     return { status: 400, json: { error: topicResult.error } };
@@ -78,6 +86,45 @@ export async function submitSignatureBooking({
     return { status: reservation.status, json: { error: reservation.error } };
   }
 
+  const manageToken = appointmentManageSecret(env) ? issueManageToken({
+    eventId: reservation.eventId,
+    calendarOwner: host.calendarId,
+    cohost: "",
+    slotStart: reservation.slot.start,
+    visitorLabel: reservation.slot.visitorLabel,
+    timeZone,
+    name,
+    email,
+    topic: topicResult.topic,
+    summary: `${topicResult.topic} with ${host.displayName}`,
+    inPersonPreference,
+    zoomJoinUrl: reservation.zoomJoinUrl || "",
+    zoomMeetingId: reservation.zoomMeetingId || "",
+    host: host.id,
+    cancelled: false,
+  }, env) : "";
+
+  try {
+    const confirmation = buildBookingConfirmationEmail({
+      name,
+      whenLabel: `${reservation.slot.visitorLabel} (${timeZone})`,
+      timeZone,
+      zoomJoinUrl: reservation.zoomJoinUrl || "",
+      manageUrl: `${publicSiteUrl(headers, env)}/appointment/${encodeURIComponent(manageToken)}`,
+    });
+    const sent = await sendVisitorConfirmation({
+      to: email,
+      email: confirmation,
+      env,
+      sendMail,
+    });
+    if (!sent.ok) {
+      console.error("Visitor confirmation email skipped:", sent.reason);
+    }
+  } catch (error) {
+    console.error("Visitor confirmation email failed:", error);
+  }
+
   return {
     status: 200,
     json: {
@@ -88,23 +135,7 @@ export async function submitSignatureBooking({
       slotStart: reservation.slot.start,
       preferredTime: `${reservation.slot.visitorLabel} (${timeZone})`,
       timeZone,
-      manageToken: appointmentManageSecret(env) ? issueManageToken({
-        eventId: reservation.eventId,
-        calendarOwner: host.calendarId,
-        cohost: "",
-        slotStart: reservation.slot.start,
-        visitorLabel: reservation.slot.visitorLabel,
-        timeZone,
-        name,
-        email,
-        topic: topicResult.topic,
-        summary: `${topicResult.topic} with ${host.displayName}`,
-        inPersonPreference,
-        zoomJoinUrl: reservation.zoomJoinUrl || "",
-        zoomMeetingId: reservation.zoomMeetingId || "",
-        host: host.id,
-        cancelled: false,
-      }, env) : "",
+      manageToken,
     },
   };
 }

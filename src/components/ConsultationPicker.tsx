@@ -49,7 +49,7 @@ const ConsultationPicker = ({ timeZone, selectedSlot, onSelectSlot }: Consultati
   useEffect(() => {
     if (!timeZone) {
       setSlots([]);
-      setCalendarMessage("Choose a time zone to see available times.");
+      setCalendarMessage("Please include the time zone, for example America/New_York.");
       setSelectedDay("");
       return;
     }
@@ -113,7 +113,7 @@ const ConsultationPicker = ({ timeZone, selectedSlot, onSelectSlot }: Consultati
             Previous
           </button>
           <p className="text-sm font-medium text-primary">
-            {timeZone ? monthLabel(viewYear, viewMonth, timeZone) : "Select a time zone"}
+            {timeZone ? monthLabel(viewYear, viewMonth, timeZone) : "Add a time zone"}
           </p>
           <button type="button" className="px-2 py-1 text-sm text-primary" onClick={() => shiftMonth(1)}>
             Next

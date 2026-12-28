@@ -76,7 +76,13 @@ const signatureBookingDevMiddleware = (): Plugin => {
         const { parseJsonBody } = await import("./api/_inquiry-logic.js");
         const { submitSignatureBooking } = await import("./api/_signature-logic.js");
         const raw = await readRequestBody(req);
-        const result = await submitSignatureBooking({ body: parseJsonBody(raw) });
+        const result = await submitSignatureBooking({
+          body: parseJsonBody(raw),
+          headers: {
+            origin: req.headers.origin,
+            referer: req.headers.referer,
+          },
+        });
         res.statusCode = result.status;
         res.end(JSON.stringify(result.json));
       } catch (error) {

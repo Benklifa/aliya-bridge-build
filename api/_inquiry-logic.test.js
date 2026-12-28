@@ -250,9 +250,14 @@ describe("submitInquiry", () => {
     });
 
     assert.equal(result.status, 200);
-    assert.equal(sent.length, 1);
-    assert.equal(sent[0].to, "lisa@aliyafinancial.com");
-    assert.match(sent[0].text, /Preferred contact method: Email/);
+    assert.equal(sent.length, 2);
+    const lisaMail = sent.find((message) => message.to === "lisa@aliyafinancial.com");
+    const visitorMail = sent.find((message) => message.to === "visitor@example.com");
+    assert.ok(lisaMail);
+    assert.ok(visitorMail);
+    assert.equal(visitorMail.subject, "We received your message");
+    assert.match(visitorMail.text, /live mailbox/);
+    assert.match(lisaMail.text, /Preferred contact method: Email/);
     assert.match(sent[0].text, /WhatsApp: 9175550100/);
     assert.match(sent[0].text, /Current location: Brooklyn, NY/);
     assert.match(sent[0].text, /Time zone: America\/New_York/);

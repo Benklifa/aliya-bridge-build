@@ -7,6 +7,7 @@ import InquiryFormFields from "@/components/InquiryFormFields";
 import UtmHiddenFields from "@/components/UtmHiddenFields";
 import { useToast } from "@/hooks/use-toast";
 import { emptyInquiryForm } from "@/lib/inquiryFields";
+import { timeZoneFromLocationField } from "../../shared/locationTimeZone.js";
 import { trackEvent } from "@/lib/metaPixel";
 import { submitInquiry } from "@/lib/submitInquiry";
 import { getUtm } from "@/lib/utm";
@@ -38,19 +39,28 @@ const SharedInquiryForm = ({
   const [formData, setFormData] = useState(() => emptyInquiryForm({ topic: defaultTopic }));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isBooking = mode === "booking";
+  const bookingTimeZone = isBooking ? timeZoneFromLocationField(formData.location) : formData.timeZone;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
-      ...(name === "timeZone" ? { slotStart: "" } : {}),
+      ...(name === "timeZone" || (isBooking && name === "location") ? { slotStart: "" } : {}),
     }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isBooking) {
+      if (!bookingTimeZone) {
+        toast({
+          title: "Time zone needed",
+          description: "Please include the time zone, for example America/New_York.",
+          variant: "destructive",
+        });
+        return;
+      }
       if (!formData.slotStart) {
         toast({
           title: "Choose a time",
@@ -79,7 +89,7 @@ const SharedInquiryForm = ({
         whatsapp: formData.whatsapp,
         preferredContactMethod: formData.preferredContactMethod,
         location: formData.location,
-        timeZone: formData.timeZone,
+        timeZone: isBooking ? bookingTimeZone : formData.timeZone,
         topic: formData.topic,
         referralSource: formData.referralSource,
         message: formData.message,
@@ -133,13 +143,13 @@ const SharedInquiryForm = ({
           idPrefix={idPrefix}
           values={formData}
           onChange={handleInputChange}
-          topicAsText={isBooking}
           showLocationAndTimeZone={showLocationAndTimeZone}
+          combinedLocationTimeZone={isBooking}
         />
         {isBooking && (
           <>
             <ConsultationPicker
-              timeZone={formData.timeZone}
+              timeZone={bookingTimeZone}
               selectedSlot={formData.slotStart}
               onSelectSlot={(slotStart) => setFormData((prev) => ({ ...prev, slotStart }))}
             />

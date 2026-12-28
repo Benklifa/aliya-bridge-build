@@ -4,6 +4,13 @@
 
 import { parseInPersonPreference } from "../shared/meetingRequest.js";
 import { isValidTimeZone } from "../shared/timeZones.js";
+import { timeZoneFromLocationField } from "../shared/locationTimeZone.js";
+import {
+  buildBookingConfirmationEmail,
+  buildInquiryConfirmationEmail,
+  publicSiteUrl,
+  sendVisitorConfirmation,
+} from "./_confirmation-email.js";
 import { appointmentManageSecret } from "../shared/appointmentToken.js";
 import { reserveConsultationSlot } from "./_calendar-logic.js";
 import { issueManageToken } from "./_appointment-logic.js";
@@ -399,9 +406,9 @@ function validateSharedContactFields(body, formName) {
   }
   const contactInquiry = formName === "Contact" && inquiryAction(body) !== "booking";
   if (!contactInquiry) {
-    if (!location) return "Please provide your location";
-    if (!timeZone) return "Please provide your time zone";
-    if (!isValidTimeZone(timeZone)) return "Please choose a time zone";
+    if (!location) return "Please provide your location (time zone)";
+    const parsedZone = timeZoneFromLocationField(location) || (isValidTimeZone(timeZone) ? timeZone : "");
+    if (!parsedZone) return "Please include the time zone, for example America/New_York";
   }
   if (inquiryAction(body) === "booking" && !parseInPersonPreference(body?.inPersonPreference)) {
     return "Please say whether you would prefer an in-person meeting if possible";
@@ -451,10 +458,13 @@ export async function submitInquiry({
   const formName = formNameFromPayload(body || {});
   let bookingBody = withMeetingPreference(body);
   let manageToken = "";
+  const bookingTimeZone =
+    timeZoneFromLocationField(trimField(body?.location, 200)) ||
+    (isValidTimeZone(trimField(body?.timeZone, 80)) ? trimField(body?.timeZone, 80) : "");
   if (inquiryAction(bookingBody) === "booking") {
     const reservation = await reserveConsultationSlot({
       slotStart: trimField(body?.slotStart, 40),
-      visitorTimeZone: trimField(body?.timeZone, 80),
+      visitorTimeZone: bookingTimeZone,
       name,
       email,
       meetingPreference: bookingBody.meetingPreference,
@@ -472,7 +482,7 @@ export async function submitInquiry({
     bookingBody = {
       ...bookingBody,
       slotStart: reservation.slot.start,
-      preferredTime: `${reservation.slot.visitorLabel} (${trimField(body?.timeZone, 80)}); Israel time ${reservation.slot.israelLabel}`,
+      preferredTime: `${reservation.slot.visitorLabel} (${bookingTimeZone}); Israel time ${reservation.slot.israelLabel}`,
       calendarEventId: reservation.eventId,
       zoomJoinUrl: reservation.zoomJoinUrl || "",
     };
@@ -482,7 +492,7 @@ export async function submitInquiry({
       cohost: BOOKING_COHOST,
       slotStart: reservation.slot.start,
       visitorLabel: reservation.slot.visitorLabel,
-      timeZone: trimField(body?.timeZone, 80),
+      timeZone: bookingTimeZone,
       name,
       email,
       topic: trimField(body?.topic, 200),
@@ -540,6 +550,29 @@ export async function submitInquiry({
     console.error("Lisa inquiry email failed:", error);
   }
 
+  try {
+    const confirmation = inquiryAction(bookingBody) === "booking"
+      ? buildBookingConfirmationEmail({
+          name,
+          whenLabel: bookingBody.preferredTime,
+          timeZone: bookingTimeZone,
+          zoomJoinUrl: bookingBody.zoomJoinUrl || "",
+          manageUrl: `${publicSiteUrl(headers, env)}/appointment/${encodeURIComponent(manageToken)}`,
+        })
+      : buildInquiryConfirmationEmail({ name });
+    const sent = await sendVisitorConfirmation({
+      to: email,
+      email: confirmation,
+      env,
+      sendMail,
+    });
+    if (!sent.ok) {
+      console.error("Visitor confirmation email skipped:", sent.reason);
+    }
+  } catch (error) {
+    console.error("Visitor confirmation email failed:", error);
+  }
+
   return {
     status: 200,
     json: {
@@ -548,7 +581,7 @@ export async function submitInquiry({
       inPersonPreference: bookingBody.inPersonPreference || "",
       manageToken,
       slotStart: bookingBody.slotStart || "",
-      timeZone: trimField(body?.timeZone, 80),
+      timeZone: bookingTimeZone || trimField(body?.timeZone, 80),
     },
   };
 }

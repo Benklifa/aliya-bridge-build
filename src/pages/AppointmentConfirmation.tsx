@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { CheckCircle } from "lucide-react";
 import Layout from "@/components/Layout";
 import ConsultationPicker from "@/components/ConsultationPicker";
@@ -16,10 +16,14 @@ type AppointmentView = {
 
 const AppointmentConfirmation = () => {
   const { token = "" } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [appointment, setAppointment] = useState<AppointmentView | null>(null);
   const [error, setError] = useState("");
-  const [mode, setMode] = useState<"view" | "change" | "cancel">("view");
+  const requestedMode = searchParams.get("manage");
+  const [mode, setMode] = useState<"view" | "change" | "cancel">(
+    requestedMode === "change" || requestedMode === "cancel" ? requestedMode : "view",
+  );
   const [slotStart, setSlotStart] = useState("");
   const [busy, setBusy] = useState(false);
   const [cancelled, setCancelled] = useState(false);

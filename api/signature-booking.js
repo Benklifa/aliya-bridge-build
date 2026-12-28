@@ -11,7 +11,13 @@ export default async function handler(req, res) {
 
   try {
     const body = parseJsonBody(req.body);
-    const result = await submitSignatureBooking({ body });
+    const result = await submitSignatureBooking({
+      body,
+      headers: {
+        origin: req.headers.origin,
+        referer: req.headers.referer,
+      },
+    });
     return res.status(result.status).json(result.json);
   } catch (error) {
     console.error("Signature booking handler error:", error);

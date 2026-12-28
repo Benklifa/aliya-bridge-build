@@ -1,5 +1,4 @@
 import {
-  CONTACT_TOPICS,
   PREFERRED_CONTACT_METHODS,
   REFERRAL_SOURCES,
   timeZoneOptions,
@@ -13,16 +12,16 @@ type InquiryFormFieldsProps = {
   idPrefix: string;
   values: InquiryFormValues;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
-  topicAsText?: boolean;
   showLocationAndTimeZone?: boolean;
+  combinedLocationTimeZone?: boolean;
 };
 
 const InquiryFormFields = ({
   idPrefix,
   values,
   onChange,
-  topicAsText = false,
   showLocationAndTimeZone = true,
+  combinedLocationTimeZone = false,
 }: InquiryFormFieldsProps) => (
   <>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -111,7 +110,25 @@ const InquiryFormFields = ({
       </select>
     </div>
 
-    {showLocationAndTimeZone && (
+    {combinedLocationTimeZone && (
+      <div>
+        <label htmlFor={`${idPrefix}-location`} className="block text-sm font-medium text-black mb-2">
+          location (time zone) *
+        </label>
+        <input
+          id={`${idPrefix}-location`}
+          name="location"
+          type="text"
+          required
+          value={values.location}
+          onChange={onChange}
+          placeholder="New York (America/New_York)"
+          className={inputClass}
+        />
+      </div>
+    )}
+
+    {showLocationAndTimeZone && !combinedLocationTimeZone && (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label htmlFor={`${idPrefix}-location`} className="block text-sm font-medium text-black mb-2">
@@ -155,31 +172,14 @@ const InquiryFormFields = ({
       <label htmlFor={`${idPrefix}-topic`} className="block text-sm font-medium text-black mb-2">
         Topic
       </label>
-      {topicAsText ? (
-        <input
-          id={`${idPrefix}-topic`}
-          name="topic"
-          type="text"
-          value={values.topic}
-          onChange={onChange}
-          className={inputClass}
-        />
-      ) : (
-        <select
-          id={`${idPrefix}-topic`}
-          name="topic"
-          value={values.topic}
-          onChange={onChange}
-          className={`${inputClass} bg-white`}
-        >
-          <option value="">Select a topic...</option>
-          {CONTACT_TOPICS.map((topic) => (
-            <option key={topic} value={topic}>
-              {topic}
-            </option>
-          ))}
-        </select>
-      )}
+      <input
+        id={`${idPrefix}-topic`}
+        name="topic"
+        type="text"
+        value={values.topic}
+        onChange={onChange}
+        className={inputClass}
+      />
     </div>
 
     <div>
