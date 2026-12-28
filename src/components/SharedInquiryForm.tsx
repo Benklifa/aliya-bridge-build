@@ -19,6 +19,7 @@ type SharedInquiryFormProps = {
   intro?: string;
   consentNote?: string;
   mode?: "inquiry" | "booking";
+  showLocationAndTimeZone?: boolean;
 };
 
 const SharedInquiryForm = ({
@@ -29,6 +30,7 @@ const SharedInquiryForm = ({
   intro,
   consentNote,
   mode = "inquiry",
+  showLocationAndTimeZone = true,
 }: SharedInquiryFormProps) => {
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -86,7 +88,7 @@ const SharedInquiryForm = ({
         action,
         _replyto: formData.email,
         _subject: isBooking
-          ? `Consultation time request - ${formData.topic || formSource}`
+          ? `Consultation booking - ${formData.topic || formSource}`
           : `New inquiry - ${formData.topic || formSource}`,
         ...(isBooking
           ? { inPersonPreference: formData.inPersonPreference, slotStart: formData.slotStart }
@@ -132,6 +134,7 @@ const SharedInquiryForm = ({
           values={formData}
           onChange={handleInputChange}
           topicAsText={isBooking}
+          showLocationAndTimeZone={showLocationAndTimeZone}
         />
         {isBooking && (
           <>

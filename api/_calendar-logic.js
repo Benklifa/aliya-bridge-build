@@ -258,11 +258,11 @@ export async function reserveConsultationSlot({
 
   const status = calendarCredentialsStatus(env);
   if (!status.ready) {
-    return { ok: false, status: 503, error: "Calendar reservation is not connected yet" };
+    return { ok: false, status: 503, error: "This time cannot be booked right now." };
   }
   const zoomStatus = zoomCredentialsStatus(env);
   if (!zoomStatus.ready && !zoomClient) {
-    return { ok: false, status: 503, error: "Zoom meeting creation is not connected yet" };
+    return { ok: false, status: 503, error: "This time cannot be booked right now." };
   }
   if (!isValidTimeZone(visitorTimeZone)) {
     return { ok: false, status: 400, error: "Please choose the time zone for the meeting" };
@@ -358,7 +358,7 @@ export async function cancelCalendarEvent({
   }
   const status = calendarCredentialsStatus(env);
   if (!status.ready) {
-    return { ok: false, status: 503, error: "Live calendar change or cancel cannot complete until calendar credentials are connected" };
+    return { ok: false, status: 503, error: "This appointment cannot be cancelled right now." };
   }
   if (!calendarOwner || !eventId) {
     return { ok: false, status: 400, error: "This appointment cannot be changed" };

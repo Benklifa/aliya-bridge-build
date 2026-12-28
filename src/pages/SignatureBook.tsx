@@ -87,10 +87,10 @@ const SignatureBook = () => {
       <div className="bg-primary pt-6 pb-10">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="fs-h1 font-serif font-bold text-white mb-2">Schedule a meeting with {host.displayName}</h1>
+            <h1 className="fs-h1 font-serif font-bold text-white mb-2">Book with {host.displayName}</h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              Pick a date and time, and enter a short topic for the meeting.
+              Pick a date and time.
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ const SignatureBook = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="signature-name" className="block text-sm font-medium text-black mb-2">
-                      Full Name *
+                      Name *
                     </label>
                     <input
                       id="signature-name"
@@ -115,7 +115,7 @@ const SignatureBook = () => {
                   </div>
                   <div>
                     <label htmlFor="signature-email" className="block text-sm font-medium text-black mb-2">
-                      Email Address *
+                      Email *
                     </label>
                     <input
                       id="signature-email"
@@ -130,7 +130,7 @@ const SignatureBook = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="signature-location" className="block text-sm font-medium text-black mb-2">
-                      Current location *
+                      Location *
                     </label>
                     <input
                       id="signature-location"
@@ -143,7 +143,7 @@ const SignatureBook = () => {
                   </div>
                   <div>
                     <label htmlFor="signature-timezone" className="block text-sm font-medium text-black mb-2">
-                      Time zone for the meeting *
+                      Time zone *
                     </label>
                     <select
                       id="signature-timezone"
@@ -166,7 +166,7 @@ const SignatureBook = () => {
                 </div>
                 <div>
                   <label htmlFor="signature-topic" className="block text-sm font-medium text-black mb-2">
-                    Meeting topic (1 to 5 words) *
+                    Topic *
                   </label>
                   <input
                     id="signature-topic"
@@ -191,7 +191,7 @@ const SignatureBook = () => {
                   disabled={isSubmitting}
                   className="w-full btn-gold px-4 py-3 rounded-md font-semibold disabled:opacity-50"
                 >
-                  {isSubmitting ? "Reserving..." : "Reserve this time"}
+                  {isSubmitting ? "Booking..." : "Book appointment"}
                 </button>
               </form>
           </div>

@@ -26,7 +26,12 @@ const Contact = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto space-y-12">
             <div className="cta-panel shadow-lg p-8">
-              <SharedInquiryForm idPrefix="contact" formSource="Contact" heading="Get in Touch" />
+              <SharedInquiryForm
+                idPrefix="contact"
+                formSource="Contact"
+                heading="Contact"
+                showLocationAndTimeZone={false}
+              />
             </div>
 
             <div className="space-y-8">

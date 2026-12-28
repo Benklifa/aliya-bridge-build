@@ -49,7 +49,7 @@ const ConsultationPicker = ({ timeZone, selectedSlot, onSelectSlot }: Consultati
   useEffect(() => {
     if (!timeZone) {
       setSlots([]);
-      setCalendarMessage("Choose the time zone for the meeting to see available times.");
+      setCalendarMessage("Choose a time zone to see available times.");
       setSelectedDay("");
       return;
     }
@@ -64,14 +64,10 @@ const ConsultationPicker = ({ timeZone, selectedSlot, onSelectSlot }: Consultati
         const data = await response.json().catch(() => ({}));
         if (cancelled) return;
         setSlots(Array.isArray(data.slots) ? data.slots : []);
-        if (!data.calendarReady) {
-          setCalendarMessage(
-            "Live calendar reservation is not connected yet. A time cannot be reserved until the firm calendar credentials are added.",
-          );
-        } else if (!data.zoomReady) {
-          setCalendarMessage("Zoom meeting creation is not connected yet. A time cannot be reserved until the Zoom credentials are added.");
+        if (!data.calendarReady || !data.zoomReady) {
+          setCalendarMessage("Times cannot be booked right now.");
         } else if (!Array.isArray(data.slots) || data.slots.length === 0) {
-          setCalendarMessage("No open consultation times are available right now.");
+          setCalendarMessage("No open times are available right now.");
         }
       })
       .catch(() => {
@@ -104,12 +100,8 @@ const ConsultationPicker = ({ timeZone, selectedSlot, onSelectSlot }: Consultati
     <div className="space-y-4">
       <div>
         <p className="block text-sm font-medium text-black mb-2">Date and time *</p>
-        <p className="text-sm text-primary/80 mb-3">
-          Available times follow the firm schedule, Sunday through Thursday. Times below are shown in the time zone you entered
-          {timeZone ? ` (${timeZone})` : ""}.
-        </p>
       </div>
-      {loadingSlots && <p className="text-sm text-primary/80">Checking available times...</p>}
+      {loadingSlots && <p className="text-sm text-primary/80">Loading times...</p>}
       {calendarMessage && (
         <p className="text-sm text-primary bg-[hsl(37.5_26.7%_94.1%)] border border-gold-500/40 rounded-md p-3">
           {calendarMessage}
@@ -167,7 +159,7 @@ const ConsultationPicker = ({ timeZone, selectedSlot, onSelectSlot }: Consultati
         {selectedDay && timeZone && (
           <p className="text-sm font-medium text-primary">{consultationDayLabel(selectedDay, timeZone)}</p>
         )}
-        {!selectedDay && <p className="text-sm text-primary/70">Select a date to see times.</p>}
+        {!selectedDay && timeZone && <p className="text-sm text-primary/70">Select a date.</p>}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {daySlots.map((slot) => (
             <button

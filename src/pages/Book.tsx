@@ -15,10 +15,10 @@ const Book = () => {
       <div className="bg-primary pt-6 pb-10">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="fs-h1 font-serif font-bold text-white mb-2">Request a free consultation</h1>
+            <h1 className="fs-h1 font-serif font-bold text-white mb-2">Book a free consultation</h1>
             <hr className="hairline-gold" />
             <p className="fs-body-lg font-serif-italic text-white mt-6">
-              Fill out the form and pick a date and time for a free consultation.
+              Pick a date and time.
             </p>
             <p className="text-sm text-white/70 italic mt-4">{BOOKING_RELATIONSHIP_NOTE}</p>
           </div>

@@ -22,7 +22,10 @@ const InquiryConfirmation = () => {
                 <p className="text-primary/80 mb-6">Your inquiry has been received. We will be in touch shortly.</p>
               </>
             ) : (
-              <p className="text-primary/80 mb-6">This confirmation page is shown after an inquiry is sent.</p>
+              <>
+                <h1 className="font-serif text-2xl font-bold text-primary mb-2">Thank you</h1>
+                <p className="text-primary/80 mb-6">Your inquiry has been received. We will be in touch shortly.</p>
+              </>
             )}
             <Link to="/contact" className="btn-gold px-6 py-3 rounded-md font-semibold inline-block">
               Back to contact

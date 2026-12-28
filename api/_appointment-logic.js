@@ -5,9 +5,6 @@ import { buildAppointmentIcs } from "../shared/appointmentIcs.js";
 import { findOfferedSlot } from "../shared/consultationSlots.js";
 import { isValidTimeZone } from "../shared/timeZones.js";
 
-const CREDENTIALS_MESSAGE =
-  "Live calendar change or cancel cannot complete until calendar credentials are connected.";
-
 function publicAppointment(appointment) {
   const slot = findOfferedSlot(appointment.slotStart, { visitorTimeZone: appointment.timeZone }) || null;
   return {
@@ -68,7 +65,7 @@ export async function changeAppointment({
     return { status: 404, json: { error: "This appointment link is not valid" } };
   }
   if (!calendarCredentialsStatus(env).ready && !calendarClient) {
-    return { status: 503, json: { error: CREDENTIALS_MESSAGE } };
+    return { status: 503, json: { error: "This appointment cannot be changed right now." } };
   }
   const timeZone = appointment.timeZone;
   if (!isValidTimeZone(timeZone)) {
@@ -141,7 +138,7 @@ export async function cancelAppointment({
     return { status: 200, json: { ok: true, cancelled: true } };
   }
   if (!calendarCredentialsStatus(env).ready && !calendarClient) {
-    return { status: 503, json: { error: CREDENTIALS_MESSAGE } };
+    return { status: 503, json: { error: "This appointment cannot be cancelled right now." } };
   }
   const cancelled = await cancelCalendarEvent({
     calendarOwner: appointment.calendarOwner,

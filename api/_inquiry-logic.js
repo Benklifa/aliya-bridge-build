@@ -397,9 +397,12 @@ function validateSharedContactFields(body, formName) {
   if (!PREFERRED_CONTACT_METHODS.has(preferredContactMethod)) {
     return "Please choose a preferred contact method";
   }
-  if (!location) return "Please provide your current location";
-  if (!timeZone) return "Please provide your time zone";
-  if (!isValidTimeZone(timeZone)) return "Please choose the time zone for the meeting";
+  const contactInquiry = formName === "Contact" && inquiryAction(body) !== "booking";
+  if (!contactInquiry) {
+    if (!location) return "Please provide your location";
+    if (!timeZone) return "Please provide your time zone";
+    if (!isValidTimeZone(timeZone)) return "Please choose a time zone";
+  }
   if (inquiryAction(body) === "booking" && !parseInPersonPreference(body?.inPersonPreference)) {
     return "Please say whether you would prefer an in-person meeting if possible";
   }

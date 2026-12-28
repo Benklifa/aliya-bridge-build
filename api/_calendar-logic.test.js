@@ -92,6 +92,6 @@ describe("consultation availability", () => {
     });
     assert.equal(result.ok, false);
     assert.equal(result.status, 503);
-    assert.match(result.error, /Zoom/);
+    assert.match(result.error, /cannot be booked right now/);
   });
 });

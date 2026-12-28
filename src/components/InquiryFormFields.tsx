@@ -14,14 +14,21 @@ type InquiryFormFieldsProps = {
   values: InquiryFormValues;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
   topicAsText?: boolean;
+  showLocationAndTimeZone?: boolean;
 };
 
-const InquiryFormFields = ({ idPrefix, values, onChange, topicAsText = false }: InquiryFormFieldsProps) => (
+const InquiryFormFields = ({
+  idPrefix,
+  values,
+  onChange,
+  topicAsText = false,
+  showLocationAndTimeZone = true,
+}: InquiryFormFieldsProps) => (
   <>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <label htmlFor={`${idPrefix}-name`} className="block text-sm font-medium text-black mb-2">
-          Full Name *
+          Name *
         </label>
         <input
           id={`${idPrefix}-name`}
@@ -36,7 +43,7 @@ const InquiryFormFields = ({ idPrefix, values, onChange, topicAsText = false }: 
       </div>
       <div>
         <label htmlFor={`${idPrefix}-email`} className="block text-sm font-medium text-black mb-2">
-          Email Address *
+          Email *
         </label>
         <input
           id={`${idPrefix}-email`}
@@ -54,7 +61,7 @@ const InquiryFormFields = ({ idPrefix, values, onChange, topicAsText = false }: 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <label htmlFor={`${idPrefix}-phone`} className="block text-sm font-medium text-black mb-2">
-          Phone Number *
+          Phone *
         </label>
         <input
           id={`${idPrefix}-phone`}
@@ -69,7 +76,7 @@ const InquiryFormFields = ({ idPrefix, values, onChange, topicAsText = false }: 
       </div>
       <div>
         <label htmlFor={`${idPrefix}-whatsapp`} className="block text-sm font-medium text-black mb-2">
-          WhatsApp (if different from phone number)
+          WhatsApp
         </label>
         <input
           id={`${idPrefix}-whatsapp`}
@@ -85,7 +92,7 @@ const InquiryFormFields = ({ idPrefix, values, onChange, topicAsText = false }: 
 
     <div>
       <label htmlFor={`${idPrefix}-preferred`} className="block text-sm font-medium text-black mb-2">
-        Preferred contact method *
+        Preferred contact *
       </label>
       <select
         id={`${idPrefix}-preferred`}
@@ -104,47 +111,49 @@ const InquiryFormFields = ({ idPrefix, values, onChange, topicAsText = false }: 
       </select>
     </div>
 
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div>
-        <label htmlFor={`${idPrefix}-location`} className="block text-sm font-medium text-black mb-2">
-          Current location *
-        </label>
-        <input
-          id={`${idPrefix}-location`}
-          name="location"
-          type="text"
-          required
-          value={values.location}
-          onChange={onChange}
-          placeholder="City, country"
-          className={inputClass}
-        />
+    {showLocationAndTimeZone && (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor={`${idPrefix}-location`} className="block text-sm font-medium text-black mb-2">
+            Location *
+          </label>
+          <input
+            id={`${idPrefix}-location`}
+            name="location"
+            type="text"
+            required
+            value={values.location}
+            onChange={onChange}
+            placeholder="City, country"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor={`${idPrefix}-timezone`} className="block text-sm font-medium text-black mb-2">
+            Time zone *
+          </label>
+          <select
+            id={`${idPrefix}-timezone`}
+            name="timeZone"
+            required
+            value={values.timeZone}
+            onChange={onChange}
+            className={`${inputClass} bg-white`}
+          >
+            <option value="">Select a time zone...</option>
+            {timeZoneOptions().map((zone) => (
+              <option key={zone} value={zone}>
+                {zone}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
-      <div>
-        <label htmlFor={`${idPrefix}-timezone`} className="block text-sm font-medium text-black mb-2">
-          Time zone for the meeting *
-        </label>
-        <select
-          id={`${idPrefix}-timezone`}
-          name="timeZone"
-          required
-          value={values.timeZone}
-          onChange={onChange}
-          className={`${inputClass} bg-white`}
-        >
-          <option value="">Select a time zone...</option>
-          {timeZoneOptions().map((zone) => (
-            <option key={zone} value={zone}>
-              {zone}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
+    )}
 
     <div>
       <label htmlFor={`${idPrefix}-topic`} className="block text-sm font-medium text-black mb-2">
-        Topic of Interest
+        Topic
       </label>
       {topicAsText ? (
         <input

@@ -64,14 +64,14 @@ export async function createZoomMeeting({
     return {
       ok: false,
       status: 503,
-      error: "Zoom meeting creation is not connected yet",
+      error: "This time cannot be booked right now.",
       missing: status.missing,
     };
   }
 
   const host = zoomHostUser(env, hostUser);
   if (!host) {
-    return { ok: false, status: 503, error: "Zoom meeting creation is not connected yet" };
+    return { ok: false, status: 503, error: "This time cannot be booked right now." };
   }
 
   try {

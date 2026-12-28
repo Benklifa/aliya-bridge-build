@@ -194,6 +194,22 @@ describe("submitInquiry", () => {
     assert.match(calls[0], /formspree/);
   });
 
+  it("accepts a contact inquiry without location or time zone", async () => {
+    const result = await submitInquiry({
+      body: {
+        name: "Test Visitor",
+        email: "visitor@example.com",
+        phone: "5165550100",
+        preferredContactMethod: "Email",
+        formSource: "Contact",
+      },
+      env: {},
+      fetchImpl: async () => jsonResponse(200, { ok: true }),
+      sendMail: async () => {},
+    });
+    assert.equal(result.status, 200);
+  });
+
   it("rejects a contact inquiry that is missing a required shared field", async () => {
     const result = await submitInquiry({
       body: { name: "Test Visitor", email: "visitor@example.com", formSource: "Contact" },

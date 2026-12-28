@@ -18,7 +18,6 @@ const AppointmentConfirmation = () => {
   const { token = "" } = useParams();
   const navigate = useNavigate();
   const [appointment, setAppointment] = useState<AppointmentView | null>(null);
-  const [calendarReady, setCalendarReady] = useState(false);
   const [error, setError] = useState("");
   const [mode, setMode] = useState<"view" | "change" | "cancel">("view");
   const [slotStart, setSlotStart] = useState("");
@@ -35,7 +34,6 @@ const AppointmentConfirmation = () => {
           setError(typeof data.error === "string" ? data.error : "This appointment link is not valid");
           return;
         }
-        setCalendarReady(Boolean(data.calendarReady));
         setAppointment(data.appointment);
         setCancelled(Boolean(data.appointment?.cancelled));
       })
@@ -133,12 +131,6 @@ const AppointmentConfirmation = () => {
                       </a>
                     </p>
 
-                    {!calendarReady && (
-                      <p className="text-sm text-primary bg-[hsl(37.5_26.7%_94.1%)] border border-gold-500/40 rounded-md p-3">
-                        Live calendar change or cancel cannot complete until calendar credentials are connected.
-                      </p>
-                    )}
-
                     {mode === "view" && (
                       <div className="flex flex-col sm:flex-row gap-3 justify-center">
                         <button type="button" className="btn-primary px-4 py-3 rounded-md" onClick={() => setMode("change")}>
@@ -152,7 +144,7 @@ const AppointmentConfirmation = () => {
 
                     {mode === "change" && (
                       <div className="space-y-4">
-                        <h2 className="font-serif text-xl font-bold text-primary">Choose a new date and time</h2>
+                        <h2 className="font-serif text-xl font-bold text-primary">New date and time</h2>
                         <ConsultationPicker
                           timeZone={appointment.timeZone}
                           selectedSlot={slotStart}

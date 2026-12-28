@@ -57,8 +57,8 @@ describe("appointment manage links", () => {
     });
     const cancelled = await cancelAppointment({ body: { token }, env });
     assert.equal(changed.status, 503);
-    assert.match(changed.json.error, /cannot complete until calendar credentials are connected/);
+    assert.match(changed.json.error, /cannot be changed right now/);
     assert.equal(cancelled.status, 503);
-    assert.match(cancelled.json.error, /cannot complete until calendar credentials are connected/);
+    assert.match(cancelled.json.error, /cannot be cancelled right now/);
   });
 });

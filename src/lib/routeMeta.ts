@@ -45,19 +45,19 @@ export const routeMeta: Record<string, RouteMetaEntry> = {
   },
   "/book": {
     title: t("Book a Free Consultation"),
-    description: "Pick a date and time for a free consultation with Aliya Financial.",
+    description: "Book a free consultation with Aliya Financial.",
   },
   "/inquiry/confirmation": {
     title: t("Inquiry Received"),
     description: "Your inquiry to Aliya Financial has been received.",
   },
   "/meet/lisa": {
-    title: t("Schedule a Meeting with Lisa"),
-    description: "Pick a date and time for a meeting with Lisa at Aliya Financial.",
+    title: t("Book with Lisa"),
+    description: "Book a meeting with Lisa at Aliya Financial.",
   },
   "/meet/michael": {
-    title: t("Schedule a Meeting with Michael"),
-    description: "Pick a date and time for a meeting with Michael at Aliya Financial.",
+    title: t("Book with Michael"),
+    description: "Book a meeting with Michael at Aliya Financial.",
   },
   "/events": {
     title: t("Events"),
