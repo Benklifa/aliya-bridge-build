@@ -21,14 +21,14 @@ describe("location time zone parsing", () => {
 describe("confirmation emails", () => {
   it("builds a warm inquiry confirmation", () => {
     const email = buildInquiryConfirmationEmail({ name: "Test Visitor" });
-    assert.equal(email.subject, "We received your message");
+    assert.equal(email.subject, "Aliya Financial contact request received");
     assert.match(email.text, /Hello Test Visitor/);
     assert.match(email.text, /live mailbox/);
     assert.equal(email.text.includes("—"), false);
     assert.equal(email.text.includes("–"), false);
   });
 
-  it("builds a booking confirmation with change and cancel buttons", () => {
+  it("builds a booking confirmation with one change or cancel button", () => {
     const email = buildBookingConfirmationEmail({
       name: "Test Visitor",
       whenLabel: "Mon, Dec 28, 3:00 AM",
@@ -36,11 +36,18 @@ describe("confirmation emails", () => {
       zoomJoinUrl: "",
       manageUrl: "https://aliyafinancial.com/appointment/token123",
     });
-    assert.equal(email.subject, "Your meeting is booked");
-    assert.match(email.html, /Change meeting/);
-    assert.match(email.html, /Cancel meeting/);
-    assert.match(email.changeUrl, /manage=change/);
-    assert.match(email.cancelUrl, /manage=cancel/);
+    assert.equal(email.subject, "Aliya Financial meeting confirmation");
+    assert.match(email.html, /Change or Cancel Meeting/);
+    assert.match(email.html, /background:#1F3A5F/);
+    assert.match(email.html, /color:#ffffff/);
+    assert.equal(email.html.includes("Change meeting"), false);
+    assert.equal(email.html.includes("Cancel meeting"), false);
+    assert.equal(email.html.includes("#c4a46a"), false);
+    assert.equal(email.manageUrl, "https://aliyafinancial.com/appointment/token123");
+    assert.equal(email.manageUrl.includes("manage="), false);
+    assert.match(email.text, /Change or Cancel Meeting: https:\/\/aliyafinancial.com\/appointment\/token123/);
+    assert.equal(email.text.includes("manage=change"), false);
+    assert.equal(email.text.includes("manage=cancel"), false);
     assert.equal(email.text.includes("Zoom:"), false);
   });
 

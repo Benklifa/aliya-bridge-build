@@ -255,7 +255,7 @@ describe("submitInquiry", () => {
     const visitorMail = sent.find((message) => message.to === "visitor@example.com");
     assert.ok(lisaMail);
     assert.ok(visitorMail);
-    assert.equal(visitorMail.subject, "We received your message");
+    assert.equal(visitorMail.subject, "Aliya Financial contact request received");
     assert.match(visitorMail.text, /live mailbox/);
     assert.match(lisaMail.text, /Preferred contact method: Email/);
     assert.match(sent[0].text, /WhatsApp: 9175550100/);

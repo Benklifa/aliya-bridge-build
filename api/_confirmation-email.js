@@ -44,7 +44,7 @@ export function buildInquiryConfirmationEmail({ name }) {
     </div>
   `;
   return {
-    subject: "We received your message",
+    subject: "Aliya Financial contact request received",
     text,
     html,
   };
@@ -58,8 +58,6 @@ export function buildBookingConfirmationEmail({
   manageUrl,
 }) {
   const greeting = name ? `Hello ${name},` : "Hello,";
-  const changeUrl = `${manageUrl}${manageUrl.includes("?") ? "&" : "?"}manage=change`;
-  const cancelUrl = `${manageUrl}${manageUrl.includes("?") ? "&" : "?"}manage=cancel`;
   const whenLine = whenLabel
     ? `Your meeting is booked for ${whenLabel}${timeZone ? ` (${timeZone})` : ""}.`
     : "Your meeting is booked.";
@@ -70,8 +68,7 @@ export function buildBookingConfirmationEmail({
     whenLine,
     zoomLine,
     "",
-    `Change meeting: ${changeUrl}`,
-    `Cancel meeting: ${cancelUrl}`,
+    `Change or Cancel Meeting: ${manageUrl}`,
     "",
     LIVE_MAILBOX_NOTE,
     "",
@@ -84,19 +81,17 @@ export function buildBookingConfirmationEmail({
       <p>${escapeHtml(whenLine)}</p>
       ${zoomJoinUrl ? `<p>Zoom: <a href="${escapeHtml(zoomJoinUrl)}">${escapeHtml(zoomJoinUrl)}</a></p>` : ""}
       <p>
-        <a href="${escapeHtml(changeUrl)}" style="display:inline-block;margin:8px 8px 8px 0;padding:10px 16px;background:#1e3a5f;color:#ffffff;text-decoration:none;border-radius:6px;">Change meeting</a>
-        <a href="${escapeHtml(cancelUrl)}" style="display:inline-block;margin:8px 0;padding:10px 16px;background:#c4a46a;color:#1e3a5f;text-decoration:none;border-radius:6px;">Cancel meeting</a>
+        <a href="${escapeHtml(manageUrl)}" style="display:inline-block;margin:8px 0;padding:10px 16px;background:#1F3A5F;color:#ffffff;text-decoration:none;border-radius:6px;">Change or Cancel Meeting</a>
       </p>
       <p>${escapeHtml(LIVE_MAILBOX_NOTE)}</p>
       <p>Warmly,<br/>Aliya Financial</p>
     </div>
   `;
   return {
-    subject: "Your meeting is booked",
+    subject: "Aliya Financial meeting confirmation",
     text,
     html,
-    changeUrl,
-    cancelUrl,
+    manageUrl,
   };
 }
 
