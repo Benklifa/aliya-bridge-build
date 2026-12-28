@@ -193,22 +193,7 @@ const Privacy = () => {
                 <h3 className="font-serif text-lg font-bold text-primary mb-3">What We Collect</h3>
                 <ul className="diamond-bullets space-y-3 text-muted-foreground">
                   <li>
-                    <strong className="text-primary">Information you enter in our forms.</strong> When you
-                    submit a form on this site, such as the contact form or a consultation request, we
-                    collect what you enter. This may include your name, email address, phone number, and
-                    message. The contact form also asks for your topic of interest and how you
-                    heard about us. The booking form also asks for location (time zone). Form submissions are delivered to us through our form provider,
-                    Formspree. Event registrations use an embedded Google Form, which collects the details
-                    shown on that form. If you arrive from one of our ads and submit a form, the ad campaign
-                    label in the link (for example, the ad source) is saved with your submission so we know
-                    which ads bring inquiries.
-                  </li>
-                  <li>
-                    <strong className="text-primary">Appointment booking.</strong> If you book a call on this
-                    website, including from the signature links at /meet/lisa and /meet/michael, you enter
-                    your details and pick a time. The appointment is saved on the firm's Google Calendar, and
-                    a Zoom meeting is created for the call. Google and Zoom handle that information under
-                    their own privacy policies.
+                    The data you provide is only used for our direct interactions with you. Your data is never sold. This site uses Formspree, Google and Zoom to facilitate communications and scheduling, and each handle information under their own privacy policies.
                   </li>
                   <li>
                     <strong className="text-primary">Questions you type into our education tool.</strong> If
