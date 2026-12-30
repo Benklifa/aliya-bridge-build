@@ -129,6 +129,7 @@ function inquirySummary(payload, formName) {
     payload.calendarEventId ? `Calendar event: ${payload.calendarEventId}` : "",
     payload.inPersonPreference ? `In-person requested: ${payload.inPersonPreference}` : "",
     payload.meetingPreference ? `Meeting preference: ${payload.meetingPreference}` : "",
+    payload.signatureHost ? `Signature link: ${payload.signatureHost}` : "",
     payload.zoomJoinUrl ? `Zoom: ${payload.zoomJoinUrl}` : "",
     payload.countryState ? `Country/State: ${payload.countryState}` : "",
     payload.livesNow ? `Lives now: ${payload.livesNow}` : "",

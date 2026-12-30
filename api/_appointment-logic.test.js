@@ -61,4 +61,33 @@ describe("appointment manage links", () => {
     assert.equal(cancelled.status, 503);
     assert.match(cancelled.json.error, /cannot be cancelled right now/);
   });
+
+  it("writes a CRM interaction when an appointment is cancelled", async () => {
+    const token = createAppointmentToken(sample, env);
+    const calls = [];
+    const result = await cancelAppointment({
+      body: { token },
+      env: { ...env, CRM_INGEST_API_KEY: "test-key", CRM_BASE_URL: "https://crm.example" },
+      fetchImpl: async (url, options = {}) => {
+        calls.push({ url: String(url), options });
+        if (String(url).includes("/api/contacts")) {
+          return { ok: true, status: 200, json: async () => ({ contacts: [] }) };
+        }
+        return { ok: true, status: 201, json: async () => ({ created: true, contact: { id: "ctc_appt" } }) };
+      },
+      calendarClient: {
+        async cancelCalendarEvent() {
+          return { ok: true };
+        },
+      },
+      zoomClient: {
+        async deleteZoomMeeting() {},
+      },
+    });
+    assert.equal(result.status, 200);
+    const interactionBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/interaction")).options.body);
+    assert.equal(interactionBody.source, "Website Booking");
+    assert.match(interactionBody.subject, /Appointment cancel/);
+    assert.match(interactionBody.body, /Action: cancel/);
+  });
 });

@@ -13,13 +13,22 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+function mailPassword(env) {
+  return String(env.INFO_MAIL_APP_PASSWORD || "").replace(/\s+/g, "");
+}
+
+export function confirmationSmtpUser(env = process.env) {
+  return trim(env.INFO_MAIL_SMTP_USER) || "lisa@aliyafinancial.com";
+}
+
 export function confirmationMailStatus(env = process.env) {
   const missing = [];
-  if (!trim(env.INFO_MAIL_APP_PASSWORD)) missing.push("INFO_MAIL_APP_PASSWORD");
+  if (!mailPassword(env)) missing.push("INFO_MAIL_APP_PASSWORD");
   return {
     ready: missing.length === 0,
     missing,
-    from: "info@aliyafinancial.com",
+    from: "Aliya Financial <info@aliyafinancial.com>",
+    smtpUser: confirmationSmtpUser(env),
   };
 }
 
@@ -98,14 +107,16 @@ export function buildBookingConfirmationEmail({
 async function defaultSendMail(env, message) {
   const nodemailer = await import("nodemailer");
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
     auth: {
-      user: "info@aliyafinancial.com",
-      pass: trim(env.INFO_MAIL_APP_PASSWORD),
+      user: confirmationSmtpUser(env),
+      pass: mailPassword(env),
     },
   });
   await transporter.sendMail({
-    from: `"Aliya Financial" <info@aliyafinancial.com>`,
+    from: "Aliya Financial <info@aliyafinancial.com>",
     replyTo: "info@aliyafinancial.com",
     ...message,
   });

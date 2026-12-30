@@ -5,6 +5,7 @@ import {
   buildBookingConfirmationEmail,
   buildInquiryConfirmationEmail,
   confirmationMailStatus,
+  confirmationSmtpUser,
   sendVisitorConfirmation,
 } from "./_confirmation-email.js";
 
@@ -61,5 +62,13 @@ describe("confirmation emails", () => {
     });
     assert.equal(result.ok, false);
     assert.equal(result.skipped, true);
+  });
+
+  it("signs in as lisa by default and keeps the info from address", () => {
+    const status = confirmationMailStatus({ INFO_MAIL_APP_PASSWORD: "abcd efgh ijkl mnop" });
+    assert.equal(status.ready, true);
+    assert.equal(status.from, "Aliya Financial <info@aliyafinancial.com>");
+    assert.equal(confirmationSmtpUser({}), "lisa@aliyafinancial.com");
+    assert.equal(confirmationSmtpUser({ INFO_MAIL_SMTP_USER: "other@aliyafinancial.com" }), "other@aliyafinancial.com");
   });
 });

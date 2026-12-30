@@ -5,6 +5,36 @@ import { buildAppointmentIcs } from "../shared/appointmentIcs.js";
 import { findOfferedSlot } from "../shared/consultationSlots.js";
 import { isValidTimeZone } from "../shared/timeZones.js";
 
+async function recordAppointmentCrm({ appointment, action, env, fetchImpl, now }) {
+  try {
+    const { recordInquiryInCrm } = await import("./_inquiry-logic.js");
+    const crm = await recordInquiryInCrm({
+      payload: {
+        name: appointment.name,
+        email: appointment.email,
+        topic: appointment.topic,
+        timeZone: appointment.timeZone,
+        action,
+        preferredTime: `${appointment.visitorLabel || ""} (${appointment.timeZone})`.trim(),
+        calendarEventId: appointment.eventId,
+        inPersonPreference: appointment.inPersonPreference,
+        zoomJoinUrl: appointment.zoomJoinUrl || "",
+        signatureHost: appointment.host === "lisa" ? "Lisa" : appointment.host === "michael" ? "Michael" : "",
+        submissionId: `${action}-${appointment.eventId || "appointment"}-${Date.now()}`,
+      },
+      formName: action === "cancel" ? "Appointment cancel" : "Appointment change",
+      env,
+      fetchImpl,
+      now,
+    });
+    if (!crm.ok) {
+      console.error("CRM appointment update skipped:", crm.reason);
+    }
+  } catch (error) {
+    console.error("CRM appointment update failed:", error);
+  }
+}
+
 function publicAppointment(appointment) {
   const slot = findOfferedSlot(appointment.slotStart, { visitorTimeZone: appointment.timeZone }) || null;
   return {
@@ -113,6 +143,13 @@ export async function changeAppointment({
     cancelled: false,
   };
   const manageToken = createAppointmentToken(next, env);
+  await recordAppointmentCrm({
+    appointment: next,
+    action: "change",
+    env,
+    fetchImpl,
+    now,
+  });
   return {
     status: 200,
     json: {
@@ -155,6 +192,13 @@ export async function cancelAppointment({
     env,
     fetchImpl,
     zoomClient,
+  });
+  await recordAppointmentCrm({
+    appointment: { ...appointment, cancelled: true },
+    action: "cancel",
+    env,
+    fetchImpl,
+    now: () => new Date(),
   });
   return { status: 200, json: { ok: true, cancelled: true } };
 }

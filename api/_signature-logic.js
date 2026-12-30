@@ -105,6 +105,35 @@ export async function submitSignatureBooking({
   }, env) : "";
 
   try {
+    const { recordInquiryInCrm } = await import("./_inquiry-logic.js");
+    const crm = await recordInquiryInCrm({
+      payload: {
+        name,
+        email,
+        location,
+        timeZone,
+        topic: topicResult.topic,
+        action: "booking",
+        preferredTime: `${reservation.slot.visitorLabel} (${timeZone})`,
+        calendarEventId: reservation.eventId,
+        inPersonPreference,
+        zoomJoinUrl: reservation.zoomJoinUrl || "",
+        signatureHost: host.displayName,
+        submissionId: reservation.eventId || `sig-${host.id}-${Date.now()}`,
+      },
+      formName: `Signature booking - ${host.displayName}`,
+      env,
+      fetchImpl,
+      now,
+    });
+    if (!crm.ok) {
+      console.error("CRM signature booking skipped:", crm.reason);
+    }
+  } catch (error) {
+    console.error("CRM signature booking failed:", error);
+  }
+
+  try {
     const confirmation = buildBookingConfirmationEmail({
       name,
       whenLabel: `${reservation.slot.visitorLabel} (${timeZone})`,
