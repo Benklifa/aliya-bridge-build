@@ -168,6 +168,40 @@ describe("submitInquiry", () => {
     assert.equal(contactBody.notes, "Do not overwrite\nCurrent location: Jerusalem, Israel (Asia/Jerusalem)");
   });
 
+  it("does not repeat a time zone that is already in the location", async () => {
+    const calls = [];
+    const fetchImpl = async (url, options = {}) => {
+      calls.push({ url: String(url), options });
+      if (String(url).includes("/api/contacts?")) {
+        return jsonResponse(200, {
+          contacts: [{ id: "ctc_existing", emails: ["client@example.com"], notes: "Do not overwrite" }],
+        });
+      }
+      if (String(url).includes("/api/ingest/contact")) {
+        return jsonResponse(200, { created: false, contact: { id: "ctc_existing" } });
+      }
+      return jsonResponse(201, { created: true, contact: { id: "ctc_existing" } });
+    };
+
+    await recordInquiryInCrm({
+      payload: {
+        name: "Existing Client",
+        email: "client@example.com",
+        phone: "",
+        location: "New York (America/New_York)",
+        timeZone: "America/New_York",
+        submissionId: "aaaaaaaa-2222-4333-8444-555555555555",
+      },
+      formName: "Website Booking",
+      env: { CRM_INGEST_API_KEY: "test-key", CRM_BASE_URL: "https://crm.example" },
+      fetchImpl,
+    });
+
+    const contactBody = JSON.parse(calls.find((call) => call.url.endsWith("/api/ingest/contact")).options.body);
+    assert.equal(contactBody.notes, "Do not overwrite\nCurrent location: New York (America/New_York)");
+    assert.doesNotMatch(contactBody.notes, /\(America\/New_York\) \(America\/New_York\)/);
+  });
+
   it("still emails the firm when the CRM key is missing", async () => {
     const calls = [];
     const fetchImpl = async (url) => {

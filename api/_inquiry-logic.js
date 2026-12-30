@@ -106,7 +106,10 @@ export function buildFormspreePayload(body, submissionId) {
 }
 
 function notesWithCurrentLocation(existingNotes, location, timeZone) {
-  const line = `Current location: ${location}${timeZone ? ` (${timeZone})` : ""}`;
+  const locationText = String(location || "");
+  const zone = String(timeZone || "");
+  const hasZoneAlready = Boolean(zone) && locationText.includes(zone);
+  const line = `Current location: ${locationText}${zone && !hasZoneAlready ? ` (${zone})` : ""}`;
   const kept = String(existingNotes || "")
     .split("\n")
     .filter((row) => !/^Current location:/i.test(row.trim()))
