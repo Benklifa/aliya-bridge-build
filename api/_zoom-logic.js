@@ -93,8 +93,9 @@ export async function createZoomMeeting({
         duration: durationMinutes,
         timezone: "UTC",
         settings: {
-          join_before_host: false,
-          waiting_room: true,
+          join_before_host: true,
+          jbh_time: 0,
+          waiting_room: false,
         },
       }),
     });

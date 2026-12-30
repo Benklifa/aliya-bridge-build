@@ -57,6 +57,10 @@ describe("zoom meeting creation", () => {
     assert.equal(result.ok, true);
     assert.equal(result.joinUrl, "https://zoom.example/j/987");
     assert.match(calls[1].url, /users\/michael%40aliyafinancial.com\/meetings/);
+    const created = JSON.parse(calls[1].options.body);
+    assert.equal(created.settings.join_before_host, true);
+    assert.equal(created.settings.jbh_time, 0);
+    assert.equal(created.settings.waiting_room, false);
   });
 
   it("lets ZOOM_HOST_USER override Michael but keeps Lisa on lisa@", async () => {
