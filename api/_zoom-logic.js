@@ -23,7 +23,11 @@ export function zoomCredentialsStatus(env = process.env) {
 }
 
 function zoomHostUser(env, fallbackHost) {
-  return trim(env.ZOOM_HOST_USER) || trim(fallbackHost) || "";
+  const fallback = trim(fallbackHost);
+  // Lisa's signature bookings stay on lisa@. Website bookings and Michael's
+  // link use ZOOM_HOST_USER when it is set.
+  if (fallback === "lisa@aliyafinancial.com") return fallback;
+  return trim(env.ZOOM_HOST_USER) || fallback || "";
 }
 
 async function zoomAccessToken(env, fetchImpl) {

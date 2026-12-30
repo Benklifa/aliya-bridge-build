@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { slotConflictsWithBusy, listConsultationSlots } from "../shared/consultationSlots.js";
-import { calendarCredentialsStatus, listAvailableSlots, reserveConsultationSlot } from "./_calendar-logic.js";
+import { calendarCredentialsStatus, eventIdForSlot, listAvailableSlots, reserveConsultationSlot } from "./_calendar-logic.js";
 
 describe("consultation availability", () => {
   it("treats a busy block as conflicting when it falls inside the 30-minute gap", () => {
@@ -93,5 +93,11 @@ describe("consultation availability", () => {
     assert.equal(result.ok, false);
     assert.equal(result.status, 503);
     assert.match(result.error, /cannot be booked right now/);
+  });
+
+  it("builds Google Calendar event IDs from allowed base32hex characters", () => {
+    const id = eventIdForSlot("2026-12-24T08:00:00.000Z");
+    assert.match(id, /^[0-9a-v]{5,1024}$/);
+    assert.equal(id.includes("y"), false);
   });
 });

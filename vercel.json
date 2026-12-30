@@ -43,6 +43,14 @@
       "destination": "/meet/michael/index.html"
     },
     {
+      "source": "/inquiry/confirmation",
+      "destination": "/inquiry/confirmation/index.html"
+    },
+    {
+      "source": "/appointment/(.*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

@@ -58,4 +58,37 @@ describe("zoom meeting creation", () => {
     assert.equal(result.joinUrl, "https://zoom.example/j/987");
     assert.match(calls[1].url, /users\/michael%40aliyafinancial.com\/meetings/);
   });
+
+  it("lets ZOOM_HOST_USER override Michael but keeps Lisa on lisa@", async () => {
+    const hosts = [];
+    const fetchImpl = async (url) => {
+      if (String(url).includes("/oauth/token")) {
+        return { ok: true, status: 200, async json() { return { access_token: "zoom-token" }; } };
+      }
+      hosts.push(String(url));
+      return { ok: true, status: 201, async json() { return { id: 1, join_url: "https://zoom.example/j/1" }; } };
+    };
+    const env = {
+      ZOOM_ACCOUNT_ID: "acct",
+      ZOOM_CLIENT_ID: "client",
+      ZOOM_CLIENT_SECRET: "secret",
+      ZOOM_HOST_USER: "host@aliyafinancial.com",
+    };
+    await createZoomMeeting({
+      topic: "Website booking",
+      startIso: "2026-12-24T08:00:00.000Z",
+      hostUser: "michael@aliyafinancial.com",
+      env,
+      fetchImpl,
+    });
+    await createZoomMeeting({
+      topic: "Lisa booking",
+      startIso: "2026-12-24T08:00:00.000Z",
+      hostUser: "lisa@aliyafinancial.com",
+      env,
+      fetchImpl,
+    });
+    assert.match(hosts[0], /users\/host%40aliyafinancial.com\/meetings/);
+    assert.match(hosts[1], /users\/lisa%40aliyafinancial.com\/meetings/);
+  });
 });

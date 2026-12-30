@@ -219,8 +219,9 @@ export async function listAvailableSlots({
   };
 }
 
-function eventIdForSlot(startIso) {
-  return `aliya${new Date(startIso).getTime()}`;
+export function eventIdForSlot(startIso) {
+  // Google Calendar event IDs may use only base32hex characters: 0-9 and a-v.
+  return `alia${new Date(startIso).getTime()}`;
 }
 
 export async function reserveConsultationSlot({
