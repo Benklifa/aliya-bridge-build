@@ -4,7 +4,7 @@ import { UTM_KEYS, getUtm, type UtmFields } from "@/lib/utm";
 /**
  * Hidden form fields carrying the visitor's utm_* values (filled after mount so
  * prerendered HTML and hydration match). The submit handlers send getUtm() in
- * the Formspree payload; these inputs mirror it in the DOM.
+ * the inquiry payload; these inputs mirror it in the DOM.
  */
 const UtmHiddenFields = () => {
   const [utm, setUtm] = useState<UtmFields | null>(null);

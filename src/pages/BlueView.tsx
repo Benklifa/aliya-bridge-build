@@ -193,7 +193,7 @@ const BlueView = () => {
               </Link>
               <div className="mt-3">
                 <Link
-                  to="/free-plan"
+                  to="/book?topic=Free%20Financial%20Plan"
                   className="inline-flex items-center gap-1.5 text-teal font-semibold underline underline-offset-4 hover:text-primary transition-colors"
                 >
                   <span>Request your free plan</span>

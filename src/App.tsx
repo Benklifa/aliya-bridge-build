@@ -16,6 +16,10 @@ import Services from "./pages/Services";
 import Events from "./pages/Events";
 import News from "./pages/News";
 import Contact from "./pages/Contact";
+import Book from "./pages/Book";
+import SignatureBook from "./pages/SignatureBook";
+import InquiryConfirmation from "./pages/InquiryConfirmation";
+import AppointmentConfirmation from "./pages/AppointmentConfirmation";
 import FAQ from "./pages/FAQ";
 import ReadinessScore from "./pages/ReadinessScore";
 import WhereShouldILive from "./pages/WhereShouldILive";
@@ -64,6 +68,10 @@ const App = ({ Router = DefaultRouter }: { Router?: RouterShell }) => {
           <Route path="/events" element={<Events />} />
           <Route path="/news" element={<News />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/book" element={<Book />} />
+          <Route path="/inquiry/confirmation" element={<InquiryConfirmation />} />
+          <Route path="/appointment/:token" element={<AppointmentConfirmation />} />
+          <Route path="/meet/:host" element={<SignatureBook />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/readiness" element={<ReadinessScore />} />
           <Route path="/where-should-i-live" element={<WhereShouldILive />} />

@@ -9,7 +9,8 @@
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test api/_inquiry-logic.test.js api/_calendar-logic.test.js api/_zoom-logic.test.js api/_signature-logic.test.js api/_appointment-logic.test.js api/_confirmation-email.test.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

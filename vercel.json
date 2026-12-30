@@ -31,8 +31,28 @@
   ],
   "rewrites": [
     {
+      "source": "/book",
+      "destination": "/book/index.html"
+    },
+    {
+      "source": "/meet/lisa",
+      "destination": "/meet/lisa/index.html"
+    },
+    {
+      "source": "/meet/michael",
+      "destination": "/meet/michael/index.html"
+    },
+    {
+      "source": "/inquiry/confirmation",
+      "destination": "/inquiry/confirmation/index.html"
+    },
+    {
+      "source": "/appointment/(.*)",
+      "destination": "/"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }

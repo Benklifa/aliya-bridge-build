@@ -20,7 +20,7 @@ const HomeBlueViewBand = () => (
           </div>
           <div className="md:flex-shrink-0 md:max-w-xs flex flex-col items-center md:items-end">
             <Link
-              to="/free-plan"
+              to="/book?topic=Free%20Financial%20Plan"
               className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-semibold transition-colors"
             >
               <span>Request your free plan</span>

@@ -29,7 +29,7 @@ const News = () => {
             <div className="flex justify-center">
               <img 
                 src="/Article3.jpg" 
-                alt="Community News: Aliya Financial presents at Highland Park's Congregation Ohav Emeth"
+                alt="Community News: Aliya Financial presents at Congregation Ohav Emeth"
                 className="w-full h-auto rounded-lg shadow-lg"
               />
             </div>
